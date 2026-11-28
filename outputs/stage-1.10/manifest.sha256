@@ -1,6 +1,6 @@
 60415c8e5b8a054b38484f20007adb6bd9fd3a14c10d1d78e37f304e9f47cd6b  outputs/stage-1.10/architecture.md
 32f89c695ccf637399146ace404fe67dc9742def430335c2340fb5124e12bdc2  outputs/stage-1.10/evidence.json
-67cce5008fa02ede94a01a16c4c26b923b8bde5a60950cd3248f111193d3c534  outputs/stage-1.10/handoff.md
+c8d6f1aa989f8a54989ff9fb1359f5cacbc3395010427547ce1174e4b94b21f4  outputs/stage-1.10/handoff.md
 f3ebb6f390ab35101ac92e19abcac89eecc5ab788a9b27bf8979aefa81f8739e  outputs/stage-1.10/historical.sha256
 408a87b788c34574d0c491b39f0ce9c5afac6453d57243fbd70d56b10cdce684  work/benchmarks/stage-1.10/README.md
 925e5bd3394ce35857668d6c372083eb0b85884bad9f799dbc9fa580b4c05dd3  work/benchmarks/stage-1.10/boundary_110.py

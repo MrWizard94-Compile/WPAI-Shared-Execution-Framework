@@ -23,7 +23,7 @@ The frozen project baseline was `21302b51eec4b15932b4262aaea9d98d6048a6c5`. The 
 | Exact settled accounting and bounded recovery, with explicitly unsettled negative case | PASS |
 | Attachment integrity, absence and mutation rejection | PASS |
 | Normal control, historical preservation and deterministic public evidence | PASS |
-| Exact hosted implementation workflow | PENDING |
+| Exact hosted implementation workflow | PASS. The `Windows tests` push to `main` at `d0223279419e1a077e2cfccf41055657e724fafd` concluded `success`. Python 3.10.11 and 3.14.3 each passed all twelve verification steps. [Run 46180771548](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46180771548) |
 | Exact hosted closeout workflow and final branch/PR inventory | EXTERNAL CHECK |
 
 All 150 historical files matched byte-for-byte. All three native routes remain **NO-GO** and `authorized_now` remains `0`. No provider activity or account changes occurred. [Historical inventory](historical.sha256) · [Publication manifest](manifest.sha256)
