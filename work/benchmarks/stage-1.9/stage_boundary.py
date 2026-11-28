@@ -8,6 +8,7 @@ from dataclasses import dataclass
 import msvcrt
 import os
 from pathlib import Path
+from stat import S_ISREG
 import subprocess
 import sys
 import time
@@ -26,11 +27,14 @@ from witness import LIMIT, LINE_BYTES
 
 
 PHASES = ("before_release", "actors_verified", "in_flight", "response_verified")
+PRE_JOURNAL_LOSS = "pre_journal_loss"
+FALLBACK_PHASES = (*PHASES, PRE_JOURNAL_LOSS)
 STORAGE_LIMIT = LIMIT * LINE_BYTES
 PROCESS_TERMINATE = 0x01
 THREAD_SUSPEND_RESUME = 0x02
 THREAD_RESUME_MASK = 0x1002  # The kernel adds THREAD_RESUME to THREAD_SUSPEND_RESUME.
 WITNESS_EXIT = 94
+PRE_JOURNAL_EXIT = 95
 FALLBACK_EXIT = 126
 GENERIC_READ, GENERIC_WRITE = 0x80000000, 0x40000000
 DELETE_ACCESS = 0x00010000
@@ -103,7 +107,7 @@ def launch_witness(case, scratch, handles):
 
 
 def start(phase, scratch, run):
-    case = "normal" if phase == "before_release" else phase
+    case = "normal" if phase in ("before_release", PRE_JOURNAL_LOSS) else phase
     status, publish = pipe(run)
     with ExitStack() as bootstrap:
         telemetry, commands = pipe(bootstrap)
@@ -129,7 +133,7 @@ def start(phase, scratch, run):
             control.close()
             raise
         controller = restrict_child(control, run)
-        observer = launch_witness(case, scratch,
+        observer = launch_witness(PRE_JOURNAL_LOSS if phase == PRE_JOURNAL_LOSS else case, scratch,
                                   [observed, telemetry, acknowledgments, publish,
                                    *grants(bootstrap, jobs, WITNESS_MASKS)])
         witness = restrict_child(observer, run, inject=True)
@@ -154,6 +158,15 @@ def next_status(reader, witness, deadline):
         time.sleep(0.002)
 
 
+def journal_exists(path):
+    try:
+        status = path.lstat()
+    except FileNotFoundError:
+        return False
+    require(S_ISREG(status.st_mode), "Witness journal path is not a regular file")
+    return True
+
+
 def read_only(path, *, writer_live):
     share = SHARE_READ | (SHARE_WRITE if writer_live else 0)
     handle = create_file(str(path), GENERIC_READ, share, None, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, None)
@@ -172,6 +185,7 @@ def read_journal(reader):
     data = reader.read(STORAGE_LIMIT + 1)
     require(len(data) <= STORAGE_LIMIT, "Witness journal exceeded the frozen size bound")
     stat = os.fstat(reader.fileno())
+    require(stat.st_ino > 0, "Witness file identity unavailable")
     return data, (stat.st_dev, stat.st_ino)
 
 

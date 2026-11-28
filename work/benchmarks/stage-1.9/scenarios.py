@@ -7,7 +7,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from stage_boundary import PHASES, SOURCE, STORAGE_LIMIT
+from stage_boundary import FALLBACK_PHASES, PHASES, PRE_JOURNAL_LOSS, SOURCE, STORAGE_LIMIT, journal_exists
 from contract import require
 from driver import run_case as run_stage18
 from fallback_contract import validate_fallback
@@ -22,7 +22,7 @@ def read_capture(path):
 
 
 def run_fault(phase, *, omit_fixture=False):
-    require(phase in PHASES and (not omit_fixture or phase == "actors_verified"), "Unknown fallback scenario")
+    require(phase in FALLBACK_PHASES and (not omit_fixture or phase == "actors_verified"), "Unknown fallback scenario")
     mode = "withhold-fixture" if omit_fixture else "all"
     with TemporaryDirectory(prefix="wpai-witness-loss-") as fresh:
         scratch = Path(fresh)
@@ -32,18 +32,20 @@ def run_fault(phase, *, omit_fixture=False):
                        check=True, timeout=65)
         fallback = read_capture(scratch / FALLBACK_NAME)
         witness_path = scratch.joinpath(*WITNESS_PATH)
-        witness = read_capture(witness_path) if witness_path.is_file() else None
+        witness = read_capture(witness_path) if journal_exists(witness_path) else None
         result = validate_fallback(fallback, witness)
         require(result["valid"], f"Independent fallback validation failed: {result.get('reason')}")
+        expected_cause = "witness_exited" if phase == PRE_JOURNAL_LOSS else "injected"
         require(result["recovery"] == ("unsettled" if omit_fixture else "settled")
-                and result["cause"] == "injected", "Required fault scenario did not complete")
+                and result["cause"] == expected_cause, "Required fault scenario did not complete")
         return fallback, witness, result
 
 
 @lru_cache(maxsize=1)
 def fault_cases():
     return {**{phase: run_fault(phase) for phase in PHASES},
-            "fixture_observation_failed": run_fault("actors_verified", omit_fixture=True)}
+            "fixture_observation_failed": run_fault("actors_verified", omit_fixture=True),
+            PRE_JOURNAL_LOSS: run_fault(PRE_JOURNAL_LOSS)}
 
 
 def normal_control():

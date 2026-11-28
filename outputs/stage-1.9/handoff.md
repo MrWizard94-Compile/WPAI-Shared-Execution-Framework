@@ -1,6 +1,6 @@
 # Stage 1.9 driver-owned fallback recovery
 
-The driver independently observed witness exit 94 in all four fault cases. It then terminated the guard and verified all three owned Windows jobs empty within eight seconds. The witness journals stayed byte-identical and incomplete. Each driver-owned fallback journal validated as unavailable with a separate settled or unsettled recovery result. [Evidence](evidence.json) · [Architecture](architecture.md)
+The driver independently observed witness exit 94 in all four checkpoint cases. It then terminated the guard and verified all three owned Windows jobs empty within eight seconds. The witness journals stayed byte-identical and incomplete. Each driver-owned fallback journal validated as unavailable with a separate settled or unsettled recovery result. [Evidence](evidence.json) · [Architecture](architecture.md)
 
 | Scenario | Observed outcome |
 |---|---|
@@ -35,6 +35,18 @@ The project baseline was `42a6bbce98fe3b27604229dede034614f00b23dd`, and the fro
 | A18 | PASS | 137 historical source and evidence files matched byte-for-byte. [Inventory](historical.sha256) |
 | A19 | PASS | Replayed stable evidence and verified the publication hashes. [Manifest](manifest.sha256) |
 | A20 | PASS | The `Windows tests` push workflow on `main` at `5c5561b45ad24553ac1343d77ecfa955a5c4375c` concluded `success`. Python 3.10.11 and 3.14.3 each passed all eleven verification steps. [Run 46175176098](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46175176098) |
-| A21 | EXTERNAL CHECK | The final closeout push requires independent exact-SHA Windows verification. |
+| A21 | PASS | The Stage 1.9 closeout push to `main` at `d3858dc4fe08a888379efd7b3027e7b92918a1d8` concluded `success`. Both Python 3.10.11 and 3.14.3 passed every verification step. [Run 46175509171](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46175509171) |
 | A22 | PASS | Initial inventory was `main` only with zero pull requests. Final inventory is checked with closeout. |
 | A23 | PASS | Codex, Antigravity and Grok remain NO-GO with zero authorization. |
+
+## Stage 1.9.1 pre-journal failure correction
+
+A real Windows startup exit reproduced a false preservation claim in the accepted driver and validator. The journal was missing and both snapshots were null, but `same_file` and `witness_journal_preserved` were true. The corrected fallback requires proof of file identity, byte length, SHA-256 and denied write and delete access before claiming preservation.
+
+In the new `pre_journal_loss` case, the witness adapter exits with code 95 before invoking the independent witness. The driver observes the retained process signal and exit without a witness termination request or acknowledgment. The controller remains alive and suspended until guard termination, then exits 126. Subject, fixture and guard settle with zero active processes, empty membership lists and totals of 0, 0 and 1.
+
+The fallback outcome and fixture EOF remain unavailable. With no witness journal, both attachment snapshots are null, the attachment is `missing`, and `same_file`, `mutation_denied` and `witness_journal_preserved` are all false. Existing incomplete journals keep their byte fingerprints, and malformed present bytes remain distinct from absence.
+
+The verifier checks the four accepted checkpoint results, their measurements, and the withheld fixture result against the original public evidence hash. The withheld case stays unsettled. The historical inventory still covers the same 137 byte-identical files. This test covers a synthetic startup exit before journal creation. System failure and native-provider activity remain outside its scope. [Evidence](evidence.json) · [Manifest](manifest.sha256)
+
+The correction requires both Python Windows jobs to pass on its implementation commit and the separate closeout commit.

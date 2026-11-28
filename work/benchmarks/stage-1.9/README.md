@@ -7,8 +7,8 @@ python -B -W error -m unittest discover -s work/benchmarks/stage-1.9/tests -v
 python -B -W error work/benchmarks/stage-1.9/public_evidence.py
 ```
 
-The tests run the accepted normal control, four new process trees for witness termination and another tree with the final fixture job observation withheld. The evidence verifier repeats those cases, checks the historical inventory and compares the stable results and publication hashes.
+The tests run the accepted normal control, the four checkpoint fault cases, the withheld fixture case and the separate pre-journal witness exit. The evidence verifier repeats those cases, checks the historical inventory and compares the stable results and publication hashes.
 
-Use `--write` with the verifier to regenerate the deterministic evidence and manifest while keeping the archived Windows measurements. Use `--capture` to replace the measurements with a fresh Windows run. Scheduling, exit races and journal fingerprints can vary across runs.
+Use `--write` to regenerate the evidence and manifest with the archived Windows measurements. Use `--capture` under Python 3.14.3 to refresh the pre-journal sample. The original Stage 1.9 samples are verified against the accepted evidence hash. Scheduling, exit races and journal fingerprints can vary across runs.
 
 [Architecture](../../../outputs/stage-1.9/architecture.md) · [Handoff](../../../outputs/stage-1.9/handoff.md)

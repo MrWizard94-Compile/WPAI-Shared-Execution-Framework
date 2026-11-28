@@ -86,6 +86,13 @@
           "sha256": "35a2327b4df6a3dd88621635655b9b5d166e42cf5209cdf2c2074501e87cbbd1"
         }
       },
+      "pre_journal_loss": {
+        "elapsed_ns": 14751300,
+        "exit_codes": {
+          "controller": 126
+        },
+        "witness_snapshot": null
+      },
       "response_verified": {
         "elapsed_ns": 19708600,
         "exit_codes": {
@@ -313,6 +320,46 @@
       "witness_exit": 94,
       "witness_journal": "incomplete",
       "witness_journal_preserved": true
+    },
+    "pre_journal_loss": {
+      "cause": "witness_exited",
+      "controller_released": false,
+      "controller_signaled_before_guard": false,
+      "exit_roles": [
+        "controller"
+      ],
+      "fixture_eof": "unavailable",
+      "gap": null,
+      "guard_termination_succeeded": true,
+      "jobs": {
+        "fixture": {
+          "active": 0,
+          "members": [],
+          "total": 0
+        },
+        "guard": {
+          "active": 0,
+          "members": [],
+          "total": 1
+        },
+        "subject": {
+          "active": 0,
+          "members": [],
+          "total": 0
+        }
+      },
+      "outcome": "unavailable",
+      "phase": "pre_journal_loss",
+      "recovery": "settled",
+      "registered": [
+        "driver",
+        "controller",
+        "witness"
+      ],
+      "valid": true,
+      "witness_exit": 95,
+      "witness_journal": "missing",
+      "witness_journal_preserved": false
     },
     "response_verified": {
       "cause": "injected",

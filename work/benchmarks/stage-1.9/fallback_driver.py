@@ -10,8 +10,8 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from stage_boundary import (FALLBACK_EXIT, JOBS, PHASES, WITNESS_EXIT, job_sample, mutation_blocked, next_status,
-                            observe, read_journal, read_only, start, win)
+from stage_boundary import (FALLBACK_EXIT, FALLBACK_PHASES, JOBS, PRE_JOURNAL_LOSS, WITNESS_EXIT, job_sample,
+                            journal_exists, mutation_blocked, next_status, observe, read_journal, read_only, start, win)
 from boundary import MEMBERSHIP, RECOVERY_MS, RUN_SECONDS, deny_network, rights, wait_until
 from contract import canonical, prepare, require
 from fallback_contract import (FIXED, MASKS, NANOSECONDS, SCHEMA, TRIGGER_SOURCES, checkpoint_prefix, classify_witness,
@@ -73,6 +73,7 @@ class Driver:
             packet, cause = next_status(statuses, self.witness.observer, deadline)
             if cause is not None:
                 return cause
+            require(self.phase != PRE_JOURNAL_LOSS, "Pre-journal witness emitted a status")
             if packet.get("kind") == "registered":
                 self.register_packet(packet)
             elif packet == {"kind": "ready"}:
@@ -185,30 +186,31 @@ class Driver:
         self.add("witness_loss", process=witness_token, basis="retained_signal_and_exit")
         self.add("controller_state", process=self.tokens["controller"], signaled=self.controller.observer.signaled(),
                  released=self.released, source="WaitForSingleObject")
-        if cause == "injected":
+        if cause == "injected" or self.phase == PRE_JOURNAL_LOSS:
             remaining = sorted(self.processes.keys() - {"witness"})
             self.add("pre_guard_jobs", active_roles=remaining, jobs=self.active_jobs(remaining),
                      source="WaitForSingleObject+QueryInformationJobObject")
 
         sealed = None
         at_loss = (None, None)
-        if witness_path.is_file():
+        if journal_exists(witness_path):
             sealed = self.stack.enter_context(read_only(witness_path, writer_live=False))
             at_loss = read_journal(sealed)
         exits, gap = self.recover(started, omit_fixture=omit_fixture)
         if initial is not None:
             require(initial == at_loss == read_journal(reader), "Witness journal changed during termination")
-        if sealed is not None:
+        attached = sealed is not None
+        if attached:
             require(mutation_blocked(witness_path), "Kernel did not deny witness journal write and delete access")
             with read_only(witness_path, writer_live=False) as fresh:
                 require(at_loss == read_journal(sealed) == read_journal(fresh), "Witness journal changed during recovery")
         else:
-            require(not witness_path.exists(), "A witness journal appeared after witness loss")
+            require(not journal_exists(witness_path), "A witness journal appeared after witness loss")
         journal_bytes = at_loss[0]
         attachment = snapshot_record(journal_bytes)
-        self.add("witness_attachment", at_loss=attachment, after_recovery=attachment, same_file=True,
-                 mutation_denied=sealed is not None, validation=classify_witness(journal_bytes),
-                 source="read_only_descriptor")
+        self.add("witness_attachment", at_loss=attachment, after_recovery=attachment, same_file=attached,
+                 mutation_denied=attached, validation=classify_witness(journal_bytes),
+                 source="read_only_descriptor" if attached else "path_absence")
         self.add("observations_unavailable", fixture_eof="unavailable", actor_terminal_reads=list(PIPE_ROLES),
                  exits=sorted(self.processes.keys() - {"witness"} - exits.keys()),
                  registrations=sorted(set(required_roles(self.phase)) - self.tokens.keys()))
@@ -219,7 +221,7 @@ class Driver:
 
 
 def run(phase, scratch, *, omit_fixture=False):
-    require(phase in PHASES and (not omit_fixture or phase == "actors_verified"), "Unknown synthetic experiment")
+    require(phase in FALLBACK_PHASES and (not omit_fixture or phase == "actors_verified"), "Unknown synthetic experiment")
     require(scratch.is_dir() and not any(scratch.iterdir()), "Experiment requires fresh disposable scratch")
     deny_network()
     prepare(scratch / "fixture")
