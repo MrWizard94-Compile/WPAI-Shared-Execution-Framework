@@ -1,0 +1,366 @@
+{
+  "authorization": {
+    "account_or_config_changes": 0,
+    "authorized_now": 0,
+    "live_provider_sessions": 0,
+    "native_qualification_started": false,
+    "provider_api_calls": 0,
+    "provider_processes_started": 0,
+    "routes": {
+      "antigravity": "NO-GO",
+      "codex": "NO-GO",
+      "grok": "NO-GO"
+    }
+  },
+  "baseline": "42a6bbce98fe3b27604229dede034614f00b23dd",
+  "constitution": "0adf5ecee5f7f96ce3749944dc097a003731a6e9",
+  "driver_access": {
+    "checkpoint_hold": 0,
+    "jobs": {
+      "fixture": 4,
+      "guard": 12,
+      "subject": 4
+    },
+    "process_observe": 1052672,
+    "thread_resume": 4098,
+    "witness_terminate": 1
+  },
+  "fallback_journal_schema": "wpai.benchmark.driver-witness-loss-fallback.v1",
+  "fixture": {
+    "dataset_sha256": "1eb47cd4ebc554a490b3cc439440f927fced1cc052aa3d634cdd2e97941092f8",
+    "operation": "repo_health_v1",
+    "package_sha256": "9063cd629145fee025a6330dd969a6bb608bc2571cca72dde5860947652a3686"
+  },
+  "historical_files_verified": 137,
+  "measured_windows_reference": {
+    "cases": {
+      "actors_verified": {
+        "elapsed_ns": 20718400,
+        "exit_codes": {
+          "controller": 126,
+          "owner": 126,
+          "relay": 126,
+          "root": 126,
+          "server": 126
+        },
+        "witness_snapshot": {
+          "bytes": 10481,
+          "sha256": "8f78f57ae1dfa6e5aa4f58dbd6438838ce137c05dd044f041f531d9f21de528f"
+        }
+      },
+      "before_release": {
+        "elapsed_ns": 16898100,
+        "exit_codes": {
+          "controller": 126
+        },
+        "witness_snapshot": {
+          "bytes": 2947,
+          "sha256": "5c05da3fe4950304ae3ea218b4f38422e832ff2688df750589d2962564c292ef"
+        }
+      },
+      "fixture_observation_failed": {
+        "elapsed_ns": 18686000,
+        "exit_codes": {
+          "controller": 126,
+          "owner": 126,
+          "relay": 126,
+          "root": 126,
+          "server": 126
+        },
+        "witness_snapshot": {
+          "bytes": 10478,
+          "sha256": "af67ab7c0bac178d0512950c1c89be56be81d0873e1becf93105610d5092f2f6"
+        }
+      },
+      "in_flight": {
+        "elapsed_ns": 20437000,
+        "exit_codes": {
+          "controller": 126,
+          "owner": 126,
+          "relay": 126,
+          "root": 126,
+          "server": 126
+        },
+        "witness_snapshot": {
+          "bytes": 11431,
+          "sha256": "35a2327b4df6a3dd88621635655b9b5d166e42cf5209cdf2c2074501e87cbbd1"
+        }
+      },
+      "response_verified": {
+        "elapsed_ns": 19708600,
+        "exit_codes": {
+          "controller": 126,
+          "owner": 126,
+          "relay": 126,
+          "root": 126,
+          "server": 126
+        },
+        "witness_snapshot": {
+          "bytes": 16100,
+          "sha256": "a408268ac7bcd3b70b6e677f493c2bb843fee939a8dd192c54543d6b4291ca46"
+        }
+      }
+    },
+    "python": "3.14.3"
+  },
+  "normal_control": {
+    "exit_codes": {
+      "controller": 0,
+      "owner": 0,
+      "relay": 0,
+      "root": 0,
+      "server": 0
+    },
+    "final_job_accounting": {
+      "fixture": {
+        "active": 0,
+        "members": [],
+        "total": 1
+      },
+      "guard": {
+        "active": 0,
+        "members": [],
+        "total": 5
+      },
+      "subject": {
+        "active": 0,
+        "members": [],
+        "total": 2
+      }
+    },
+    "fixture_eof": "observed",
+    "outcome": "observed_success",
+    "wire": {
+      "request": {
+        "bytes": 248,
+        "sha256": "73e23193e5512dc620cb42a50fca93b74dc3b81a4aeb96348b1e96f23128b97f"
+      },
+      "response": {
+        "bytes": 6953,
+        "sha256": "bf90f56726d19364d908a2cf1bc90269ee81e5beffc8c9f41525a30c80f50226"
+      }
+    }
+  },
+  "recovery_budget_ms": 8000,
+  "schema": "wpai.benchmark.driver-fallback-public-evidence.v1",
+  "stage_1_7_matrix_sha256": "9b9f7e9ffa4e8bb7d9a34c251ff9aac3df797396a7383827a3365e881b8f0559",
+  "stage_1_8_evidence_sha256": "fea6a6fa47ae6f35c4b304be195d07766b5002b9cdd74639d8402f7989b4a55c",
+  "witness_loss": {
+    "actors_verified": {
+      "cause": "injected",
+      "controller_released": true,
+      "controller_signaled_before_guard": false,
+      "exit_roles": [
+        "controller",
+        "owner",
+        "relay",
+        "root",
+        "server"
+      ],
+      "fixture_eof": "unavailable",
+      "gap": null,
+      "guard_termination_succeeded": true,
+      "jobs": {
+        "fixture": {
+          "active": 0,
+          "members": [],
+          "total": 1
+        },
+        "guard": {
+          "active": 0,
+          "members": [],
+          "total": 5
+        },
+        "subject": {
+          "active": 0,
+          "members": [],
+          "total": 2
+        }
+      },
+      "outcome": "unavailable",
+      "phase": "actors_verified",
+      "recovery": "settled",
+      "registered": [
+        "driver",
+        "controller",
+        "witness",
+        "owner",
+        "server",
+        "root",
+        "relay"
+      ],
+      "valid": true,
+      "witness_exit": 94,
+      "witness_journal": "incomplete",
+      "witness_journal_preserved": true
+    },
+    "before_release": {
+      "cause": "injected",
+      "controller_released": false,
+      "controller_signaled_before_guard": false,
+      "exit_roles": [
+        "controller"
+      ],
+      "fixture_eof": "unavailable",
+      "gap": null,
+      "guard_termination_succeeded": true,
+      "jobs": {
+        "fixture": {
+          "active": 0,
+          "members": [],
+          "total": 0
+        },
+        "guard": {
+          "active": 0,
+          "members": [],
+          "total": 1
+        },
+        "subject": {
+          "active": 0,
+          "members": [],
+          "total": 0
+        }
+      },
+      "outcome": "unavailable",
+      "phase": "before_release",
+      "recovery": "settled",
+      "registered": [
+        "driver",
+        "controller",
+        "witness"
+      ],
+      "valid": true,
+      "witness_exit": 94,
+      "witness_journal": "incomplete",
+      "witness_journal_preserved": true
+    },
+    "fixture_observation_failed": {
+      "cause": "injected",
+      "controller_released": true,
+      "controller_signaled_before_guard": false,
+      "exit_roles": [
+        "controller",
+        "owner",
+        "relay",
+        "root",
+        "server"
+      ],
+      "fixture_eof": "unavailable",
+      "gap": "fixture_observation_failed",
+      "guard_termination_succeeded": true,
+      "jobs": null,
+      "outcome": "unavailable",
+      "phase": "actors_verified",
+      "recovery": "unsettled",
+      "registered": [
+        "driver",
+        "controller",
+        "witness",
+        "owner",
+        "server",
+        "root",
+        "relay"
+      ],
+      "valid": true,
+      "witness_exit": 94,
+      "witness_journal": "incomplete",
+      "witness_journal_preserved": true
+    },
+    "in_flight": {
+      "cause": "injected",
+      "controller_released": true,
+      "controller_signaled_before_guard": false,
+      "exit_roles": [
+        "controller",
+        "owner",
+        "relay",
+        "root",
+        "server"
+      ],
+      "fixture_eof": "unavailable",
+      "gap": null,
+      "guard_termination_succeeded": true,
+      "jobs": {
+        "fixture": {
+          "active": 0,
+          "members": [],
+          "total": 1
+        },
+        "guard": {
+          "active": 0,
+          "members": [],
+          "total": 5
+        },
+        "subject": {
+          "active": 0,
+          "members": [],
+          "total": 2
+        }
+      },
+      "outcome": "unavailable",
+      "phase": "in_flight",
+      "recovery": "settled",
+      "registered": [
+        "driver",
+        "controller",
+        "witness",
+        "owner",
+        "server",
+        "root",
+        "relay"
+      ],
+      "valid": true,
+      "witness_exit": 94,
+      "witness_journal": "incomplete",
+      "witness_journal_preserved": true
+    },
+    "response_verified": {
+      "cause": "injected",
+      "controller_released": true,
+      "controller_signaled_before_guard": false,
+      "exit_roles": [
+        "controller",
+        "owner",
+        "relay",
+        "root",
+        "server"
+      ],
+      "fixture_eof": "unavailable",
+      "gap": null,
+      "guard_termination_succeeded": true,
+      "jobs": {
+        "fixture": {
+          "active": 0,
+          "members": [],
+          "total": 1
+        },
+        "guard": {
+          "active": 0,
+          "members": [],
+          "total": 5
+        },
+        "subject": {
+          "active": 0,
+          "members": [],
+          "total": 2
+        }
+      },
+      "outcome": "unavailable",
+      "phase": "response_verified",
+      "recovery": "settled",
+      "registered": [
+        "driver",
+        "controller",
+        "witness",
+        "owner",
+        "server",
+        "root",
+        "relay"
+      ],
+      "valid": true,
+      "witness_exit": 94,
+      "witness_journal": "incomplete",
+      "witness_journal_preserved": true
+    }
+  }
+}
