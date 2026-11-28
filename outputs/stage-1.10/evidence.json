@@ -1,0 +1,405 @@
+{
+  "authorization": {
+    "account_or_config_changes": 0,
+    "authorized_now": 0,
+    "live_provider_sessions": 0,
+    "native_qualification_started": false,
+    "provider_api_calls": 0,
+    "provider_processes_started": 0,
+    "routes": {
+      "antigravity": "NO-GO",
+      "codex": "NO-GO",
+      "grok": "NO-GO"
+    }
+  },
+  "baseline": "21302b51eec4b15932b4262aaea9d98d6048a6c5",
+  "constitution": "0adf5ecee5f7f96ce3749944dc097a003731a6e9",
+  "driver_loss": {
+    "actors_verified": {
+      "case": "actors_verified",
+      "controller_released": true,
+      "driver_acknowledgment": false,
+      "driver_exit": 97,
+      "driver_journal": "incomplete",
+      "driver_journal_mutation_denied": true,
+      "driver_journal_preserved": false,
+      "driver_journal_read_only": true,
+      "driver_journal_same_file": true,
+      "driver_journal_used_for_recovery": false,
+      "driver_observation_access": 1052672,
+      "exit_roles": [
+        "controller",
+        "owner",
+        "relay",
+        "root",
+        "server"
+      ],
+      "fixture_eof": "unavailable",
+      "gap": null,
+      "guard_exit_requested": 124,
+      "guard_termination_succeeded": true,
+      "jobs": {
+        "fixture": {
+          "active": 0,
+          "members": [],
+          "total": 1
+        },
+        "guard": {
+          "active": 0,
+          "members": [],
+          "total": 5
+        },
+        "subject": {
+          "active": 0,
+          "members": [],
+          "total": 2
+        }
+      },
+      "outcome": "unavailable",
+      "phase": "actors_verified",
+      "recovery": "settled",
+      "valid": true,
+      "witness_alive_after_driver_exit": true
+    },
+    "before_release": {
+      "case": "before_release",
+      "controller_released": false,
+      "driver_acknowledgment": false,
+      "driver_exit": 97,
+      "driver_journal": "incomplete",
+      "driver_journal_mutation_denied": true,
+      "driver_journal_preserved": false,
+      "driver_journal_read_only": true,
+      "driver_journal_same_file": true,
+      "driver_journal_used_for_recovery": false,
+      "driver_observation_access": 1052672,
+      "exit_roles": [
+        "controller"
+      ],
+      "fixture_eof": "unavailable",
+      "gap": null,
+      "guard_exit_requested": 124,
+      "guard_termination_succeeded": true,
+      "jobs": {
+        "fixture": {
+          "active": 0,
+          "members": [],
+          "total": 0
+        },
+        "guard": {
+          "active": 0,
+          "members": [],
+          "total": 1
+        },
+        "subject": {
+          "active": 0,
+          "members": [],
+          "total": 0
+        }
+      },
+      "outcome": "unavailable",
+      "phase": "before_release",
+      "recovery": "settled",
+      "valid": true,
+      "witness_alive_after_driver_exit": true
+    },
+    "driver_journal_missing": {
+      "case": "driver_journal_missing",
+      "controller_released": false,
+      "driver_acknowledgment": false,
+      "driver_exit": 97,
+      "driver_journal": "missing",
+      "driver_journal_mutation_denied": false,
+      "driver_journal_preserved": false,
+      "driver_journal_read_only": false,
+      "driver_journal_same_file": false,
+      "driver_journal_used_for_recovery": false,
+      "driver_observation_access": 1052672,
+      "exit_roles": [
+        "controller"
+      ],
+      "fixture_eof": "unavailable",
+      "gap": null,
+      "guard_exit_requested": 124,
+      "guard_termination_succeeded": true,
+      "jobs": {
+        "fixture": {
+          "active": 0,
+          "members": [],
+          "total": 0
+        },
+        "guard": {
+          "active": 0,
+          "members": [],
+          "total": 1
+        },
+        "subject": {
+          "active": 0,
+          "members": [],
+          "total": 0
+        }
+      },
+      "outcome": "unavailable",
+      "phase": "before_release",
+      "recovery": "settled",
+      "valid": true,
+      "witness_alive_after_driver_exit": true
+    },
+    "fixture_observation_withheld": {
+      "case": "fixture_observation_withheld",
+      "controller_released": true,
+      "driver_acknowledgment": false,
+      "driver_exit": 97,
+      "driver_journal": "incomplete",
+      "driver_journal_mutation_denied": true,
+      "driver_journal_preserved": false,
+      "driver_journal_read_only": true,
+      "driver_journal_same_file": true,
+      "driver_journal_used_for_recovery": false,
+      "driver_observation_access": 1052672,
+      "exit_roles": [
+        "controller",
+        "owner",
+        "relay",
+        "root",
+        "server"
+      ],
+      "fixture_eof": "unavailable",
+      "gap": "fixture_observation_withheld",
+      "guard_exit_requested": 124,
+      "guard_termination_succeeded": true,
+      "jobs": null,
+      "outcome": "unavailable",
+      "phase": "actors_verified",
+      "recovery": "unsettled",
+      "valid": true,
+      "witness_alive_after_driver_exit": true
+    },
+    "in_flight": {
+      "case": "in_flight",
+      "controller_released": true,
+      "driver_acknowledgment": false,
+      "driver_exit": 97,
+      "driver_journal": "incomplete",
+      "driver_journal_mutation_denied": true,
+      "driver_journal_preserved": false,
+      "driver_journal_read_only": true,
+      "driver_journal_same_file": true,
+      "driver_journal_used_for_recovery": false,
+      "driver_observation_access": 1052672,
+      "exit_roles": [
+        "controller",
+        "owner",
+        "relay",
+        "root",
+        "server"
+      ],
+      "fixture_eof": "unavailable",
+      "gap": null,
+      "guard_exit_requested": 124,
+      "guard_termination_succeeded": true,
+      "jobs": {
+        "fixture": {
+          "active": 0,
+          "members": [],
+          "total": 1
+        },
+        "guard": {
+          "active": 0,
+          "members": [],
+          "total": 5
+        },
+        "subject": {
+          "active": 0,
+          "members": [],
+          "total": 2
+        }
+      },
+      "outcome": "unavailable",
+      "phase": "in_flight",
+      "recovery": "settled",
+      "valid": true,
+      "witness_alive_after_driver_exit": true
+    },
+    "response_verified": {
+      "case": "response_verified",
+      "controller_released": true,
+      "driver_acknowledgment": false,
+      "driver_exit": 97,
+      "driver_journal": "incomplete",
+      "driver_journal_mutation_denied": true,
+      "driver_journal_preserved": false,
+      "driver_journal_read_only": true,
+      "driver_journal_same_file": true,
+      "driver_journal_used_for_recovery": false,
+      "driver_observation_access": 1052672,
+      "exit_roles": [
+        "controller",
+        "owner",
+        "relay",
+        "root",
+        "server"
+      ],
+      "fixture_eof": "unavailable",
+      "gap": null,
+      "guard_exit_requested": 124,
+      "guard_termination_succeeded": true,
+      "jobs": {
+        "fixture": {
+          "active": 0,
+          "members": [],
+          "total": 1
+        },
+        "guard": {
+          "active": 0,
+          "members": [],
+          "total": 5
+        },
+        "subject": {
+          "active": 0,
+          "members": [],
+          "total": 2
+        }
+      },
+      "outcome": "unavailable",
+      "phase": "response_verified",
+      "recovery": "settled",
+      "valid": true,
+      "witness_alive_after_driver_exit": true
+    }
+  },
+  "fixture": {
+    "dataset_sha256": "1eb47cd4ebc554a490b3cc439440f927fced1cc052aa3d634cdd2e97941092f8",
+    "operation": "repo_health_v1",
+    "package_sha256": "9063cd629145fee025a6330dd969a6bb608bc2571cca72dde5860947652a3686"
+  },
+  "historical_files_verified": 150,
+  "measured_windows_reference": {
+    "cases": {
+      "actors_verified": {
+        "driver_snapshot": {
+          "bytes": 5559,
+          "sha256": "5e92d0f11e47344e4d3e02419cf00f627100a6f50cb1dedb8e3cc56c644e64fa"
+        },
+        "elapsed_ns": 30591600,
+        "exit_codes": {
+          "controller": 124,
+          "owner": 124,
+          "relay": 124,
+          "root": 124,
+          "server": 124
+        }
+      },
+      "before_release": {
+        "driver_snapshot": {
+          "bytes": 3237,
+          "sha256": "d36a74e5d8098ea49979b3f0965b8f35b79983d31373fc7ec749db1857f5a7fe"
+        },
+        "elapsed_ns": 20464600,
+        "exit_codes": {
+          "controller": 124
+        }
+      },
+      "driver_journal_missing": {
+        "driver_snapshot": null,
+        "elapsed_ns": 18403900,
+        "exit_codes": {
+          "controller": 124
+        }
+      },
+      "fixture_observation_withheld": {
+        "driver_snapshot": {
+          "bytes": 5552,
+          "sha256": "59b0654fa2a8dcee460bfdef64587935cdb0ca1258abfbdfad12674207716229"
+        },
+        "elapsed_ns": 27880800,
+        "exit_codes": {
+          "controller": 124,
+          "owner": 124,
+          "relay": 124,
+          "root": 124,
+          "server": 124
+        }
+      },
+      "in_flight": {
+        "driver_snapshot": {
+          "bytes": 5539,
+          "sha256": "0c343343de3e01a6c12f7eeb13becfa23188a62174309bed221cbfd8ab7b7cc0"
+        },
+        "elapsed_ns": 29879200,
+        "exit_codes": {
+          "controller": 124,
+          "owner": 124,
+          "relay": 124,
+          "root": 124,
+          "server": 124
+        }
+      },
+      "response_verified": {
+        "driver_snapshot": {
+          "bytes": 5562,
+          "sha256": "9042d1987dfb388bed863c29563d4df44f857d00f075b9a56d51fc523a11d1ce"
+        },
+        "elapsed_ns": 31327200,
+        "exit_codes": {
+          "controller": 124,
+          "owner": 124,
+          "relay": 124,
+          "root": 124,
+          "server": 124
+        }
+      }
+    },
+    "python": "3.14.3"
+  },
+  "normal_control": {
+    "exit_codes": {
+      "controller": 0,
+      "owner": 0,
+      "relay": 0,
+      "root": 0,
+      "server": 0
+    },
+    "final_job_accounting": {
+      "fixture": {
+        "active": 0,
+        "members": [],
+        "total": 1
+      },
+      "guard": {
+        "active": 0,
+        "members": [],
+        "total": 5
+      },
+      "subject": {
+        "active": 0,
+        "members": [],
+        "total": 2
+      }
+    },
+    "fixture_eof": "observed",
+    "outcome": "observed_success",
+    "wire": {
+      "request": {
+        "bytes": 248,
+        "sha256": "73e23193e5512dc620cb42a50fca93b74dc3b81a4aeb96348b1e96f23128b97f"
+      },
+      "response": {
+        "bytes": 6953,
+        "sha256": "bf90f56726d19364d908a2cf1bc90269ee81e5beffc8c9f41525a30c80f50226"
+      }
+    }
+  },
+  "recovery_budget_ms": 8000,
+  "schema": "wpai.benchmark.driver-loss-public-evidence.v1",
+  "stage_1_7_matrix_sha256": "9b9f7e9ffa4e8bb7d9a34c251ff9aac3df797396a7383827a3365e881b8f0559",
+  "stage_1_8_1_evidence_sha256": "fea6a6fa47ae6f35c4b304be195d07766b5002b9cdd74639d8402f7989b4a55c",
+  "stage_1_9_1_evidence_sha256": "2f5f20a1fef6b1ca531ce7733dbffd996320304ed6db1e933a51a5d4aeb9dd02",
+  "stage_1_9_1_manifest_sha256": "983a263cf06e21b5ff9b46f628f082e8e6c45d5c4e5fb1bca84ce70336e43139",
+  "witness_job_access": {
+    "fixture": 4,
+    "guard": 12,
+    "subject": 4
+  },
+  "witness_journal_schema": "wpai.benchmark.independent-driver-loss-witness.v1"
+}
