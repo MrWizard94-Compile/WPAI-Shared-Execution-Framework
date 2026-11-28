@@ -114,6 +114,9 @@ def validate(data, checkpoint, driver_data, driver_ref, attachment):
             exit_row, observed_until = proof.expect(
                 "process_exit", role=role, process=records[role]["process"], creation=records[role]["creation"],
                 code=VALID_EXIT, source="WaitForSingleObject+GetExitCodeProcess")
+            if force["succeeded"]:
+                require(exit_row["code"] == RECOVERED_EXIT,
+                        f"Guard exit for {role} was {exit_row['code']}, expected {RECOVERED_EXIT}")
             exits[role] = exit_row["code"]
         final, recorded = proof.expect("recovery_end", end_ns=lambda value: type(value) is int,
                                       elapsed_ns=lambda value: type(value) is int and value >= 0,
@@ -133,8 +136,6 @@ def validate(data, checkpoint, driver_data, driver_ref, attachment):
                 job = final["jobs"][scope]
                 require(type(job) is dict and job == expected and type(job["active"]) is int and type(job["total"]) is int,
                         "Invalid final job accounting")
-            if at == "before_release":
-                require(exits["controller"] == RECOVERED_EXIT, "Wrong suspended controller exit")
         else:
             require(final["jobs"] is None and (final["gap"] == "guard_request_failed") == (not force["succeeded"]),
                     "Unsettled recovery cannot claim final accounting")

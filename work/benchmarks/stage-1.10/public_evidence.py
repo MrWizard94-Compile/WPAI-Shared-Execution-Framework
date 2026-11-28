@@ -76,13 +76,16 @@ def check_reference(reference, results):
     for case, item in reference["cases"].items():
         require(item.keys() == MEASURED | {"driver_snapshot"}
                 and type(item["elapsed_ns"]) is int and 0 <= item["elapsed_ns"] <= BUDGET_NS
-                and item["exit_codes"].keys() == results[case]["exit_codes"].keys()
+                and type(item["exit_codes"]) is dict
                 and all(VALID_EXIT(value) for value in item["exit_codes"].values()), "Invalid measured recovery")
+        replayed = results[case]["exit_codes"]
+        require(item["exit_codes"] == replayed,
+                f"{case}: archived exits {item['exit_codes']} differ from replayed exits {replayed}")
         snapshot = item["driver_snapshot"]
         if case == MISSING:
             require(snapshot is None, "Missing driver journal has a false snapshot")
         else:
-            require(snapshot.keys() == {"bytes", "sha256"} and type(snapshot["bytes"]) is int
+            require(type(snapshot) is dict and snapshot.keys() == {"bytes", "sha256"} and type(snapshot["bytes"]) is int
                     and 0 < snapshot["bytes"] <= STORAGE_LIMIT and token(snapshot["sha256"]),
                     "Invalid driver snapshot")
 

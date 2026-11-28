@@ -1,12 +1,15 @@
 """Exercise real Windows driver deaths and rechained evidence mutations."""
 
 from contextlib import ExitStack
+from copy import deepcopy
 from pathlib import Path
 import sys
 import time
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# Resolve this verifier before the accepted stages add their script directories.
+from public_evidence import OUTPUT, check_reference
 from boundary_110 import DRIVER_EXIT, MISSING, PHASES, POLL_MS, STAGE_19, WITHHELD, phase, win
 from boundary import JOBS, OBSERVE_PROCESS, RECOVERED_EXIT, WITNESS_MASKS
 from cases import driver_losses, normal_control
@@ -191,6 +194,40 @@ class Mutations(unittest.TestCase):
         events[at(events, "process_exit", role="root")]["role"] = "phantom"
         self.reject(events)
 
+    def test_successful_guard_rejects_wrong_exit_values(self):
+        for case, role, code in (("response_verified", "controller", 0), ("actors_verified", "owner", 125),
+                                 ("in_flight", "relay", 97), ("before_release", "controller", 0),
+                                 (WITHHELD, "server", 125)):
+            with self.subTest(case=case, role=role, code=code):
+                raw, checkpoint, driver, refs, attachment, result = driver_losses()[case]
+                self.assertEqual(result["exit_codes"][role], RECOVERED_EXIT)
+                events = records(raw)
+                events[at(events, "process_exit", role=role)]["code"] = code
+                changed = validate(rechain(events), checkpoint, driver, refs, attachment)
+                self.assertEqual(changed["outcome"], "invalid")
+                self.assertIn(f"Guard exit for {role}", changed["reason"])
+
+    def test_settled_guard_rejects_missing_exit_even_if_others_match(self):
+        events = records(self.raw)
+        del events[at(events, "process_exit", role="owner")]
+        self.reject(events)
+
+    def test_failed_guard_preserves_only_actually_recorded_exits(self):
+        events = [event for event in records(self.raw)
+                  if event["event"] != "process_exit" or event["role"] == "controller"]
+        events[at(events, "guard_termination")].update(succeeded=False, error=5)
+        events[at(events, "process_exit", role="controller")]["code"] = 0
+        events[at(events, "recovery_end")].update(jobs=None, gap="guard_request_failed")
+        events[at(events, "unavailable")]["process_exits"] = ["owner", "relay", "root", "server"]
+        events[at(events, "terminal")]["recovery"] = "unsettled"
+        observed = validate(rechain(events), self.checkpoint, self.driver, self.refs, self.attachment)
+        self.assertTrue(observed["valid"])
+        self.assertFalse(observed["guard_termination_succeeded"])
+        self.assertEqual(observed["outcome"], "unavailable")
+        self.assertEqual(observed["recovery"], "unsettled")
+        self.assertIsNone(observed["jobs"])
+        self.assertEqual(observed["exit_codes"], {"controller": 0})
+
     def test_recovery_clock_and_fixture_outcome_cannot_be_forged(self):
         self.mutate("recovery_end", elapsed_ns=-1)
         events = records(self.raw)
@@ -231,3 +268,33 @@ class Mutations(unittest.TestCase):
         self.reject(events)
         for raw in (self.raw[:-1], b" " + self.raw, self.raw.replace(b'"event":"start"', b'"event":"start","event":"start"', 1)):
             self.assertEqual(validate(raw, self.checkpoint, self.driver, self.refs, self.attachment)["outcome"], "invalid")
+
+
+class ReferenceEvidence(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.reference = parse((OUTPUT / "evidence.json").read_bytes())["measured_windows_reference"]
+        cls.results = {case: capture[-1] for case, capture in driver_losses().items()}
+
+    def test_archived_exit_values_must_match_live_replay_in_every_case(self):
+        check_reference(self.reference, self.results)
+        for case in self.results:
+            with self.subTest(case=case):
+                changed = deepcopy(self.reference)
+                changed["cases"][case]["exit_codes"]["controller"] = 0
+                with self.assertRaisesRegex(ValueError, f"{case}: archived exits"):
+                    check_reference(changed, self.results)
+
+    def test_reference_rejects_changed_coverage_python_and_snapshot(self):
+        missing = deepcopy(self.reference)
+        del missing["cases"][MISSING]
+        unknown = deepcopy(self.reference)
+        unknown["cases"]["unexpected"] = unknown["cases"]["before_release"]
+        version = {**self.reference, "python": "3.11.0"}
+        fingerprint = deepcopy(self.reference)
+        fingerprint["cases"]["in_flight"]["driver_snapshot"]["sha256"] = "malformed"
+        for kind, reference in (("missing", missing), ("unknown", unknown), ("version", version),
+                                ("fingerprint", fingerprint)):
+            with self.subTest(kind=kind):
+                with self.assertRaises(ValueError):
+                    check_reference(reference, self.results)
