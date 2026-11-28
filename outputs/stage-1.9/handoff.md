@@ -49,4 +49,4 @@ The fallback outcome and fixture EOF remain unavailable. With no witness journal
 
 The verifier checks the four accepted checkpoint results, their measurements, and the withheld fixture result against the original public evidence hash. The withheld case stays unsettled. The historical inventory still covers the same 137 byte-identical files. This test covers a synthetic startup exit before journal creation. System failure and native-provider activity remain outside its scope. [Evidence](evidence.json) · [Manifest](manifest.sha256)
 
-The correction requires both Python Windows jobs to pass on its implementation commit and the separate closeout commit.
+The correction's `Windows tests` push to `main` at `b66f78153d1bbecf53c54e9930661335f878719d` concluded `success`. Python 3.10.11 and 3.14.3 each passed all eleven verification steps. The separate closeout push requires its own exact-SHA verification. [Run 46177616525](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46177616525)
