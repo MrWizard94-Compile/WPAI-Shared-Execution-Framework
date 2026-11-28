@@ -34,7 +34,7 @@ The project baseline was `42a6bbce98fe3b27604229dede034614f00b23dd`, and the fro
 | A17 | PASS | Frozen Stage 1.8 tests and normal control passed. |
 | A18 | PASS | 137 historical source and evidence files matched byte-for-byte. [Inventory](historical.sha256) |
 | A19 | PASS | Replayed stable evidence and verified the publication hashes. [Manifest](manifest.sha256) |
-| A20 | PENDING | Hosted Windows implementation verification runs after the implementation push. |
+| A20 | PASS | The `Windows tests` push workflow on `main` at `5c5561b45ad24553ac1343d77ecfa955a5c4375c` concluded `success`. Python 3.10.11 and 3.14.3 each passed all eleven verification steps. [Run 46175176098](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46175176098) |
 | A21 | EXTERNAL CHECK | The final closeout push requires independent exact-SHA Windows verification. |
 | A22 | PASS | Initial inventory was `main` only with zero pull requests. Final inventory is checked with closeout. |
 | A23 | PASS | Codex, Antigravity and Grok remain NO-GO with zero authorization. |
