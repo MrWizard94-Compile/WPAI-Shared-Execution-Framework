@@ -36,3 +36,19 @@ The baseline was `59978aae05bd062e9ab93a4dea56a9498a88845f`. The accepted WPAI C
 | A20 | PASS | Exact starting inventory was only `main` with zero pull requests. Native NO-GO is unchanged. |
 
 Local Windows checks ran with warnings treated as errors on Python 3.10.11 and 3.14.3. Remaining scope limits include native provider isolation and lifecycle, witness loss, power loss, kernel failure and arbitrary OS failure.
+
+## Stage 1.8.1 emergency validation correction
+
+The published validator at `f10924435b64d44b965a64740b17e910ea45d5fb` was tested before editing with a real Windows run of `run_case("normal", unexpected_loss=True)`. The witness recorded zero active processes in all three jobs, totals of 0 for subject, 0 for fixture and 1 for guard, and controller exit code 93. The loss occurred while the controller was still suspended, before any actor could launch.
+
+| Rechained change | Original validator | Corrected validator |
+|---|---|---|
+| Substitute full-run totals of 2, 1 and 5 | Accepted as settled | Rejects totals unsupported by the startup record and retained process registrations. |
+| Omit the controller exit while retaining the terminal pipe read | Accepted as settled | Requires the registered controller's exit code and checks the expected early injection code. |
+| Add an unregistered server exit | Rejected | Still rejects exit evidence for unregistered roles. |
+
+Emergency settlement now requires an empty membership list, zero active processes and exact totals derived from the validated registrations for every job. The exit map must cover every registered non-witness process and agree with any exit already verified in the journal. The validator checks the emergency pipe status and elapsed time against prior observations when available. An unsettled record keeps job accounting null, reports only available exit evidence and remains unavailable.
+
+The rechained tests in `test_journal.py` reject phantom and incorrect totals, missing or inconsistent exits, unregistered roles, nonempty settled jobs, invalid timing and forged success. They also cover the original live emergency record, an unsettled record with unavailable observations, partial startup and recovery after prior kernel observations. The normal control, four planned controller-loss outcomes and measured Windows reference values reproduce byte-for-byte. [Evidence](evidence.json) · [Manifest](manifest.sha256)
+
+The correction requires both Python 3.10.11 and 3.14.3 Windows jobs to pass on the exact implementation push and the later closeout push.

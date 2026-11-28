@@ -191,27 +191,51 @@ def validate_unavailable(events, case):
         prefix.boot(case)
         prefix.normal() if case == "normal" else prefix.fault(case)
     except EOFError:
-        pass  # A structurally valid prefix ended before the expected terminal proof.
+        require(prefix.index == len(prefix.events), "Unexpected events after an incomplete emergency prefix")
     else:
         raise ValueError("A finalized scenario cannot be followed by emergency recovery")
     proof = Evidence(events[-2:])
-    row, _ = proof.expect(
+    row, emergency_at = proof.expect(
         "emergency", reason=lambda item: item in ("controller_pipe_closed", "bounded_deadline", "invalid_or_unsettled"),
         settled=lambda item: type(item) is bool, elapsed_ns=lambda item: type(item) is int and item >= 0,
         controller_terminal=lambda item: item is None or TERMINAL_STATUS(item),
         exits=lambda item: type(item) is dict, jobs=lambda item: item is None or type(item) is dict,
     )
-    require(row["exits"].keys() <= set(prefix.identities) - {"witness"}
-            and all(VALID_EXIT(code) for code in row["exits"].values()), "Invalid emergency exit observation")
+    registered = prefix.identities.keys() - {"witness"}
+    exits = row["exits"]
+    require(exits.keys() <= registered and all(VALID_EXIT(code) for code in exits.values()),
+            "Invalid emergency exit observation")
+    known_exits = {item["role"]: item["code"] for item, _ in prefix.trace if item["event"] == "exit"}
+    known_exits.update(prefix.exit_codes)
+    require(all(exits.get(role) == code for role, code in known_exits.items()),
+            "Emergency exits disagree with retained exit evidence")
+
+    terminal_read = next((item["status"] for item, _ in prefix.events if item["event"] == "controller_pipe_terminal"),
+                         None)
+    require(terminal_read is None or row["controller_terminal"] == terminal_read,
+            "Emergency controller pipe status disagrees with the verified prefix")
     if row["reason"] == "controller_pipe_closed":
         require(TERMINAL_STATUS(row["controller_terminal"]), "Missing emergency controller pipe observation")
+    if "controller" in exits and row["controller_terminal"] is not None and not any(
+            item["event"] == "protected_storage" for item, _ in prefix.events):
+        require(exits["controller"] == INJECTED_EXIT, "Expected injected early controller exit")
+
     if row["settled"]:
         require(row["jobs"] is not None and set(row["jobs"]) == set(JOBS)
                 and row["elapsed_ns"] <= RECOVERY_MS * 1_000_000,
                 "Unproved or unbounded emergency cleanup")
+        started = next((item["start_ns"] for item, _ in prefix.events if item["event"] == "recovery_started"), None)
+        if started is not None:
+            require(row["elapsed_ns"] <= emergency_at - started <= RECOVERY_MS * 1_000_000,
+                    "Emergency elapsed time differs from the verified recovery clock")
+        require(exits.keys() == registered, "Emergency exit evidence is incomplete")
         for scope, item in row["jobs"].items():
-            require(item.keys() == {"active", "members", "total"} and type(item["active"]) is int and item["active"] == 0
-                    and item["members"] == [] and type(item["total"]) is int and 0 <= item["total"] <= totals("normal")[scope],
+            # Each registered identity has a verified membership in the fixed topology.
+            expected = sum(scope in MEMBERSHIP[role] for role in registered)
+            require(f"{scope}_before_release" in prefix.accounting and type(item) is dict
+                    and item.keys() == {"active", "members", "total"}
+                    and type(item["active"]) is int and item["active"] == 0 and item["members"] == []
+                    and type(item["total"]) is int and item["total"] == expected,
                     "Emergency job accounting differs")
     else:
         require(row["jobs"] is None, "An unsettled emergency cannot contain final job accounting")

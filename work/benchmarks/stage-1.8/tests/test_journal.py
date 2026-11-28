@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from boundary import RECOVERY_MS
+from boundary import INJECTED_EXIT, RECOVERY_MS
 from contract import canonical, parse
 from driver import run_case
 from journal import validate
@@ -109,6 +109,130 @@ class StrictJournal(unittest.TestCase):
         self.reject(records)
         records = self.records(self.early)
         records[at(records, "emergency")]["controller_terminal"] = None
+        self.reject(records)
+
+    def test_live_early_emergency_has_exact_totals_and_controller_exit(self):
+        original = validate(self.early)
+        self.assertEqual(validate(rechain(self.records(self.early))), original)
+        self.assertTrue(original["valid"] and original["bounded_recovery"])
+        self.assertEqual(original["outcome"], "unavailable")
+        self.assertEqual(original["fixture_eof"], "unavailable")
+        self.assertEqual(original["exit_codes"], {"controller": INJECTED_EXIT})
+        self.assertEqual(original["final_job_accounting"], {
+            scope: {"total": total, "active": 0, "members": []}
+            for scope, total in (("subject", 0), ("fixture", 0), ("guard", 1))
+        })
+
+    def test_emergency_job_totals_reject_phantom_processes(self):
+        for totals in ({"subject": 2}, {"fixture": 1}, {"guard": 0}, {"guard": 2},
+                       {"subject": 2, "fixture": 1, "guard": 5}):
+            with self.subTest(totals=totals):
+                records = self.records(self.early)
+                jobs = records[at(records, "emergency")]["jobs"]
+                for scope, total in totals.items():
+                    jobs[scope]["total"] = total
+                self.reject(records)
+
+    def test_emergency_exits_require_the_known_controller_and_registered_roles(self):
+        for exits in ({}, {"controller": 0}, {"controller": 124},
+                      {"controller": INJECTED_EXIT, "server": 124},
+                      {"controller": INJECTED_EXIT, "unknown": 124}):
+            with self.subTest(exits=exits):
+                records = self.records(self.early)
+                records[at(records, "emergency")]["exits"] = exits
+                self.reject(records)
+
+    def test_emergency_settlement_requires_empty_jobs(self):
+        for fields in ({"active": 1}, {"members": ["controller"]}, {"active": 1, "members": ["controller"]}):
+            with self.subTest(fields=fields):
+                records = self.records(self.early)
+                records[at(records, "emergency")]["jobs"]["guard"].update(fields)
+                self.reject(records)
+
+    def test_settled_emergency_rejects_invalid_duration_and_success(self):
+        for elapsed_ns in (-1, RECOVERY_MS * 1_000_000 + 1):
+            with self.subTest(elapsed_ns=elapsed_ns):
+                records = self.records(self.early)
+                records[at(records, "emergency")]["elapsed_ns"] = elapsed_ns
+                self.reject(records)
+        records = self.records(self.early)
+        records[-1]["outcome"] = "observed_success"
+        self.reject(records)
+
+    def test_unsettled_emergency_preserves_unavailable_observations(self):
+        records = self.records(self.early)
+        emergency = records[at(records, "emergency")]
+        emergency.update(reason="bounded_deadline", settled=False, jobs=None, exits={},
+                         controller_terminal=None, elapsed_ns=RECOVERY_MS * 1_000_000 + 1)
+        result = validate(rechain(records))
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["outcome"], "unavailable")
+        self.assertEqual(result["fixture_eof"], "unavailable")
+        self.assertFalse(result["bounded_recovery"])
+        self.assertEqual(result["exit_codes"], {})
+        self.assertIsNone(result["controller_ReadFile"])
+        self.assertIsNone(result["final_job_accounting"])
+        emergency["jobs"] = {}
+        self.reject(records)
+
+    def test_later_emergency_agrees_with_prior_kernel_observations(self):
+        # Use actual retained exits and job samples from a planned loss, stopping before its terminal proof.
+        records = self.records()
+        settled = records[at(records, "recovery_settled")]
+        exits = {row["role"]: row["code"] for row in records if row["event"] == "exit"}
+        jobs = {row["scope"]: {key: row[key] for key in ("total", "active", "members")}
+                for row in records if row["event"] == "job" and row["phase"] == "final"}
+        terminal = {**records[-1], "outcome": "unavailable", "reason": "unscripted_loss_or_unsettled"}
+        emergency = {**self.records(self.early)[-2], "run": terminal["run"], "ns": settled["ns"],
+                     "elapsed_ns": settled["elapsed_ns"], "reason": "invalid_or_unsettled",
+                     "controller_terminal": records[at(records, "controller_pipe_terminal")]["status"],
+                     "jobs": jobs, "exits": exits}
+        records[at(records, "recovery_settled"):] = [emergency, terminal]
+        result = validate(rechain(records))
+        self.assertTrue(result["valid"] and result["bounded_recovery"])
+        self.assertEqual(result["outcome"], "unavailable")
+        self.assertEqual(result["exit_codes"], exits)
+        known = exits["relay"]
+        emergency["exits"] = {**exits, "relay": known + 1}
+        self.reject(records)
+        emergency.update(exits=exits, controller_terminal=None)
+        self.reject(records)
+        emergency["controller_terminal"] = result["controller_ReadFile"]
+        emergency["ns"] += RECOVERY_MS * 1_000_000 + 1
+        self.reject(records)
+        emergency.update(settled=False, jobs=None)
+        partial = validate(rechain(records))
+        self.assertTrue(partial["valid"])
+        self.assertEqual(partial["exit_codes"], exits)
+        self.assertFalse(partial["bounded_recovery"])
+        emergency["exits"] = {role: code for role, code in exits.items() if role != "relay"}
+        self.reject(records)
+
+    def test_emergency_counts_use_only_the_registered_partial_startup(self):
+        records = self.records(self.normal)
+        startup = records[:at(records, "registered", role="owner") + 1]
+        emergency, terminal = self.records(self.early)[-2:]
+        emergency["run"] = terminal["run"] = startup[0]["run"]
+        terminal["process"] = startup[at(startup, "registered", role="witness")]["process"]
+        emergency["jobs"]["guard"]["total"] = 2
+        fault = self.records()
+        emergency["exits"]["owner"] = fault[at(fault, "exit", role="owner")]["code"]
+        startup.extend((emergency, terminal))
+        result = validate(rechain(startup))
+        self.assertTrue(result["valid"] and result["bounded_recovery"])
+        self.assertEqual(result["final_job_accounting"], emergency["jobs"])
+        emergency["jobs"]["fixture"]["total"] = 1
+        self.reject(startup)
+
+    def test_emergency_rejects_unconsumed_rows_after_partial_actor_trace(self):
+        records = self.records(self.normal)
+        incomplete = records[:at(records, "actor_trace")]
+        emergency, terminal = self.records(self.early)[-2:]
+        emergency["run"] = terminal["run"] = incomplete[0]["run"]
+        terminal["process"] = incomplete[at(incomplete, "registered", role="witness")]["process"]
+        emergency.update(reason="bounded_deadline", jobs=None, settled=False, exits={}, controller_terminal=None)
+        self.assertTrue(validate(rechain([*incomplete, emergency, terminal]))["valid"])
+        records = [*incomplete, records[at(records, "controller_finished")], emergency, terminal]
         self.reject(records)
 
     def test_wire_checks_are_inherited_from_stage_16(self):
