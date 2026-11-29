@@ -15,6 +15,8 @@ PROVEN = "PROVEN"
 PARTIAL = "PARTIAL"
 UNKNOWN = "UNKNOWN"
 DISPROVEN = "DISPROVEN"
+PINNED_EXTERNAL_AUTH_DESIGNATION = "[UNSTABLE] FOR OPENAI INTERNAL USE ONLY - DO NOT USE."
+HOST_OWNED_APP_SERVER = "host_owned_app_server"
 
 NO_SESSION = (DISPROVEN, "This mechanism cannot acquire and use the existing grant.")
 LOCAL_MEMORY = (PROVEN, "Receiver credential state is confined to process memory for this path.")
@@ -38,12 +40,13 @@ ROUTES = {
          (PROVEN, "If already seeded with valid managed auth, refresh writes to the selected in-memory store."),
          REMOTE, POLICY),
     ),
-    "host_owned_app_server": (
+    HOST_OWNED_APP_SERVER: (
         "Standalone app-server with externally supplied ChatGPT tokens",
         ("app_protocol", "app_startup", "app_construct", "app_login", "app_transport",
          "app_refresh", "app_write", "app_resolution",
          "host_source", "host_refresh", "effective_policy", "vendor_effects", "app_current"),
-        ((PARTIAL, "Accepts ChatGPT token auth from a host that already owns a compatible grant."),
+        ((PARTIAL, "The pinned internal-only receiver can accept ChatGPT token auth from a host "
+          "that already owns a compatible grant."),
          (UNKNOWN, "No supported producer of ephemeral tokens from the existing first-party session is established."),
          (UNKNOWN, "The host's acquisition and the receiver's pre-login lookup are not proven storage-free."),
          (PARTIAL, "The bridge writes only to memory. Receiver startup and host IO remain unproven."),

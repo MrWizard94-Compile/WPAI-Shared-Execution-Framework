@@ -80,7 +80,7 @@
       "findings": {
         "existing_subscription_compatibility": {
           "state": "PARTIAL",
-          "detail": "Accepts ChatGPT token auth from a host that already owns a compatible grant."
+          "detail": "The pinned internal-only receiver can accept ChatGPT token auth from a host that already owns a compatible grant."
         },
         "token_acquisition_source": {
           "state": "UNKNOWN",
@@ -109,6 +109,10 @@
         "configuration_and_tool_isolation": {
           "state": "UNKNOWN",
           "detail": "Effective managed policy, startup behavior and secondary stores are not attested."
+        },
+        "pinned_public_support": {
+          "state": "DISPROVEN",
+          "detail": "The pinned receiver is marked [UNSTABLE] FOR OPENAI INTERNAL USE ONLY - DO NOT USE. Rolling documentation about host-owned authentication cannot confer public support on Codex 0.166.0."
         }
       },
       "version_match_strength": "PINNED_WITH_EXPLICIT_LIMITS",

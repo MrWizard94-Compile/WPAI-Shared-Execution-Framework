@@ -346,14 +346,14 @@
     {
       "id": "app_protocol",
       "classification": "VERSION_MATCHED_SOURCE",
-      "statement": "The pinned public protocol has an experimental externally supplied ChatGPT-token login input.",
-      "limit": "An experimental receiver is not a documented first-party token-export contract.",
+      "statement": "Codex 0.166.0 marks ChatgptAuthTokens '[UNSTABLE] FOR OPENAI INTERNAL USE ONLY - DO NOT USE.' The receiver accepts a client-supplied access token, workspace or account identifier, and optional plan type.",
+      "limit": "Technical receipt establishes neither a supported public integration in this release nor a supported public token-export or first-party session-handoff contract.",
       "path": "codex-rs/app-server-protocol/src/protocol/v2/account.rs",
       "revision": "6ff1e1ca3b30fc8b914720681fcf5fe62e95f856",
       "symbol": "LoginAccountParams::ChatgptAuthTokens",
-      "line_start": 92,
-      "line_end": 116,
-      "url": "https://github.com/openai/codex/blob/6ff1e1ca3b30fc8b914720681fcf5fe62e95f856/codex-rs/app-server-protocol/src/protocol/v2/account.rs#L92-L116",
+      "line_start": 98,
+      "line_end": 115,
+      "url": "https://github.com/openai/codex/blob/6ff1e1ca3b30fc8b914720681fcf5fe62e95f856/codex-rs/app-server-protocol/src/protocol/v2/account.rs#L98-L115",
       "file_sha256": "8768b6d379a1045522c72b678ac812e1e0aedfbf73f7948c31e479192ada76cc",
       "line_count": 859
     },
@@ -818,10 +818,10 @@
       "id": "app_current",
       "classification": "OFFICIAL_DOC_CURRENT_ONLY",
       "url": "https://learn.chatgpt.com/docs/app-server",
-      "section": "Account and authentication",
+      "section": "Auth endpoints and authentication modes",
       "accessed_on": "2026-11-29",
-      "statement": "Documents experimental host-owned ChatGPT tokens and host-owned refresh.",
-      "limit": "Does not grant the host access to tokens already held by another first-party process."
+      "statement": "The rolling OpenAI app-server documentation describes an experimental mode for a host that already owns the user's ChatGPT authentication lifecycle. That host provides the credentials and handles refresh.",
+      "limit": "The documentation does not describe exporting another application's existing session or establish public support for this interface in the pinned 0.166.0 release."
     },
     {
       "id": "config_current",
@@ -883,6 +883,7 @@
       "inputs": [
         "resolve",
         "memory_store",
+        "app_protocol",
         "app_login",
         "app_account",
         "legacy_rpc",
@@ -891,7 +892,7 @@
         "app_current",
         "auth_current"
       ],
-      "statement": "The reviewed interfaces do not establish a supported handoff from ordinary first-party session memory. The deprecated bearer response can expose a token under conditions but can refresh, supplies no refresh grant and requires access to a running RPC server that may not exist or be reachable.",
+      "statement": "The pinned internal-only receiver and the reviewed authentication interfaces do not establish a supported handoff from ordinary first-party session memory. The deprecated bearer response can expose a token under conditions but can refresh, supplies no refresh grant and requires access to a running RPC server that may not exist or be reachable.",
       "limit": "This is a bounded conclusion over the listed interfaces. It is not a claim that internal vendor implementations cannot have additional APIs."
     },
     {
@@ -912,13 +913,14 @@
       "id": "host_source",
       "classification": "UNKNOWN",
       "inputs": [
+        "app_protocol",
         "app_login",
         "app_transport",
         "legacy_export",
         "first_party"
       ],
       "statement": "There is no proven supported existing-session token producer, authorization to use it, lifetime guarantee or vetted first-party transport for the proposed new host.",
-      "limit": "The receiving protocol alone does not prove these conditions."
+      "limit": "The internal-only receiver accepts a credential after acquisition. Its implementation and current host-owned documentation do not establish a supported producer from another process."
     },
     {
       "id": "host_refresh",
@@ -927,10 +929,11 @@
         "app_refresh",
         "app_write",
         "first_party",
-        "siwc_app"
+        "siwc_app",
+        "app_current"
       ],
       "statement": "For an independent host supplied with ordinary first-party session material, the approved refresh owner, authority, storage destination and session effects are unresolved.",
-      "limit": "The known local receiving destination is the app-server's ephemeral map. That does not determine the host's destination."
+      "limit": "The receiver's process-local writeback and the current guide's delegation to an already-authorized host do not establish who may refresh another application's grant, where it would persist, or whether ordinary sessions would be affected."
     },
     {
       "id": "effective_policy",

@@ -8,7 +8,10 @@ from pathlib import Path, PurePosixPath
 import re
 from urllib.parse import urlsplit
 
-from routes import DISPROVEN, FIELDS, PARTIAL, PROVEN, ROUTES, UNKNOWN
+from routes import (
+    DISPROVEN, FIELDS, HOST_OWNED_APP_SERVER, PARTIAL, PINNED_EXTERNAL_AUTH_DESIGNATION,
+    PROVEN, ROUTES, UNKNOWN,
+)
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -20,7 +23,7 @@ RELEASE = "0.166.0"
 TAG = "rust-v0.166.0"
 TAG_OBJECT = "593389380740f7b4762771573c447ccfdc59742f"
 ARCHIVE_SHA = "465226897b0327c7670faed3cdf92dd960718e8880ad18aeec51f455fb16dcb2"
-LEDGER_SHA = "964d98281983135882414687535d12bc84a2c7806b41c56cec4283ac876158d1"
+LEDGER_SHA = "9e2ab60c36e4f423ff8404742eb92becaf999293c3977d3075d3b8fde38a5eaa"
 HISTORY_SHA = "f853deea10601f4691c68b6eb809e177e74e42976cc9067ab954bf125a9cb9ac"
 HISTORY_COUNT = 163
 PUBLIC_CODE = "https://github.com/openai/codex"
@@ -28,6 +31,7 @@ PROJECT = "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework
 DIGEST = re.compile(r"[a-f0-9]{64}")
 IDENTIFIER = re.compile(r"[a-z][a-z0-9_]*")
 PINNED_CLASSES = {"VERSION_MATCHED_SOURCE", "OFFICIAL_DOC_VERSION_MATCHED"}
+APP_PROTOCOL_PATH = "codex-rs/app-server-protocol/src/protocol/v2/account.rs"
 DERIVED_CLASSES = {"INFERENCE", "UNKNOWN"}
 HISTORIC = "HISTORICAL_REPOSITORY_EVIDENCE"
 ROLLING = "OFFICIAL_DOC_CURRENT_ONLY"
@@ -146,6 +150,16 @@ def validate_ledger(ledger, *, source_root=None, root=ROOT):
             inputs = claim.get("inputs")
             require(isinstance(inputs, list) and inputs and set(inputs) <= claims.keys() - {ident},
                     f"{ident}: unclassified supporting assumptions")
+    protocol = claims["app_protocol"]
+    require(protocol["classification"] == "VERSION_MATCHED_SOURCE" and protocol.get("revision") == PIN
+            and protocol.get("path") == APP_PROTOCOL_PATH
+            and protocol.get("symbol") == "LoginAccountParams::ChatgptAuthTokens"
+            and (protocol.get("line_start"), protocol.get("line_end")) == (98, 115),
+            "app_protocol: expected the exact pinned ChatgptAuthTokens definition")
+    require(PINNED_EXTERNAL_AUTH_DESIGNATION in protocol["statement"],
+            "app_protocol: pinned internal-only/do-not-use designation is required")
+    require(claims["app_current"]["classification"] == ROLLING,
+            "app_current: rolling documentation must remain current-only")
     # Pin the human-reviewed statements as well as verifying their shape. Changing the text,
     # classification, provenance or limits requires a new review, even for a valid source link.
     require(sha(canonical_json(ledger)) == LEDGER_SHA, "Ledger differs from the reviewed evidence")
@@ -156,7 +170,11 @@ def verify_source_file(root, claim):
     raw = (root / claim["path"]).read_bytes()
     ident = claim["id"]
     require(sha(raw) == claim["file_sha256"], f"{ident}: source bytes differ")
-    require(len(raw.decode("utf-8").splitlines()) == claim["line_count"], f"{ident}: source line count differs")
+    lines = raw.decode("utf-8").splitlines()
+    require(len(lines) == claim["line_count"], f"{ident}: source line count differs")
+    if ident == "app_protocol":
+        require([line.strip() for line in lines[97:98]] == [f"/// {PINNED_EXTERNAL_AUTH_DESIGNATION}"],
+                "app_protocol: pinned source does not show the internal-only/do-not-use designation")
 
 
 def build_matrix(claims):
@@ -168,6 +186,13 @@ def build_matrix(claims):
         require(bool(evidence) and set(evidence) <= claims.keys(), f"{ident}: unclassified route evidence")
         findings = {field: {"state": state, "detail": description}
                     for field, (state, description) in zip(FIELDS, results)}
+        if ident == HOST_OWNED_APP_SERVER:
+            findings["pinned_public_support"] = {
+                "state": DISPROVEN,
+                "detail": f"The pinned receiver is marked {PINNED_EXTERNAL_AUTH_DESIGNATION} "
+                          "Rolling documentation about host-owned authentication cannot confer "
+                          "public support on Codex 0.166.0.",
+            }
         classes = sorted({claims[claim]["classification"] for claim in evidence})
         candidates.append({
             "id": ident,
@@ -206,7 +231,7 @@ def validate_matrix(matrix, claims):
     for row, reviewed in zip(candidates, expected["candidates"]):
         ident = row["id"]
         findings = row.get("findings", {})
-        require(findings.keys() == set(FIELDS), f"{ident}: missing or unexpected route field")
+        require(findings.keys() == reviewed["findings"].keys(), f"{ident}: missing or unexpected route field")
         require(all(value.get("state") in FINDINGS and value.get("detail") for value in findings.values()),
                 f"{ident}: unclassified finding")
         all_proven = all(value["state"] == PROVEN for value in findings.values())

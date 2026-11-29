@@ -29,10 +29,40 @@ class EvidenceTests(unittest.TestCase):
         return matrix, route
 
     def test_current_document_relabelled_as_version_matched(self):
-        ledger, claim = self.mutate_claim("app_current")
-        claim["classification"] = "OFFICIAL_DOC_VERSION_MATCHED"
-        with self.assertRaisesRegex(evidence.EvidenceError, "rolling documentation"):
+        self.assertEqual(self.claims["app_current"]["classification"], "OFFICIAL_DOC_CURRENT_ONLY")
+        for classification in ("OFFICIAL_DOC_VERSION_MATCHED", "VERSION_MATCHED_SOURCE"):
+            with self.subTest(classification=classification):
+                ledger, claim = self.mutate_claim("app_current")
+                claim["classification"] = classification
+                with self.assertRaisesRegex(evidence.EvidenceError, "rolling documentation"):
+                    evidence.validate_ledger(ledger)
+                # Even disguised with a valid release locator, this claim remains current-only.
+                forged = deepcopy(self.claims["app_protocol"])
+                forged.update(id="app_current", classification=classification)
+                claim.clear()
+                claim.update(forged)
+                with self.assertRaisesRegex(evidence.EvidenceError, "must remain current-only"):
+                    evidence.validate_ledger(ledger)
+
+    def test_protocol_is_pinned_and_internal_only(self):
+        protocol = self.claims["app_protocol"]
+        self.assertEqual(protocol["classification"], "VERSION_MATCHED_SOURCE")
+        self.assertEqual(protocol["revision"], "6ff1e1ca3b30fc8b914720681fcf5fe62e95f856")
+        self.assertEqual((protocol["line_start"], protocol["line_end"]), (98, 115))
+        self.assertIn("[UNSTABLE] FOR OPENAI INTERNAL USE ONLY - DO NOT USE.", protocol["statement"])
+        ledger, claim = self.mutate_claim("app_protocol")
+        claim["revision"] = evidence.BASE
+        with self.assertRaisesRegex(evidence.EvidenceError, "wrong source revision"):
             evidence.validate_ledger(ledger)
+
+    def test_protocol_qualification_cannot_be_removed_or_weakened(self):
+        designation = "[UNSTABLE] FOR OPENAI INTERNAL USE ONLY - DO NOT USE."
+        for wording in ("", "Experimental", "[UNSTABLE] FOR OPENAI INTERNAL USE ONLY"):
+            with self.subTest(wording=wording):
+                ledger, claim = self.mutate_claim("app_protocol")
+                claim["statement"] = claim["statement"].replace(designation, wording)
+                with self.assertRaisesRegex(evidence.EvidenceError, "internal-only/do-not-use designation"):
+                    evidence.validate_ledger(ledger)
 
     def test_wrong_source_revision(self):
         ledger, claim = self.mutate_claim("app_write")
@@ -64,6 +94,7 @@ class EvidenceTests(unittest.TestCase):
             "token_acquisition_source": "Safe access to existing in-memory authentication.",
             "refresh_persistence_destination": "All refresh storage is memory only.",
             "provider_side_session_device_effects": "The existing session cannot change.",
+            "configuration_and_tool_isolation": "All effective policy and tools are isolated.",
         }
         for field, claim in cases.items():
             with self.subTest(field=field):
@@ -71,6 +102,32 @@ class EvidenceTests(unittest.TestCase):
                 route["findings"][field] = {"state": "PROVEN", "detail": claim}
                 route["remaining_unknowns"].remove(field)
                 with self.assertRaisesRegex(evidence.EvidenceError, "differs from reviewed proof"):
+                    evidence.validate_matrix(matrix, self.claims)
+
+    def test_host_public_support_cannot_be_promoted(self):
+        matrix, route = self.mutate_route()
+        support = route["findings"]["pinned_public_support"]
+        self.assertEqual(support["state"], "DISPROVEN")
+        self.assertFalse(route["eligible_for_future_proposal"])
+        support.update(state="PROVEN", detail="The rolling guide proves public support in this release.")
+        with self.assertRaisesRegex(evidence.EvidenceError, "differs from reviewed proof"):
+            evidence.validate_matrix(matrix, self.claims)
+
+    def test_pinned_support_is_a_required_proof_for_eligibility(self):
+        for keep_support in (True, False):
+            with self.subTest(keep_support=keep_support):
+                matrix, route = self.mutate_route()
+                for field, finding in route["findings"].items():
+                    if field != "pinned_public_support":
+                        finding["state"] = "PROVEN"
+                route["remaining_unknowns"] = []
+                route["eligible_for_future_proposal"] = True
+                if keep_support:
+                    error = "eligibility disagrees"
+                else:
+                    del route["findings"]["pinned_public_support"]
+                    error = "route field"
+                with self.assertRaisesRegex(evidence.EvidenceError, error):
                     evidence.validate_matrix(matrix, self.claims)
 
     def test_cannot_relabel_unknown_within_detail(self):
