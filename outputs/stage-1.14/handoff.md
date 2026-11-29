@@ -27,3 +27,9 @@ All three providers and all 45 previously assessed routes remain **NO-GO**. No r
 A candidate would need positive, pinned-release evidence for the supported source of the same grant, access exclusion for ordinary credentials, actual Windows principal and store boundaries, persistence and refresh destinations, provider-side effects, effective tool and configuration policy, and worker and lifecycle independence. The eleven dimensions are evaluated on each candidate separately. Ledger and manifest verification establishes reproducibility against committed bytes. The evidence class and original observation determine the scope of each finding. See [architecture](architecture.md), [provider matrix](provider-matrix.json), [route comparison](route-comparison.json) and [source ledger](source-ledger.json).
 
 Keep all three provider gates closed. Any further work should start with a separately scoped evidence review for one exact route and its unresolved proof requirements. Any later proposal would require positive evidence for every applicable dimension and a separate director decision. The frozen repeatability plan and historical session counts are unchanged.
+
+## Verification and publication
+
+The Windows tests workflow passed on the exact implementation commit `f6a200e960a10826dc9cb52b6e0cdb7d3052bd8f`. The run was triggered by a push to `main` and concluded `success`. Python 3.10.11 and Python 3.14.3 each passed all 16 verification steps, including Stage 1.14 and every prior step. [Hosted run 46251171697](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46251171697)
+
+Local Windows verification ran all 30 offline workflow commands. Each of Python 3.10.11 and 3.14.3 passed 290 tests, including all 17 Stage 1.14 tests, with warnings treated as errors. The two JSON matrices and nine-entry manifest reproduce byte-for-byte.
