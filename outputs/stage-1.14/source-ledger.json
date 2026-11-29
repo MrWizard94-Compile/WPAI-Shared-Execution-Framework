@@ -1,0 +1,1726 @@
+{
+  "schema_version": 1,
+  "project_baseline": "583ecb5363d8a019497dc96a41f745cbba6d029d",
+  "constitution": "0adf5ecee5f7f96ce3749944dc097a003731a6e9",
+  "artifacts": {
+    "stage17": {
+      "revision": "583ecb5363d8a019497dc96a41f745cbba6d029d",
+      "path": "outputs/stage-1.7/isolation-matrix.json",
+      "sha256": "9b9f7e9ffa4e8bb7d9a34c251ff9aac3df797396a7383827a3365e881b8f0559"
+    },
+    "future": {
+      "revision": "583ecb5363d8a019497dc96a41f745cbba6d029d",
+      "path": "outputs/stage-1.7/future-preflight-decisions.md",
+      "sha256": "9007402999f746d9222f625e25c7683e7e8daa306af0a8d081232b8d6adf71de"
+    },
+    "grok_runner": {
+      "revision": "583ecb5363d8a019497dc96a41f745cbba6d029d",
+      "path": "work/benchmarks/stage-1.2/agent_trials.py",
+      "sha256": "5ebece4a3a7c077936d0f86e5fd82483c3c7e8b676b9cb0a79ad5fff244a4bb8"
+    },
+    "grok_control": {
+      "revision": "583ecb5363d8a019497dc96a41f745cbba6d029d",
+      "path": "outputs/stage-1.2/runs/grok-control.json",
+      "sha256": "71ccad81c032922c438611ffb8190e606d69e38e7b764334806f5651b809ce5d"
+    },
+    "codex_ledger": {
+      "revision": "583ecb5363d8a019497dc96a41f745cbba6d029d",
+      "path": "outputs/stage-1.11/source-ledger.json",
+      "sha256": "9e2ab60c36e4f423ff8404742eb92becaf999293c3977d3075d3b8fde38a5eaa"
+    },
+    "codex_routes": {
+      "revision": "583ecb5363d8a019497dc96a41f745cbba6d029d",
+      "path": "outputs/stage-1.11/route-matrix.json",
+      "sha256": "bfe17eec6088ccaf90a685c2108fdfe84d009e20f4f6159901d4c01af87e8258"
+    },
+    "antigravity_ledger": {
+      "revision": "583ecb5363d8a019497dc96a41f745cbba6d029d",
+      "path": "outputs/stage-1.12/source-ledger.json",
+      "sha256": "f03c2c610d96686e788c60fb0d7bdd48a648a4b9cec0f0b08a9e41cf6d789976"
+    },
+    "antigravity_routes": {
+      "revision": "583ecb5363d8a019497dc96a41f745cbba6d029d",
+      "path": "outputs/stage-1.12/route-matrix.json",
+      "sha256": "35fd668a0645f581e3b96c17959856920ba25115aa146e0f749ce7d1db980831"
+    },
+    "grok_ledger": {
+      "revision": "583ecb5363d8a019497dc96a41f745cbba6d029d",
+      "path": "outputs/stage-1.13/source-ledger.json",
+      "sha256": "9dc36cd0d91668d26948a687b62e13f845df6afb13d6996f226ebe23c03095e1"
+    },
+    "grok_routes": {
+      "revision": "583ecb5363d8a019497dc96a41f745cbba6d029d",
+      "path": "outputs/stage-1.13/route-matrix.json",
+      "sha256": "89fe40fb3cb84824094d37a7d8aa195a30514db6083171737918659a8abed716"
+    }
+  },
+  "evidence": {
+    "codex.store_modes": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/0",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.memory_store": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/1",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.file_store": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/2",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.file_io": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/3",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.direct_keyring": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/4",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.windows_backend": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/5",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.encrypted_store": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/6",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.encrypted_master": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/7",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.encrypted_gate": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/8",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.auto_fallback": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/9",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.resolve": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/10",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.alternate_env": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/11",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.alternate_kind": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/12",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.auth_policy": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/13",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.managed_policy": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/14",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.startup_layers": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/15",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.refresh_auto": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/16",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.refresh_recovery": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/17",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.refresh_owner": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/18",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.refresh_write": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/19",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.write_guard": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/20",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.refresh_endpoint": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/21",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.chatgpt_tokens": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/22",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.app_login": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/23",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.app_protocol": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/24",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.app_transport": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/25",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.app_refresh": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/26",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.app_write": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/27",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.app_account": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/28",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.exec_start": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/29",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.exec_args": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/30",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.exec_in_process": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/31",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.exec_callbacks": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/32",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.thread_ephemeral": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/33",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.browser_grant": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/34",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.device_grant": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/35",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.account_grant": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/36",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.mcp_exchange": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/37",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.other_providers": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/38",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.mcp_tools": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/39",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.mcp_env": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/40",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.sqlite_env": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/41",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.sqlite_policy": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/42",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.marketplace": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/43",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.state_paths": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/44",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.update_check": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/45",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.auth_doc_pointer": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/46",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.windows_feature": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/47",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.app_startup": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/48",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.account_refresh_flag": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/49",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.legacy_rpc": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/50",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.legacy_export": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/51",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.legacy_memory": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/52",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.legacy_cache": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/53",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.legacy_tui": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/54",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.mcp_storage": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/55",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.workload_exec": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/56",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.auth_current": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/57",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "codex.app_current": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/58",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "codex.config_current": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/59",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "codex.plan_current": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/60",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "codex.sessions_current": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/61",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "codex.siwc_current": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/62",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "codex.siwc_app": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/63",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "codex.siwc_limits": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/64",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "codex.first_party": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/65",
+      "classification": "INFERENCE"
+    },
+    "codex.vendor_effects": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/66",
+      "classification": "UNKNOWN"
+    },
+    "codex.host_source": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/67",
+      "classification": "UNKNOWN"
+    },
+    "codex.host_refresh": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/68",
+      "classification": "UNKNOWN"
+    },
+    "codex.effective_policy": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/69",
+      "classification": "UNKNOWN"
+    },
+    "codex.stage17": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/70",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "codex.prior_trial": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/71",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "codex.workspace_switch": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/72",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.app_construct": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/73",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.shell_env": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/74",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.update_cache": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/75",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.tool_config": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/76",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.external_import": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/77",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.home_selection": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/78",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "codex.app_resolution": {
+      "artifact": "codex_ledger",
+      "pointer": "/claims/79",
+      "classification": "VERSION_MATCHED_SOURCE"
+    },
+    "record.codex.identity": {
+      "artifact": "stage17",
+      "pointer": "/routes/codex/version",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "record.codex.historical_disposition": {
+      "artifact": "stage17",
+      "pointer": "/routes/codex/classification",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "antigravity.historic_identity": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/0",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "antigravity.historic_spawn": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/1",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "antigravity.historic_environment": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/2",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "antigravity.historic_selectors": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/3",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "antigravity.historic_session": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/4",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "antigravity.historic_shutdown": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/5",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "antigravity.historic_decision": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/6",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "antigravity.pinned_release_notes": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/7",
+      "classification": "VERSION_MATCHED_OFFICIAL_DOC"
+    },
+    "antigravity.adjacent_refresh_notes": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/8",
+      "classification": "OFFICIAL_DOC_OTHER_RELEASE"
+    },
+    "antigravity.official_tag_tree": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/9",
+      "classification": "VERSION_MATCHED_RELEASE_METADATA"
+    },
+    "antigravity.rolling_manifest": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/10",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.binary_identity": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/11",
+      "classification": "VERSION_MATCHED_STATIC_BINARY"
+    },
+    "antigravity.binary_wincred": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/12",
+      "classification": "VERSION_MATCHED_STATIC_BINARY"
+    },
+    "antigravity.binary_cli": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/13",
+      "classification": "VERSION_MATCHED_STATIC_BINARY"
+    },
+    "antigravity.binary_paths": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/14",
+      "classification": "VERSION_MATCHED_STATIC_BINARY"
+    },
+    "antigravity.binary_auth_inputs": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/15",
+      "classification": "VERSION_MATCHED_STATIC_BINARY"
+    },
+    "antigravity.unified_auth": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/16",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.silent_keyring": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/17",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.logout": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/18",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.personal_login": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/19",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.api_key": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/20",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.adc": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/21",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.adc_precedence": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/22",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.enterprise": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/23",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.acp_cache": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/24",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.acp_workers": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/25",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.settings": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/26",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.mcp": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/27",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.hooks": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/28",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.plugins": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/29",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.permission_policy": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/30",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.managed_changelog": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/31",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.state_history": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/32",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.release_index": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/33",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.wincred_read": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/34",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.wincred_record": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/35",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.wincred_write": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/36",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.wincred_delete": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/37",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.win_process": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/38",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.google_oauth": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/39",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "antigravity.directory_boundary": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/40",
+      "classification": "INFERENCE"
+    },
+    "antigravity.different_billing": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/41",
+      "classification": "INFERENCE"
+    },
+    "antigravity.namespace": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/42",
+      "classification": "UNKNOWN"
+    },
+    "antigravity.token_producer": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/43",
+      "classification": "UNKNOWN"
+    },
+    "antigravity.refresh": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/44",
+      "classification": "UNKNOWN"
+    },
+    "antigravity.workers": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/45",
+      "classification": "UNKNOWN"
+    },
+    "antigravity.effective_tools": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/46",
+      "classification": "UNKNOWN"
+    },
+    "antigravity.state_and_updates": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/47",
+      "classification": "UNKNOWN"
+    },
+    "antigravity.vendor_effects": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/48",
+      "classification": "UNKNOWN"
+    },
+    "antigravity.remote_surfaces": {
+      "artifact": "antigravity_ledger",
+      "pointer": "/claims/49",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "record.antigravity.identity": {
+      "artifact": "stage17",
+      "pointer": "/routes/antigravity/version",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "record.antigravity.historical_disposition": {
+      "artifact": "stage17",
+      "pointer": "/routes/antigravity/classification",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.archived_identity": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/0",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.archived_symlink": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/1",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.archived_controls": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/2",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.archived_launch": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/3",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.archived_shutdown": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/4",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.archived_treatment": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/5",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.archived_control_search": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/6",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.native_lifecycle": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/7",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.supervised_lifecycle": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/8",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.prior_status": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/9",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.mirror_marker": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/10",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.mirror_external": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/11",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.mirror_pool": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/12",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.mirror_leader": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/13",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.official_artifact": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/14",
+      "classification": "VERSION_MATCHED_RELEASE_METADATA"
+    },
+    "grok.binary_identity": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/15",
+      "classification": "VERSION_MATCHED_STATIC_BINARY"
+    },
+    "grok.binary_credentials": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/16",
+      "classification": "VERSION_MATCHED_STATIC_BINARY"
+    },
+    "grok.binary_auth": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/17",
+      "classification": "VERSION_MATCHED_STATIC_BINARY"
+    },
+    "grok.binary_state": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/18",
+      "classification": "VERSION_MATCHED_STATIC_BINARY"
+    },
+    "grok.binary_workers": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/19",
+      "classification": "VERSION_MATCHED_STATIC_BINARY"
+    },
+    "grok.release_1092": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/20",
+      "classification": "VERSION_MATCHED_OFFICIAL_DOC"
+    },
+    "grok.release_1014": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/21",
+      "classification": "OFFICIAL_DOC_OTHER_RELEASE"
+    },
+    "grok.auth_priority": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/22",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.login_device": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/23",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.external_provider": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/24",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.enterprise_login": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/25",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.subscription_links": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/26",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.settings": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/27",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.config_precedence": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/28",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.mcp_oauth": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/29",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.plugins_hooks": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/30",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.hook_trust": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/31",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.tool_sources": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/32",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.headless": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/33",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.sessions": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/34",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.background": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/35",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.workflow_modes": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/36",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.wincred": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/37",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.dpapi": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/38",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.windows_process": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/39",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY"
+    },
+    "grok.separation": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/40",
+      "classification": "INFERENCE"
+    },
+    "grok.credential_storage": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/41",
+      "classification": "UNKNOWN"
+    },
+    "grok.memory_producer": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/42",
+      "classification": "UNKNOWN"
+    },
+    "grok.refresh": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/43",
+      "classification": "UNKNOWN"
+    },
+    "grok.remote_effects": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/44",
+      "classification": "UNKNOWN"
+    },
+    "grok.policy_tools": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/45",
+      "classification": "UNKNOWN"
+    },
+    "grok.workers": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/46",
+      "classification": "UNKNOWN"
+    },
+    "grok.mirror_auth_store": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/47",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.mirror_refresh_lock": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/48",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.mirror_profile_slot": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/49",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "grok.mirror_config": {
+      "artifact": "grok_ledger",
+      "pointer": "/claims/50",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "record.grok.identity": {
+      "artifact": "stage17",
+      "pointer": "/routes/grok/version",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "record.grok.historical_disposition": {
+      "artifact": "stage17",
+      "pointer": "/routes/grok/classification",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "record.future": {
+      "artifact": "future",
+      "line_start": 3,
+      "line_end": 3,
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "record.grok_runner": {
+      "artifact": "grok_runner",
+      "line_start": 374,
+      "line_end": 390,
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    },
+    "record.grok_control": {
+      "artifact": "grok_control",
+      "pointer": "/out_of_scope_tool_events/0",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+    }
+  },
+  "route_records": {
+    "codex": {
+      "fresh_ephemeral": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/0",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "host_owned_app_server": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/1",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "embedded_exec": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/2",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "existing_first_party_session": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/3",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "deprecated_status_token": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/4",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "ordinary_file_reuse": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/5",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "native_windows_keyring": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/6",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "encrypted_windows_keyring": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/7",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "auto_backend": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/8",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "new_browser_or_device_grant": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/9",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "alternate_environment_credentials": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/10",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "other_provider_or_workload_auth": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/11",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "managed_mcp_grant": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/12",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "sign_in_with_chatgpt_preview": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/13",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "managed_workspace_switch": {
+        "artifact": "codex_routes",
+        "pointer": "/candidates/14",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      }
+    },
+    "antigravity": {
+      "fresh_data_directory": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/0",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "windows_keyring_reuse": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/1",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "app_ide_shared": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/2",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "cli_browser_oauth": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/3",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "acp_cached_cli": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/4",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "acp_new_login": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/5",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "remote_ssh_authorization": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/6",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "gemini_api_key": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/7",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "cloud_adc": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/8",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "enterprise_cloud": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/9",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "host_supplied_memory": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/10",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "distinct_windows_principal": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/11",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "sdk_local": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/12",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "remote_control": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/13",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "remote_agent": {
+        "artifact": "antigravity_routes",
+        "pointer": "/candidates/14",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      }
+    },
+    "grok": {
+      "fresh_grok_home": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/0",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "ordinary_auth_file": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/1",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "separate_auth_profile": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/2",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "windows_store_or_dpapi": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/3",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "shared_tui_headless": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/4",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "shared_acp_editor": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/5",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "host_memory": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/6",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "browser_oauth": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/7",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "device_code": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/8",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "api_key": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/9",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "external_provider": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/10",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "mcp_oauth": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/11",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "distinct_windows_logon": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/12",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "linked_subscription": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/13",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      },
+      "enterprise_or_workload": {
+        "artifact": "grok_routes",
+        "pointer": "/candidates/14",
+        "classification": "HISTORICAL_REPOSITORY_EVIDENCE"
+      }
+    }
+  },
+  "dimension_order": [
+    "existing_subscription_compatibility",
+    "token_acquisition_source",
+    "ordinary_credentials_untouched",
+    "persistent_credential_storage_untouched",
+    "windows_credential_store_untouched",
+    "refresh_ownership",
+    "refresh_persistence_destination",
+    "provider_side_session_device_effects",
+    "configuration_and_tool_isolation",
+    "worker_and_process_isolation",
+    "pinned_release_support"
+  ],
+  "findings": {
+    "codex": {
+      "existing_subscription_compatibility": "codex.existing_subscription_compatibility",
+      "token_acquisition_source": "codex.token_acquisition_source",
+      "ordinary_credentials_untouched": "codex.ordinary_credentials_untouched",
+      "persistent_credential_storage_untouched": "codex.persistent_credential_storage_untouched",
+      "windows_credential_store_untouched": "codex.windows_credential_store_untouched",
+      "refresh_ownership": "codex.refresh_ownership",
+      "refresh_persistence_destination": "codex.refresh_persistence_destination",
+      "provider_side_session_device_effects": "codex.provider_side_session_device_effects",
+      "configuration_and_tool_isolation": "codex.configuration_and_tool_isolation",
+      "worker_and_process_isolation": "codex.worker_and_process_isolation",
+      "pinned_release_support": "codex.pinned_release_support"
+    },
+    "antigravity": {
+      "existing_subscription_compatibility": "antigravity.existing_subscription_compatibility",
+      "token_acquisition_source": "antigravity.token_acquisition_source",
+      "ordinary_credentials_untouched": "antigravity.ordinary_credentials_untouched",
+      "persistent_credential_storage_untouched": "antigravity.persistent_credential_storage_untouched",
+      "windows_credential_store_untouched": "antigravity.windows_credential_store_untouched",
+      "refresh_ownership": "antigravity.refresh_ownership",
+      "refresh_persistence_destination": "antigravity.refresh_persistence_destination",
+      "provider_side_session_device_effects": "antigravity.provider_side_session_device_effects",
+      "configuration_and_tool_isolation": "antigravity.configuration_and_tool_isolation",
+      "worker_and_process_isolation": "antigravity.worker_and_process_isolation",
+      "pinned_release_support": "antigravity.pinned_release_support"
+    },
+    "grok": {
+      "existing_subscription_compatibility": "grok.existing_subscription_compatibility",
+      "token_acquisition_source": "grok.token_acquisition_source",
+      "ordinary_credentials_untouched": "grok.ordinary_credentials_untouched",
+      "persistent_credential_storage_untouched": "grok.persistent_credential_storage_untouched",
+      "windows_credential_store_untouched": "grok.windows_credential_store_untouched",
+      "refresh_ownership": "grok.refresh_ownership",
+      "refresh_persistence_destination": "grok.refresh_persistence_destination",
+      "provider_side_session_device_effects": "grok.provider_side_session_device_effects",
+      "configuration_and_tool_isolation": "grok.configuration_and_tool_isolation",
+      "worker_and_process_isolation": "grok.worker_and_process_isolation",
+      "pinned_release_support": "grok.pinned_release_support"
+    }
+  },
+  "blockers": {
+    "codex": [
+      "note.codex_internal_only",
+      "codex.token_acquisition_source",
+      "codex.refresh_persistence_destination",
+      "codex.provider_side_session_device_effects",
+      "codex.configuration_and_tool_isolation",
+      "codex.worker_and_process_isolation"
+    ],
+    "antigravity": [
+      "note.antigravity_negative_scope",
+      "antigravity.token_acquisition_source",
+      "antigravity.refresh_persistence_destination",
+      "antigravity.provider_side_session_device_effects",
+      "antigravity.configuration_and_tool_isolation",
+      "antigravity.worker_and_process_isolation",
+      "antigravity.pinned_release_support"
+    ],
+    "grok": [
+      "note.grok_symbolic_link",
+      "note.grok_control_search",
+      "note.grok_lifecycle_boundary",
+      "grok.windows_credential_store_untouched",
+      "grok.refresh_ownership",
+      "grok.provider_side_session_device_effects",
+      "grok.pinned_release_support"
+    ]
+  },
+  "claims": {
+    "codex.existing_subscription_compatibility": {
+      "classification": "INFERENCE",
+      "state": "PARTIAL",
+      "statement": "Archived use reached the subscription through an ordinary credential reference. Fresh ephemeral auth starts empty.",
+      "evidence": [
+        "codex.prior_trial",
+        "codex.memory_store",
+        "codex.host_source"
+      ]
+    },
+    "codex.token_acquisition_source": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "No supported producer of another application's already-held grant was established. The deprecated bearer response may refresh.",
+      "evidence": [
+        "codex.host_source",
+        "codex.legacy_export",
+        "codex.first_party"
+      ]
+    },
+    "codex.ordinary_credentials_untouched": {
+      "classification": "INFERENCE",
+      "state": "DISPROVEN",
+      "statement": "The archived ordinary-storage reference violates credential preservation on that route. No supported alternative proves nonaccess.",
+      "evidence": [
+        "codex.prior_trial",
+        "codex.host_source"
+      ]
+    },
+    "codex.persistent_credential_storage_untouched": {
+      "classification": "INFERENCE",
+      "state": "PARTIAL",
+      "statement": "The pinned ephemeral receiver stores its own entries in process memory. Startup and host storage remain separate.",
+      "evidence": [
+        "codex.memory_store",
+        "codex.app_write",
+        "codex.app_startup"
+      ]
+    },
+    "codex.windows_credential_store_untouched": {
+      "classification": "INFERENCE",
+      "state": "PARTIAL",
+      "statement": "Matched source identifies native and encrypted keyring implementations. Effective Windows target, principal and storage scope for a proposed handoff are unverified.",
+      "evidence": [
+        "codex.direct_keyring",
+        "codex.windows_backend",
+        "codex.encrypted_master",
+        "codex.effective_policy"
+      ]
+    },
+    "codex.refresh_ownership": {
+      "classification": "INFERENCE",
+      "state": "PARTIAL",
+      "statement": "The standalone receiver can request external refresh. The authorized owner of the existing grant is unproven, and embedded exec rejects the callback.",
+      "evidence": [
+        "codex.app_refresh",
+        "codex.host_refresh",
+        "codex.exec_callbacks"
+      ]
+    },
+    "codex.refresh_persistence_destination": {
+      "classification": "INFERENCE",
+      "state": "PARTIAL",
+      "statement": "Receiver-side external replacements go to the ephemeral map. Existing-grant owner writeback and destination are unknown.",
+      "evidence": [
+        "codex.app_write",
+        "codex.host_refresh"
+      ]
+    },
+    "codex.provider_side_session_device_effects": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "No applicable assurance covers the ordinary account, device, session or other clients after reuse or renewal.",
+      "evidence": [
+        "codex.vendor_effects",
+        "codex.host_refresh"
+      ]
+    },
+    "codex.configuration_and_tool_isolation": {
+      "classification": "INFERENCE",
+      "state": "PARTIAL",
+      "statement": "Pinned source shows managed auth requirements and separate tool and state surfaces. Effective policy and tool isolation were not established.",
+      "evidence": [
+        "codex.managed_policy",
+        "codex.mcp_tools",
+        "codex.marketplace",
+        "codex.effective_policy"
+      ]
+    },
+    "codex.worker_and_process_isolation": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "The executable path has an in-process server and separate helper/tool surfaces. No independent worker and descendant boundary follows.",
+      "evidence": [
+        "codex.exec_in_process",
+        "codex.shell_env",
+        "codex.effective_policy"
+      ]
+    },
+    "codex.pinned_release_support": {
+      "classification": "INFERENCE",
+      "state": "DISPROVEN",
+      "statement": "The pinned standalone external-token receiver is explicitly unstable and internal only. No supported independent existing-session route was established.",
+      "evidence": [
+        "codex.app_protocol",
+        "codex.app_current",
+        "codex.exec_callbacks",
+        "codex.first_party"
+      ]
+    },
+    "antigravity.existing_subscription_compatibility": {
+      "classification": "INFERENCE",
+      "state": "PARTIAL",
+      "statement": "Historical stdio ACP reported existing Google sign-in. The existing grant was not acquired in an independently established boundary.",
+      "evidence": [
+        "antigravity.historic_session",
+        "antigravity.token_producer"
+      ]
+    },
+    "antigravity.token_acquisition_source": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "Current cached sign-in and shared auth do not identify the pinned producer or a memory-only transfer.",
+      "evidence": [
+        "antigravity.acp_cache",
+        "antigravity.unified_auth",
+        "antigravity.token_producer"
+      ]
+    },
+    "antigravity.ordinary_credentials_untouched": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "The archived selected settings and log observations do not establish ordinary credential access or writes.",
+      "evidence": [
+        "antigravity.historic_selectors",
+        "antigravity.namespace"
+      ]
+    },
+    "antigravity.persistent_credential_storage_untouched": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "The pinned profile persistence, migration, fallback and replacement are unresolved.",
+      "evidence": [
+        "antigravity.namespace",
+        "antigravity.refresh"
+      ]
+    },
+    "antigravity.windows_credential_store_untouched": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "WinCred and DPAPI names occur as binary literals. Selected normal imports omit them. Actual token, target, calls and namespace are unestablished.",
+      "evidence": [
+        "antigravity.binary_wincred",
+        "antigravity.wincred_read",
+        "antigravity.namespace"
+      ]
+    },
+    "antigravity.refresh_ownership": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "No exact refresh process, authority, trigger or rotation contract was established.",
+      "evidence": [
+        "antigravity.refresh",
+        "antigravity.official_tag_tree"
+      ]
+    },
+    "antigravity.refresh_persistence_destination": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "No evidence establishes the writeback destination for the archived account grant.",
+      "evidence": [
+        "antigravity.refresh",
+        "antigravity.namespace"
+      ]
+    },
+    "antigravity.provider_side_session_device_effects": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "No applicable vendor assurance establishes all account, device, session and other-client effects.",
+      "evidence": [
+        "antigravity.vendor_effects",
+        "antigravity.logout"
+      ]
+    },
+    "antigravity.configuration_and_tool_isolation": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "The archived selectors and single registration provide bounded observations. Effective settings, tools, policies and other shared state are not established.",
+      "evidence": [
+        "antigravity.historic_selectors",
+        "antigravity.historic_session",
+        "antigravity.effective_tools",
+        "antigravity.state_and_updates"
+      ]
+    },
+    "antigravity.worker_and_process_isolation": {
+      "classification": "INFERENCE",
+      "state": "PARTIAL",
+      "statement": "A direct ACP root and a logical session were archived. Worker identity, sharing, native MCP ownership and containment remain unknown.",
+      "evidence": [
+        "antigravity.historic_spawn",
+        "antigravity.historic_session",
+        "antigravity.workers"
+      ]
+    },
+    "antigravity.pinned_release_support": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "The official x64 ZIP member matches the archived installer digest. The tag does not expose the exact implementation for a complete supported isolated route.",
+      "evidence": [
+        "antigravity.binary_identity",
+        "antigravity.pinned_release_notes",
+        "antigravity.official_tag_tree"
+      ]
+    },
+    "grok.existing_subscription_compatibility": {
+      "classification": "INFERENCE",
+      "state": "PARTIAL",
+      "statement": "The archived headless run recorded an existing xAI OAuth subscription through ordinary file access. No independent compatible handoff was established.",
+      "evidence": [
+        "grok.archived_treatment",
+        "grok.archived_symlink",
+        "grok.memory_producer"
+      ]
+    },
+    "grok.token_acquisition_source": {
+      "classification": "INFERENCE",
+      "state": "DISPROVEN",
+      "statement": "The demonstrated headless mechanism reads and links ordinary credentials. An otherwise authorized producer remains unknown.",
+      "evidence": [
+        "grok.archived_symlink",
+        "grok.memory_producer"
+      ]
+    },
+    "grok.ordinary_credentials_untouched": {
+      "classification": "INFERENCE",
+      "state": "DISPROVEN",
+      "statement": "The scratch auth.json was a symbolic link to the ordinary file. Before/after hash equality does not exclude access or transient mutation.",
+      "evidence": [
+        "grok.archived_symlink",
+        "grok.archived_shutdown"
+      ]
+    },
+    "grok.persistent_credential_storage_untouched": {
+      "classification": "INFERENCE",
+      "state": "DISPROVEN",
+      "statement": "The archived subscription path depends on persisted ordinary credentials. Alternate store, fallback and renewal effects are unknown.",
+      "evidence": [
+        "grok.archived_symlink",
+        "grok.credential_storage",
+        "grok.refresh"
+      ]
+    },
+    "grok.windows_credential_store_untouched": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "Bounded absence of targeted names from imports and literals does not establish Windows keyring or DPAPI behavior.",
+      "evidence": [
+        "grok.binary_credentials",
+        "grok.wincred",
+        "grok.dpapi",
+        "grok.credential_storage"
+      ]
+    },
+    "grok.refresh_ownership": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "Pinned renewal authority, owner, timings, lock and rotation are unresolved. Earlier notes and the unmatched mirror are contextual.",
+      "evidence": [
+        "grok.refresh",
+        "grok.release_1014",
+        "grok.mirror_refresh_lock"
+      ]
+    },
+    "grok.refresh_persistence_destination": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "Pinned refresh writeback, fallback and credential replacement are unresolved.",
+      "evidence": [
+        "grok.refresh",
+        "grok.credential_storage"
+      ]
+    },
+    "grok.provider_side_session_device_effects": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "No vendor assurance proves unchanged account, device, session, subscription or ordinary clients.",
+      "evidence": [
+        "grok.remote_effects",
+        "grok.archived_shutdown"
+      ]
+    },
+    "grok.configuration_and_tool_isolation": {
+      "classification": "INFERENCE",
+      "state": "DISPROVEN",
+      "statement": "The historical control recorded an out-of-scope search tool event. Its requested scope cannot prove complete effective tool exclusion.",
+      "evidence": [
+        "grok.archived_controls",
+        "grok.archived_control_search",
+        "grok.policy_tools"
+      ]
+    },
+    "grok.worker_and_process_isolation": {
+      "classification": "INFERENCE",
+      "state": "PARTIAL",
+      "statement": "The headless root and a fixture were observed. Native probe and independently owned split lifecycles are distinct and full descendant ownership is unknown.",
+      "evidence": [
+        "grok.archived_launch",
+        "grok.native_lifecycle",
+        "grok.supervised_lifecycle",
+        "grok.workers"
+      ]
+    },
+    "grok.pinned_release_support": {
+      "classification": "UNKNOWN",
+      "state": "UNKNOWN",
+      "statement": "The exact binary and build label are verified. The source mirror does not match, and no supported complete handoff was established.",
+      "evidence": [
+        "grok.binary_identity",
+        "grok.mirror_marker",
+        "grok.memory_producer"
+      ]
+    },
+    "note.codex_internal_only": {
+      "classification": "INFERENCE",
+      "statement": "Pinned source shows technical receipt and explicitly internal-only status. Current host-owned documentation neither exports another process's grant nor changes the pinned support designation.",
+      "evidence": [
+        "codex.app_protocol",
+        "codex.app_current",
+        "codex.host_source",
+        "codex.exec_callbacks"
+      ]
+    },
+    "note.antigravity_negative_scope": {
+      "classification": "INFERENCE",
+      "statement": "Selected WinCred and DPAPI names occur as literals and were absent from normal named imports. That observation cannot establish runtime nonuse, credential scope or writeback.",
+      "evidence": [
+        "antigravity.binary_wincred",
+        "antigravity.namespace",
+        "antigravity.refresh"
+      ]
+    },
+    "note.grok_symbolic_link": {
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "statement": "The archived scratch GROK_HOME/auth.json was a symbolic link to the ordinary Grok credential file. A before/after hash match cannot exclude access, transient writes or remote effects.",
+      "evidence": [
+        "grok.archived_symlink",
+        "grok.archived_shutdown",
+        "record.grok_runner"
+      ]
+    },
+    "note.grok_control_search": {
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "statement": "The control recorded unqualified_or_unapproved_search_tool despite requested restrictions. Its occurrence contradicts complete effective tool exclusion for that run. Successful lookup or web access was not established.",
+      "evidence": [
+        "grok.archived_control_search",
+        "record.grok_control"
+      ]
+    },
+    "note.grok_lifecycle_boundary": {
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "statement": "Native ACP and headless probes had exit 1 without genuine EOF. The split fixture's independent owner observed EOF on its own route.",
+      "evidence": [
+        "grok.native_lifecycle",
+        "grok.supervised_lifecycle"
+      ]
+    },
+    "note.identity_boundary": {
+      "classification": "INFERENCE",
+      "statement": "A changed config, directory or ordinary process does not establish a new security principal, credential target or provider-side state. Even a separate logon still needs a supported source of the same grant.",
+      "evidence": [
+        "codex.windows_backend",
+        "antigravity.directory_boundary",
+        "grok.separation"
+      ]
+    },
+    "note.alternate_authority": {
+      "classification": "INFERENCE",
+      "statement": "New consent, API keys, cloud or workload identity and MCP OAuth use separate grants or authorizations. They provide no existing-grant handoff in the examined routes.",
+      "evidence": [
+        "codex.browser_grant",
+        "codex.siwc_app",
+        "antigravity.different_billing",
+        "grok.login_device",
+        "grok.mcp_oauth",
+        "grok.enterprise_login"
+      ]
+    },
+    "note.proposal_only": {
+      "classification": "INFERENCE",
+      "statement": "Any later proposal needs positive proof for one exact candidate on every dimension and a separate director decision. Replaying a ledger check provides consistency with committed bytes and does not independently authenticate the original observation.",
+      "evidence": [
+        "record.future",
+        "codex.host_source",
+        "antigravity.vendor_effects",
+        "grok.remote_effects"
+      ]
+    }
+  }
+}

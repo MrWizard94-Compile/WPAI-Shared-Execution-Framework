@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "project_baseline": "583ecb5363d8a019497dc96a41f745cbba6d029d",
+  "constitution": "0adf5ecee5f7f96ce3749944dc097a003731a6e9",
+  "assessment_type": "PROPOSAL_ONLY_NON_AUTHORIZING",
+  "boundary": {
+    "authorized_now": 0,
+    "provider_processes_started": 0,
+    "live_provider_sessions": 0,
+    "provider_api_calls": 0,
+    "account_or_config_changes": 0
+  },
+  "providers": {
+    "codex": {
+      "identity": {
+        "version": "0.166.0",
+        "windows_executable": "codex.exe",
+        "historical_record": {
+          "algorithm": "sha256",
+          "artifact": "https://github.com/openai/codex/releases/tag/rust-v0.166.0",
+          "build_marker": null,
+          "digest": "9d563ee4e0441ff9d59d612013e0460ddf8e5709735c2d9f6b98b7ef8ca4eb42",
+          "executable": "codex.exe",
+          "historical": "0.166.0",
+          "installed_record": "0.166.0",
+          "matched_source": "6ff1e1ca3b30fc8b914720681fcf5fe62e95f856",
+          "release_tag": "rust-v0.166.0"
+        },
+        "historical_identity": "record.codex.identity",
+        "later_evidence": {
+          "source_commit": "6ff1e1ca3b30fc8b914720681fcf5fe62e95f856",
+          "source_tag": "rust-v0.166.0",
+          "reference": {
+            "artifact": "codex_ledger",
+            "pointer": "/source_commit"
+          }
+        }
+      },
+      "historical_classification": "PARTIAL_ISOLATION",
+      "historical_source": "record.codex.historical_disposition",
+      "assessment_decision": "NO-GO",
+      "proposal_eligible": false,
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "PARTIAL",
+          "detail": "Archived use reached the subscription through an ordinary credential reference. Fresh ephemeral auth starts empty.",
+          "synthesis_claim": "codex.existing_subscription_compatibility",
+          "source_claims": [
+            "codex.prior_trial",
+            "codex.memory_store",
+            "codex.host_source"
+          ]
+        },
+        "token_acquisition_source": {
+          "state": "UNKNOWN",
+          "detail": "No supported producer of another application's already-held grant was established. The deprecated bearer response may refresh.",
+          "synthesis_claim": "codex.token_acquisition_source",
+          "source_claims": [
+            "codex.host_source",
+            "codex.legacy_export",
+            "codex.first_party"
+          ]
+        },
+        "ordinary_credentials_untouched": {
+          "state": "DISPROVEN",
+          "detail": "The archived ordinary-storage reference violates credential preservation on that route. No supported alternative proves nonaccess.",
+          "synthesis_claim": "codex.ordinary_credentials_untouched",
+          "source_claims": [
+            "codex.prior_trial",
+            "codex.host_source"
+          ]
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "PARTIAL",
+          "detail": "The pinned ephemeral receiver stores its own entries in process memory. Startup and host storage remain separate.",
+          "synthesis_claim": "codex.persistent_credential_storage_untouched",
+          "source_claims": [
+            "codex.memory_store",
+            "codex.app_write",
+            "codex.app_startup"
+          ]
+        },
+        "windows_credential_store_untouched": {
+          "state": "PARTIAL",
+          "detail": "Matched source identifies native and encrypted keyring implementations. Effective Windows target, principal and storage scope for a proposed handoff are unverified.",
+          "synthesis_claim": "codex.windows_credential_store_untouched",
+          "source_claims": [
+            "codex.direct_keyring",
+            "codex.windows_backend",
+            "codex.encrypted_master",
+            "codex.effective_policy"
+          ]
+        },
+        "refresh_ownership": {
+          "state": "PARTIAL",
+          "detail": "The standalone receiver can request external refresh. The authorized owner of the existing grant is unproven, and embedded exec rejects the callback.",
+          "synthesis_claim": "codex.refresh_ownership",
+          "source_claims": [
+            "codex.app_refresh",
+            "codex.host_refresh",
+            "codex.exec_callbacks"
+          ]
+        },
+        "refresh_persistence_destination": {
+          "state": "PARTIAL",
+          "detail": "Receiver-side external replacements go to the ephemeral map. Existing-grant owner writeback and destination are unknown.",
+          "synthesis_claim": "codex.refresh_persistence_destination",
+          "source_claims": [
+            "codex.app_write",
+            "codex.host_refresh"
+          ]
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable assurance covers the ordinary account, device, session or other clients after reuse or renewal.",
+          "synthesis_claim": "codex.provider_side_session_device_effects",
+          "source_claims": [
+            "codex.vendor_effects",
+            "codex.host_refresh"
+          ]
+        },
+        "configuration_and_tool_isolation": {
+          "state": "PARTIAL",
+          "detail": "Pinned source shows managed auth requirements and separate tool and state surfaces. Effective policy and tool isolation were not established.",
+          "synthesis_claim": "codex.configuration_and_tool_isolation",
+          "source_claims": [
+            "codex.managed_policy",
+            "codex.mcp_tools",
+            "codex.marketplace",
+            "codex.effective_policy"
+          ]
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "The executable path has an in-process server and separate helper/tool surfaces. No independent worker and descendant boundary follows.",
+          "synthesis_claim": "codex.worker_and_process_isolation",
+          "source_claims": [
+            "codex.exec_in_process",
+            "codex.shell_env",
+            "codex.effective_policy"
+          ]
+        },
+        "pinned_release_support": {
+          "state": "DISPROVEN",
+          "detail": "The pinned standalone external-token receiver is explicitly unstable and internal only. No supported independent existing-session route was established.",
+          "synthesis_claim": "codex.pinned_release_support",
+          "source_claims": [
+            "codex.app_protocol",
+            "codex.app_current",
+            "codex.exec_callbacks",
+            "codex.first_party"
+          ]
+        }
+      },
+      "blockers": [
+        {
+          "claim": "note.codex_internal_only",
+          "detail": "Pinned source shows technical receipt and explicitly internal-only status. Current host-owned documentation neither exports another process's grant nor changes the pinned support designation."
+        },
+        {
+          "claim": "codex.token_acquisition_source",
+          "detail": "No supported producer of another application's already-held grant was established. The deprecated bearer response may refresh."
+        },
+        {
+          "claim": "codex.refresh_persistence_destination",
+          "detail": "Receiver-side external replacements go to the ephemeral map. Existing-grant owner writeback and destination are unknown."
+        },
+        {
+          "claim": "codex.provider_side_session_device_effects",
+          "detail": "No applicable assurance covers the ordinary account, device, session or other clients after reuse or renewal."
+        },
+        {
+          "claim": "codex.configuration_and_tool_isolation",
+          "detail": "Pinned source shows managed auth requirements and separate tool and state surfaces. Effective policy and tool isolation were not established."
+        },
+        {
+          "claim": "codex.worker_and_process_isolation",
+          "detail": "The executable path has an in-process server and separate helper/tool surfaces. No independent worker and descendant boundary follows."
+        }
+      ],
+      "evidence_class_counts": {
+        "HISTORICAL_REPOSITORY_EVIDENCE": 2,
+        "INFERENCE": 1,
+        "OFFICIAL_DOC_CURRENT_ONLY": 8,
+        "UNKNOWN": 4,
+        "VERSION_MATCHED_SOURCE": 65
+      },
+      "boundary": {
+        "authorized_now": 0,
+        "provider_processes_started": 0,
+        "live_provider_sessions": 0,
+        "provider_api_calls": 0,
+        "account_or_config_changes": 0
+      }
+    },
+    "antigravity": {
+      "identity": {
+        "version": "1.5.18",
+        "windows_executable": "agy.exe",
+        "historical_record": {
+          "algorithm": "sha512",
+          "artifact": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/windows_amd64.json",
+          "build_marker": null,
+          "digest": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6",
+          "executable": "agy.exe",
+          "historical": "1.5.18",
+          "installed_record": "1.5.18",
+          "matched_source": null,
+          "release_tag": null
+        },
+        "historical_identity": "record.antigravity.identity",
+        "later_evidence": {
+          "reference": {
+            "artifact": "antigravity_ledger",
+            "pointer": "/artifact"
+          },
+          "member": "antigravity.exe",
+          "member_sha512": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6",
+          "release_revision": "81cbba094c9c075ec930a5e6ee2cd6c958d2f952",
+          "zip_sha256": "3f705965ba256add649a68be8834f73185034bdf206a457255b8a3d3c0497cac",
+          "exact_implementation_source": null
+        }
+      },
+      "historical_classification": "UNKNOWN",
+      "historical_source": "record.antigravity.historical_disposition",
+      "assessment_decision": "NO-GO",
+      "proposal_eligible": false,
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "PARTIAL",
+          "detail": "Historical stdio ACP reported existing Google sign-in. The existing grant was not acquired in an independently established boundary.",
+          "synthesis_claim": "antigravity.existing_subscription_compatibility",
+          "source_claims": [
+            "antigravity.historic_session",
+            "antigravity.token_producer"
+          ]
+        },
+        "token_acquisition_source": {
+          "state": "UNKNOWN",
+          "detail": "Current cached sign-in and shared auth do not identify the pinned producer or a memory-only transfer.",
+          "synthesis_claim": "antigravity.token_acquisition_source",
+          "source_claims": [
+            "antigravity.acp_cache",
+            "antigravity.unified_auth",
+            "antigravity.token_producer"
+          ]
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The archived selected settings and log observations do not establish ordinary credential access or writes.",
+          "synthesis_claim": "antigravity.ordinary_credentials_untouched",
+          "source_claims": [
+            "antigravity.historic_selectors",
+            "antigravity.namespace"
+          ]
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned profile persistence, migration, fallback and replacement are unresolved.",
+          "synthesis_claim": "antigravity.persistent_credential_storage_untouched",
+          "source_claims": [
+            "antigravity.namespace",
+            "antigravity.refresh"
+          ]
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "WinCred and DPAPI names occur as binary literals. Selected normal imports omit them. Actual token, target, calls and namespace are unestablished.",
+          "synthesis_claim": "antigravity.windows_credential_store_untouched",
+          "source_claims": [
+            "antigravity.binary_wincred",
+            "antigravity.wincred_read",
+            "antigravity.namespace"
+          ]
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "No exact refresh process, authority, trigger or rotation contract was established.",
+          "synthesis_claim": "antigravity.refresh_ownership",
+          "source_claims": [
+            "antigravity.refresh",
+            "antigravity.official_tag_tree"
+          ]
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "No evidence establishes the writeback destination for the archived account grant.",
+          "synthesis_claim": "antigravity.refresh_persistence_destination",
+          "source_claims": [
+            "antigravity.refresh",
+            "antigravity.namespace"
+          ]
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance establishes all account, device, session and other-client effects.",
+          "synthesis_claim": "antigravity.provider_side_session_device_effects",
+          "source_claims": [
+            "antigravity.vendor_effects",
+            "antigravity.logout"
+          ]
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "The archived selectors and single registration provide bounded observations. Effective settings, tools, policies and other shared state are not established.",
+          "synthesis_claim": "antigravity.configuration_and_tool_isolation",
+          "source_claims": [
+            "antigravity.historic_selectors",
+            "antigravity.historic_session",
+            "antigravity.effective_tools",
+            "antigravity.state_and_updates"
+          ]
+        },
+        "worker_and_process_isolation": {
+          "state": "PARTIAL",
+          "detail": "A direct ACP root and a logical session were archived. Worker identity, sharing, native MCP ownership and containment remain unknown.",
+          "synthesis_claim": "antigravity.worker_and_process_isolation",
+          "source_claims": [
+            "antigravity.historic_spawn",
+            "antigravity.historic_session",
+            "antigravity.workers"
+          ]
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "The official x64 ZIP member matches the archived installer digest. The tag does not expose the exact implementation for a complete supported isolated route.",
+          "synthesis_claim": "antigravity.pinned_release_support",
+          "source_claims": [
+            "antigravity.binary_identity",
+            "antigravity.pinned_release_notes",
+            "antigravity.official_tag_tree"
+          ]
+        }
+      },
+      "blockers": [
+        {
+          "claim": "note.antigravity_negative_scope",
+          "detail": "Selected WinCred and DPAPI names occur as literals and were absent from normal named imports. That observation cannot establish runtime nonuse, credential scope or writeback."
+        },
+        {
+          "claim": "antigravity.token_acquisition_source",
+          "detail": "Current cached sign-in and shared auth do not identify the pinned producer or a memory-only transfer."
+        },
+        {
+          "claim": "antigravity.refresh_persistence_destination",
+          "detail": "No evidence establishes the writeback destination for the archived account grant."
+        },
+        {
+          "claim": "antigravity.provider_side_session_device_effects",
+          "detail": "No applicable vendor assurance establishes all account, device, session and other-client effects."
+        },
+        {
+          "claim": "antigravity.configuration_and_tool_isolation",
+          "detail": "The archived selectors and single registration provide bounded observations. Effective settings, tools, policies and other shared state are not established."
+        },
+        {
+          "claim": "antigravity.worker_and_process_isolation",
+          "detail": "A direct ACP root and a logical session were archived. Worker identity, sharing, native MCP ownership and containment remain unknown."
+        },
+        {
+          "claim": "antigravity.pinned_release_support",
+          "detail": "The official x64 ZIP member matches the archived installer digest. The tag does not expose the exact implementation for a complete supported isolated route."
+        }
+      ],
+      "evidence_class_counts": {
+        "HISTORICAL_REPOSITORY_EVIDENCE": 7,
+        "INFERENCE": 2,
+        "OFFICIAL_DOC_CURRENT_ONLY": 26,
+        "OFFICIAL_DOC_OTHER_RELEASE": 1,
+        "UNKNOWN": 7,
+        "VERSION_MATCHED_OFFICIAL_DOC": 1,
+        "VERSION_MATCHED_RELEASE_METADATA": 1,
+        "VERSION_MATCHED_STATIC_BINARY": 5
+      },
+      "boundary": {
+        "authorized_now": 0,
+        "provider_processes_started": 0,
+        "live_provider_sessions": 0,
+        "provider_api_calls": 0,
+        "account_or_config_changes": 0
+      }
+    },
+    "grok": {
+      "identity": {
+        "version": "1.0.92",
+        "windows_executable": "grok.exe",
+        "historical_record": {
+          "algorithm": "sha256",
+          "artifact": "https://x.ai/cli/grok-1.0.92-windows-x86_64.exe",
+          "build_marker": "b06756fd6256",
+          "digest": "060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7",
+          "executable": "grok.exe",
+          "historical": "1.0.92",
+          "installed_record": "1.0.92",
+          "matched_source": null,
+          "release_tag": null
+        },
+        "historical_identity": "record.grok.identity",
+        "later_evidence": {
+          "reference": {
+            "artifact": "grok_ledger",
+            "pointer": "/artifact"
+          },
+          "build_marker": "b06756fd6256",
+          "file_bytes": 187417232,
+          "exact_implementation_source": null,
+          "unmatched_mirror": "559751fdcec02d413e4c57c8832ab275e4f44980"
+        }
+      },
+      "historical_classification": "PARTIAL_ISOLATION",
+      "historical_source": "record.grok.historical_disposition",
+      "assessment_decision": "NO-GO",
+      "proposal_eligible": false,
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "PARTIAL",
+          "detail": "The archived headless run recorded an existing xAI OAuth subscription through ordinary file access. No independent compatible handoff was established.",
+          "synthesis_claim": "grok.existing_subscription_compatibility",
+          "source_claims": [
+            "grok.archived_treatment",
+            "grok.archived_symlink",
+            "grok.memory_producer"
+          ]
+        },
+        "token_acquisition_source": {
+          "state": "DISPROVEN",
+          "detail": "The demonstrated headless mechanism reads and links ordinary credentials. An otherwise authorized producer remains unknown.",
+          "synthesis_claim": "grok.token_acquisition_source",
+          "source_claims": [
+            "grok.archived_symlink",
+            "grok.memory_producer"
+          ]
+        },
+        "ordinary_credentials_untouched": {
+          "state": "DISPROVEN",
+          "detail": "The scratch auth.json was a symbolic link to the ordinary file. Before/after hash equality does not exclude access or transient mutation.",
+          "synthesis_claim": "grok.ordinary_credentials_untouched",
+          "source_claims": [
+            "grok.archived_symlink",
+            "grok.archived_shutdown"
+          ]
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "DISPROVEN",
+          "detail": "The archived subscription path depends on persisted ordinary credentials. Alternate store, fallback and renewal effects are unknown.",
+          "synthesis_claim": "grok.persistent_credential_storage_untouched",
+          "source_claims": [
+            "grok.archived_symlink",
+            "grok.credential_storage",
+            "grok.refresh"
+          ]
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "Bounded absence of targeted names from imports and literals does not establish Windows keyring or DPAPI behavior.",
+          "synthesis_claim": "grok.windows_credential_store_untouched",
+          "source_claims": [
+            "grok.binary_credentials",
+            "grok.wincred",
+            "grok.dpapi",
+            "grok.credential_storage"
+          ]
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "Pinned renewal authority, owner, timings, lock and rotation are unresolved. Earlier notes and the unmatched mirror are contextual.",
+          "synthesis_claim": "grok.refresh_ownership",
+          "source_claims": [
+            "grok.refresh",
+            "grok.release_1014",
+            "grok.mirror_refresh_lock"
+          ]
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "Pinned refresh writeback, fallback and credential replacement are unresolved.",
+          "synthesis_claim": "grok.refresh_persistence_destination",
+          "source_claims": [
+            "grok.refresh",
+            "grok.credential_storage"
+          ]
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No vendor assurance proves unchanged account, device, session, subscription or ordinary clients.",
+          "synthesis_claim": "grok.provider_side_session_device_effects",
+          "source_claims": [
+            "grok.remote_effects",
+            "grok.archived_shutdown"
+          ]
+        },
+        "configuration_and_tool_isolation": {
+          "state": "DISPROVEN",
+          "detail": "The historical control recorded an out-of-scope search tool event. Its requested scope cannot prove complete effective tool exclusion.",
+          "synthesis_claim": "grok.configuration_and_tool_isolation",
+          "source_claims": [
+            "grok.archived_controls",
+            "grok.archived_control_search",
+            "grok.policy_tools"
+          ]
+        },
+        "worker_and_process_isolation": {
+          "state": "PARTIAL",
+          "detail": "The headless root and a fixture were observed. Native probe and independently owned split lifecycles are distinct and full descendant ownership is unknown.",
+          "synthesis_claim": "grok.worker_and_process_isolation",
+          "source_claims": [
+            "grok.archived_launch",
+            "grok.native_lifecycle",
+            "grok.supervised_lifecycle",
+            "grok.workers"
+          ]
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "The exact binary and build label are verified. The source mirror does not match, and no supported complete handoff was established.",
+          "synthesis_claim": "grok.pinned_release_support",
+          "source_claims": [
+            "grok.binary_identity",
+            "grok.mirror_marker",
+            "grok.memory_producer"
+          ]
+        }
+      },
+      "blockers": [
+        {
+          "claim": "note.grok_symbolic_link",
+          "detail": "The archived scratch GROK_HOME/auth.json was a symbolic link to the ordinary Grok credential file. A before/after hash match cannot exclude access, transient writes or remote effects."
+        },
+        {
+          "claim": "note.grok_control_search",
+          "detail": "The control recorded unqualified_or_unapproved_search_tool despite requested restrictions. Its occurrence contradicts complete effective tool exclusion for that run. Successful lookup or web access was not established."
+        },
+        {
+          "claim": "note.grok_lifecycle_boundary",
+          "detail": "Native ACP and headless probes had exit 1 without genuine EOF. The split fixture's independent owner observed EOF on its own route."
+        },
+        {
+          "claim": "grok.windows_credential_store_untouched",
+          "detail": "Bounded absence of targeted names from imports and literals does not establish Windows keyring or DPAPI behavior."
+        },
+        {
+          "claim": "grok.refresh_ownership",
+          "detail": "Pinned renewal authority, owner, timings, lock and rotation are unresolved. Earlier notes and the unmatched mirror are contextual."
+        },
+        {
+          "claim": "grok.provider_side_session_device_effects",
+          "detail": "No vendor assurance proves unchanged account, device, session, subscription or ordinary clients."
+        },
+        {
+          "claim": "grok.pinned_release_support",
+          "detail": "The exact binary and build label are verified. The source mirror does not match, and no supported complete handoff was established."
+        }
+      ],
+      "evidence_class_counts": {
+        "HISTORICAL_REPOSITORY_EVIDENCE": 18,
+        "INFERENCE": 1,
+        "OFFICIAL_DOC_CURRENT_ONLY": 18,
+        "OFFICIAL_DOC_OTHER_RELEASE": 1,
+        "UNKNOWN": 6,
+        "VERSION_MATCHED_OFFICIAL_DOC": 1,
+        "VERSION_MATCHED_RELEASE_METADATA": 1,
+        "VERSION_MATCHED_STATIC_BINARY": 5
+      },
+      "boundary": {
+        "authorized_now": 0,
+        "provider_processes_started": 0,
+        "live_provider_sessions": 0,
+        "provider_api_calls": 0,
+        "account_or_config_changes": 0
+      }
+    }
+  }
+}
