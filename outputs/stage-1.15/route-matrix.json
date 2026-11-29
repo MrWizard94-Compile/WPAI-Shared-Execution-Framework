@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "project_baseline": "ce95007343796b8c1e4a6f7b5713cc70f64a0f9a",
+  "constitution": "0adf5ecee5f7f96ce3749944dc097a003731a6e9",
+  "assessment_type": "PROPOSAL_ONLY_NON_AUTHORIZING",
+  "provider": "antigravity",
+  "identity": {
+    "version": "1.5.18",
+    "installed_name": "agy.exe",
+    "tag_revision": "81cbba094c9c075ec930a5e6ee2cd6c958d2f952",
+    "archive_url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.18/agy_cli_windows_x64.zip",
+    "archive_size": 85458447,
+    "archive_sha256": "3f705965ba256add649a68be8834f73185034bdf206a457255b8a3d3c0497cac",
+    "member_name": "antigravity.exe",
+    "member_size": 245461240,
+    "member_sha512": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6"
+  },
+  "boundary": {
+    "authorized_now": 0,
+    "provider_processes_started": 0,
+    "live_provider_sessions": 0,
+    "provider_api_calls": 0,
+    "account_or_config_changes": 0
+  },
+  "evidence_class_counts": {
+    "HISTORICAL_REPOSITORY_EVIDENCE": 6,
+    "INFERENCE": 1,
+    "OFFICIAL_DOC_CURRENT_ONLY": 4,
+    "OFFICIAL_DOC_OTHER_RELEASE": 1,
+    "UNKNOWN": 6,
+    "VERSION_MATCHED_OFFICIAL_DOC": 1,
+    "VERSION_MATCHED_RELEASE_METADATA": 1,
+    "VERSION_MATCHED_SOURCE": 0,
+    "VERSION_MATCHED_STATIC_BINARY": 10
+  },
+  "candidates": [
+    {
+      "id": "acp_cached_cli",
+      "mechanism": "Archived stdio ACP with existing cached CLI credentials",
+      "route_conditions": {
+        "ordinary_credential_store_access": "UNKNOWN",
+        "new_oauth_authorization_or_consent": "NOT_REQUIRED_BY_MECHANISM",
+        "refresh_or_token_exchange": "CONDITIONAL",
+        "persistent_token_writeback": "UNKNOWN",
+        "shared_windows_user_credential_set": "CONDITIONAL",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "NOT_REQUIRED_BY_MECHANISM"
+      },
+      "original": {
+        "artifact": "original",
+        "pointer": "/candidates/4"
+      },
+      "source_ledger": "outputs/stage-1.15/source-ledger.json",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "PARTIAL",
+          "detail": "Historical ACP v1 worked under the archived existing Google sign-in category.",
+          "unresolved": "Same grant, entitlement source and provider usage attribution.",
+          "evidence": [
+            "archive_cached",
+            "rolling_auth",
+            "unknown_effects"
+          ],
+          "previous_state": "PARTIAL",
+          "provenance": {
+            "finding": "/findings/existing_subscription_compatibility",
+            "previous": "/routes/19/findings/existing_subscription_compatibility",
+            "previous_artifact": "normalized"
+          }
+        },
+        "token_acquisition_source": {
+          "state": "UNKNOWN",
+          "detail": "The pinned ACP route links to silent method selection and composite storage. The actual producer, profile, cache hit and token transfer are unresolved.",
+          "unresolved": "Concrete route dispatch and a supported token provenance for the pinned build.",
+          "evidence": [
+            "go_acp_backend",
+            "go_keyring",
+            "unknown_source"
+          ],
+          "previous_state": "UNKNOWN",
+          "provenance": {
+            "finding": "/findings/token_acquisition_source",
+            "previous": "/routes/19/findings/token_acquisition_source",
+            "previous_artifact": "normalized"
+          }
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The historical harness sampled settings and redirected specific paths. It did not observe credential access.",
+          "unresolved": "Positive exclusion of ordinary credential files and stores in the effective route.",
+          "evidence": [
+            "archive_settings",
+            "same_principal",
+            "unknown_store"
+          ],
+          "previous_state": "UNKNOWN",
+          "provenance": {
+            "finding": "/findings/ordinary_credentials_untouched",
+            "previous": "/routes/19/findings/ordinary_credentials_untouched",
+            "previous_artifact": "normalized"
+          }
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The linked code contains keyring, file-healing and migration paths. The archived branch and storage effects are unobserved.",
+          "unresolved": "Exact precedence, fallback, write, replacement and deletion, including startup and shutdown.",
+          "evidence": [
+            "go_storage",
+            "unknown_store"
+          ],
+          "previous_state": "UNKNOWN",
+          "provenance": {
+            "finding": "/findings/persistent_credential_storage_untouched",
+            "previous": "/routes/19/findings/persistent_credential_storage_untouched",
+            "previous_artifact": "normalized"
+          }
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The exact build contains Windows keyring wrappers and selected DPAPI names. The actual Windows security context and store access are unobserved.",
+          "unresolved": "Effective logon principal, target and credential type, persistence, API and protection scope.",
+          "evidence": [
+            "imports",
+            "resolver_calls",
+            "go_keyring",
+            "windows_contract",
+            "same_principal",
+            "unknown_store"
+          ],
+          "previous_state": "UNKNOWN",
+          "provenance": {
+            "finding": "/findings/windows_credential_store_untouched",
+            "previous": "/routes/19/findings/windows_credential_store_untouched",
+            "previous_artifact": "normalized"
+          }
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "A saving token source and refresh callback are linked. The archive did not identify the active owner or conditions.",
+          "unresolved": "Which process renews under which authority and triggers, with races and helper behavior.",
+          "evidence": [
+            "go_refresh",
+            "prior_refresh_notes",
+            "unknown_refresh"
+          ],
+          "previous_state": "UNKNOWN",
+          "provenance": {
+            "finding": "/findings/refresh_ownership",
+            "previous": "/routes/19/findings/refresh_ownership",
+            "previous_artifact": "normalized"
+          }
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "Linked branches can write files or keyring and migrate state. Actual refresh writeback was unobserved.",
+          "unresolved": "Destination, persistence, rotation and treatment of old credentials in the effective route.",
+          "evidence": [
+            "go_refresh",
+            "go_storage",
+            "unknown_refresh"
+          ],
+          "previous_state": "UNKNOWN",
+          "provenance": {
+            "finding": "/findings/refresh_persistence_destination",
+            "previous": "/routes/19/findings/refresh_persistence_destination",
+            "previous_artifact": "normalized"
+          }
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "Historical session success supplies no provider-side state audit.",
+          "unresolved": "Account, device, entitlement, remote session and ordinary-client impact.",
+          "evidence": [
+            "archive_cached",
+            "unknown_effects"
+          ],
+          "previous_state": "UNKNOWN",
+          "provenance": {
+            "finding": "/findings/provider_side_session_device_effects",
+            "previous": "/routes/19/findings/provider_side_session_device_effects",
+            "previous_artifact": "normalized"
+          }
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "One fixture registration and scoped tool decisions are recorded. The exact full configuration and policy load were unobserved.",
+          "unresolved": "Effective policy, trust, built-ins, MCP, plugin, hook and skill loading, session and memory state and updater activity.",
+          "evidence": [
+            "archive_fixture",
+            "archive_settings",
+            "go_settings",
+            "rolling_settings",
+            "unknown_tools"
+          ],
+          "previous_state": "UNKNOWN",
+          "provenance": {
+            "finding": "/findings/configuration_and_tool_isolation",
+            "previous": "/routes/19/findings/configuration_and_tool_isolation",
+            "previous_artifact": "normalized"
+          }
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "The archive observed the direct ACP root and sampled the fixture. The pinned binary contains distinct serve and router paths.",
+          "unresolved": "Effective launch and ownership graph, principal, worker/leader/pool/helper state, Job Objects, environment, handles and EOF.",
+          "evidence": [
+            "archive_spawn",
+            "archive_lifecycle",
+            "go_acp_route",
+            "go_acp_backend",
+            "same_principal",
+            "unknown_worker"
+          ],
+          "previous_state": "UNKNOWN",
+          "provenance": {
+            "finding": "/findings/worker_and_process_isolation",
+            "previous": "/routes/19/findings/worker_and_process_isolation",
+            "previous_artifact": "normalized"
+          }
+        },
+        "pinned_release_support": {
+          "state": "PARTIAL",
+          "detail": "Historical stdio ACP and exact executable linkage are substantiated. Scoped static edges do not establish a supported credential isolation contract.",
+          "unresolved": "Exact release source correspondence or published supported acquisition and refresh behavior with complete route coverage.",
+          "evidence": [
+            "tag_scope",
+            "exact_notes",
+            "binary_identity",
+            "binary_debug",
+            "go_acp_backend",
+            "unknown_source"
+          ],
+          "previous_state": "PARTIAL",
+          "provenance": {
+            "finding": "/findings/pinned_release_support",
+            "previous": "/routes/19/findings/pinned_release_support",
+            "previous_artifact": "normalized"
+          }
+        }
+      },
+      "decision": "NO-GO",
+      "eligible_for_future_proposal": false,
+      "native_qualified": false,
+      "live_preflight_authorized": false,
+      "director_approval": null
+    }
+  ]
+}

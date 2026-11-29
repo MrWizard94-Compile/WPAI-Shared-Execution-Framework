@@ -1,0 +1,4806 @@
+{
+  "schema_version": 1,
+  "project_baseline": "ce95007343796b8c1e4a6f7b5713cc70f64a0f9a",
+  "constitution": "0adf5ecee5f7f96ce3749944dc097a003731a6e9",
+  "provider": "antigravity",
+  "candidate": "acp_cached_cli",
+  "identity": {
+    "version": "1.5.18",
+    "installed_name": "agy.exe",
+    "tag_revision": "81cbba094c9c075ec930a5e6ee2cd6c958d2f952",
+    "archive_url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.18/agy_cli_windows_x64.zip",
+    "archive_size": 85458447,
+    "archive_sha256": "3f705965ba256add649a68be8834f73185034bdf206a457255b8a3d3c0497cac",
+    "member_name": "antigravity.exe",
+    "member_size": 245461240,
+    "member_sha512": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6"
+  },
+  "release": {
+    "tag": "1.5.18",
+    "published_at": "2026-11-26T05:52:00Z",
+    "revision": "81cbba094c9c075ec930a5e6ee2cd6c958d2f952",
+    "tree": "6f88aedbcb9851854d24f34faf9e4c84580817c9",
+    "previous_commit": "279437d7ab517eb79d593d014dd80fae3fd13f84",
+    "tree_truncated": false,
+    "asset": {
+      "browser_download_url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.18/agy_cli_windows_x64.zip",
+      "digest": "sha256:3f705965ba256add649a68be8834f73185034bdf206a457255b8a3d3c0497cac",
+      "id": 794515569,
+      "name": "agy_cli_windows_x64.zip",
+      "size": 85458447
+    },
+    "asset_names": [
+      "agy_cli_linux_arm64.tar.gz",
+      "agy_cli_linux_arm64_musl.tar.gz",
+      "agy_cli_linux_x64.tar.gz",
+      "agy_cli_linux_x64_musl.tar.gz",
+      "agy_cli_mac_arm64.tar.gz",
+      "agy_cli_mac_x64.tar.gz",
+      "agy_cli_windows_arm64.zip",
+      "agy_cli_windows_x64.zip"
+    ],
+    "entries": [
+      {
+        "path": ".github",
+        "sha": "181ae16aa042e53553cda85d4fc2429ebee6eb63",
+        "size": null,
+        "type": "tree"
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE",
+        "sha": "991a096532bdbffaaf768151bc5d0f28eebf6dd2",
+        "size": null,
+        "type": "tree"
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+        "sha": "f68095f32d95d80cf69b926646fcfe6e5cebf07e",
+        "size": 1951,
+        "type": "blob"
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+        "sha": "a80d2b0f32861333de62327a710bf208f013b3e3",
+        "size": 1583,
+        "type": "blob"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "sha": "a02a5e69b39537e77c855225c43d0c2b11d06d2a",
+        "size": 274484,
+        "type": "blob"
+      },
+      {
+        "path": "README.md",
+        "sha": "7efc2eb63059621f4429fe00d5828d5c7b2a416a",
+        "size": 3099,
+        "type": "blob"
+      },
+      {
+        "path": "agy-cli-demo.gif",
+        "sha": "6ee41d3e1189cde1a2a4ab1e1a31f383bccd6d40",
+        "size": 3122770,
+        "type": "blob"
+      },
+      {
+        "path": "examples",
+        "sha": "d332d6ff7caebe7ca60f0b9ec456166d32f1dc30",
+        "size": null,
+        "type": "tree"
+      },
+      {
+        "path": "examples/statusline",
+        "sha": "c8c6eca852fe7dd184042210cb8e1f17bc6a3163",
+        "size": null,
+        "type": "tree"
+      },
+      {
+        "path": "examples/statusline/README.md",
+        "sha": "923d66d2d11c43087c138d8f7a22a47256e8af9b",
+        "size": 1146,
+        "type": "blob"
+      },
+      {
+        "path": "examples/statusline/images",
+        "sha": "c9deb3e7906f86de80e0fd80dfbffeee24e9c385",
+        "size": null,
+        "type": "tree"
+      },
+      {
+        "path": "examples/statusline/images/statusline-default.png",
+        "sha": "81dbcf8a4fa816a3fdd6d6dcc03e8a37fd4b86bb",
+        "size": 42985,
+        "type": "blob"
+      },
+      {
+        "path": "examples/statusline/images/statusline-review.png",
+        "sha": "8b69d835268b16aa531e4d00d85bf62659b51174",
+        "size": 42941,
+        "type": "blob"
+      },
+      {
+        "path": "examples/statusline/images/statusline-tool.png",
+        "sha": "8b75e7927d60ca9d68aa57e09acf769aa4a3e10e",
+        "size": 39476,
+        "type": "blob"
+      },
+      {
+        "path": "examples/statusline/statusline.sh",
+        "sha": "390fea1ee3b9889b1e1ea0dcfed2a617ccbefc9d",
+        "size": 5756,
+        "type": "blob"
+      },
+      {
+        "path": "examples/title",
+        "sha": "f84c3fb0152501dff7286587842dc258d961d5da",
+        "size": null,
+        "type": "tree"
+      },
+      {
+        "path": "examples/title/README.md",
+        "sha": "1430ae61bfda01f6de4732e264733d939ff1f549",
+        "size": 1170,
+        "type": "blob"
+      },
+      {
+        "path": "examples/title/images",
+        "sha": "cfd27b5fe400da6deeea8dfb484801f027fc186b",
+        "size": null,
+        "type": "tree"
+      },
+      {
+        "path": "examples/title/images/title-idle.png",
+        "sha": "14406361ff77c3359bbd2ba70d8d11e43463dfec",
+        "size": 30736,
+        "type": "blob"
+      },
+      {
+        "path": "examples/title/images/title-review.png",
+        "sha": "0ab95d71134a3858f27fd54c967da1d2e094cd8f",
+        "size": 34686,
+        "type": "blob"
+      },
+      {
+        "path": "examples/title/images/title-tool-confirmation.png",
+        "sha": "55cdb4e42a09a3aedc774989330c84bca398bb3a",
+        "size": 34078,
+        "type": "blob"
+      },
+      {
+        "path": "examples/title/title.sh",
+        "sha": "e8b46254a1ec00a0bbc8321404a429113ce3458a",
+        "size": 791,
+        "type": "blob"
+      }
+    ],
+    "reviewed_commit_history": [
+      {
+        "message": "Update CHANGELOG.md for 1.5.18",
+        "revision": "81cbba094c9c075ec930a5e6ee2cd6c958d2f952"
+      },
+      {
+        "message": "Update CHANGELOG.md for 1.5.17",
+        "revision": "279437d7ab517eb79d593d014dd80fae3fd13f84"
+      },
+      {
+        "message": "Update CHANGELOG.md for 1.5.16",
+        "revision": "bb5c8da497ef2eb2e2b98e6a092baed90c567938"
+      },
+      {
+        "message": "Update CHANGELOG.md for 1.5.15",
+        "revision": "1eedbb78b37c8acde91394fc7fef3ed33409328d"
+      },
+      {
+        "message": "Update CHANGELOG.md for 1.5.14",
+        "revision": "b9f5bf40b9e9e66f417f7bc6e8c0b22a079bc51a"
+      },
+      {
+        "message": "Update CHANGELOG.md for 1.5.13",
+        "revision": "74b5ed6a9764c460d501155af1dc861f3994cb15"
+      },
+      {
+        "message": "Update CHANGELOG.md for 1.5.12",
+        "revision": "604f74f7472860aa0fc276b32abe2de0d4f0ef8c"
+      },
+      {
+        "message": "Update CHANGELOG.md for 1.5.11",
+        "revision": "fe76a73ca863c109d18738103d12d0f4f4553328"
+      },
+      {
+        "message": "Update CHANGELOG.md for 1.5.10",
+        "revision": "bd3ea5b9bedbe39c3849166da8f334ac8537d938"
+      },
+      {
+        "message": "Update CHANGELOG.md for 1.5.9",
+        "revision": "f51cb8dca4d1b493850accaafde06f8d9fa21764"
+      },
+      {
+        "message": "Update CHANGELOG.md for 1.5.9",
+        "revision": "9350cf0e607dd6e994ec334a06cbe1278f086492"
+      },
+      {
+        "message": "Update CHANGELOG.md for 1.5.8",
+        "revision": "1554cf9fc71ddbcd9e0d176c8f65000612bba3c2"
+      }
+    ],
+    "implementation_source": null,
+    "public_pdb": null,
+    "reproducible_build_recipe": null,
+    "dependency_lockfiles": [],
+    "versioned_acp_credential_contract": null
+  },
+  "project_sources": {
+    "harness": {
+      "path": "work/benchmarks/stage-1.2/agent_trials.py",
+      "sha256": "5ebece4a3a7c077936d0f86e5fd82483c3c7e8b676b9cb0a79ad5fff244a4bb8",
+      "revision": "ce95007343796b8c1e4a6f7b5713cc70f64a0f9a"
+    },
+    "control": {
+      "path": "outputs/stage-1.2/runs/antigravity-control.json",
+      "sha256": "a85435cfb6ab657ba824e95a573e65a0b3c3a0ce7f867abb9dcb94670cccec06",
+      "revision": "ce95007343796b8c1e4a6f7b5713cc70f64a0f9a"
+    },
+    "treatment": {
+      "path": "outputs/stage-1.2/runs/antigravity-treatment.json",
+      "sha256": "4e047c5276c903b94c139e3952fefa25234a5c3be0801f4137e580312ad8a694",
+      "revision": "ce95007343796b8c1e4a6f7b5713cc70f64a0f9a"
+    },
+    "attempt": {
+      "path": "outputs/stage-1.2/attempts/antigravity-control-attempt2.json",
+      "sha256": "cd1bd88e591003a950e9b3edd3d0c53dab20e232a7d661f8bfbf5c1a970eb386",
+      "revision": "ce95007343796b8c1e4a6f7b5713cc70f64a0f9a"
+    },
+    "original": {
+      "path": "outputs/stage-1.12/route-matrix.json",
+      "sha256": "35fd668a0645f581e3b96c17959856920ba25115aa146e0f749ce7d1db980831",
+      "revision": "ce95007343796b8c1e4a6f7b5713cc70f64a0f9a"
+    },
+    "previous_ledger": {
+      "path": "outputs/stage-1.12/source-ledger.json",
+      "sha256": "f03c2c610d96686e788c60fb0d7bdd48a648a4b9cec0f0b08a9e41cf6d789976",
+      "revision": "ce95007343796b8c1e4a6f7b5713cc70f64a0f9a"
+    },
+    "normalized": {
+      "path": "outputs/stage-1.14/route-comparison.json",
+      "sha256": "523d99c1b4c21a817bab2d054dca96fc0b41e76c3ac32ac3c04dbe78f780ff7e",
+      "revision": "ce95007343796b8c1e4a6f7b5713cc70f64a0f9a"
+    }
+  },
+  "historical_summary": {
+    "control": {
+      "version": "1.5.18",
+      "acp_protocol": 1,
+      "auth_category": "existing signed-in Google Antigravity session",
+      "client_process": {
+        "exit_code": 0,
+        "forced": false
+      },
+      "fixture_states": [
+        "gone"
+      ],
+      "fixture_operations": 12,
+      "fixture_start_stop": [
+        {
+          "event": "start"
+        },
+        {
+          "event": "stop",
+          "code": 0,
+          "worker_alive": false
+        }
+      ],
+      "unobserved_model_calls": "unavailable",
+      "quota_delta": "unavailable"
+    },
+    "treatment": {
+      "version": "1.5.18",
+      "acp_protocol": 1,
+      "auth_category": "existing signed-in Google Antigravity session",
+      "client_process": {
+        "exit_code": 0,
+        "forced": false
+      },
+      "fixture_states": [
+        "gone"
+      ],
+      "fixture_operations": 1,
+      "fixture_start_stop": [
+        {
+          "event": "start"
+        },
+        {
+          "event": "stop",
+          "code": 0,
+          "worker_alive": false
+        }
+      ],
+      "unobserved_model_calls": "unavailable",
+      "quota_delta": "unavailable"
+    }
+  },
+  "binary": {
+    "image_base": 5368709120,
+    "entry_rva": 73904624,
+    "machine": "0x8664",
+    "machine_file_offset": 124,
+    "coff_symbol_table": 0,
+    "coff_symbol_count": 0,
+    "sections": [
+      {
+        "name": ".text",
+        "rva": 4096,
+        "virtual_size": 74155942,
+        "offset": 1536,
+        "size": 74156032
+      },
+      {
+        "name": ".rdata",
+        "rva": 74162176,
+        "virtual_size": 133333940,
+        "offset": 74157568,
+        "size": 133334016
+      },
+      {
+        "name": ".data",
+        "rva": 207499264,
+        "virtual_size": 51316336,
+        "offset": 207491584,
+        "size": 14775808
+      },
+      {
+        "name": ".pdata",
+        "rva": 258818048,
+        "virtual_size": 2036232,
+        "offset": 222267392,
+        "size": 2036736
+      },
+      {
+        "name": ".ctors",
+        "rva": 260857856,
+        "virtual_size": 8,
+        "offset": 224304128,
+        "size": 512
+      },
+      {
+        "name": ".data.re",
+        "rva": 260861952,
+        "virtual_size": 11840,
+        "offset": 224304640,
+        "size": 12288
+      },
+      {
+        "name": ".fptable",
+        "rva": 260874240,
+        "virtual_size": 256,
+        "offset": 224316928,
+        "size": 512
+      },
+      {
+        "name": ".tls",
+        "rva": 260878336,
+        "virtual_size": 1009,
+        "offset": 224317440,
+        "size": 1024
+      },
+      {
+        "name": "_RDATA",
+        "rva": 260882432,
+        "virtual_size": 500,
+        "offset": 224318464,
+        "size": 512
+      },
+      {
+        "name": "flags_he",
+        "rva": 260886528,
+        "virtual_size": 8432,
+        "offset": 224318976,
+        "size": 8704
+      },
+      {
+        "name": "google_i",
+        "rva": 260898816,
+        "virtual_size": 281,
+        "offset": 224327680,
+        "size": 512
+      },
+      {
+        "name": "malloc_h",
+        "rva": 260902912,
+        "virtual_size": 708,
+        "offset": 224328192,
+        "size": 1024
+      },
+      {
+        "name": "protodes",
+        "rva": 260907008,
+        "virtual_size": 46312,
+        "offset": 224329216,
+        "size": 46592
+      },
+      {
+        "name": ".reloc",
+        "rva": 260956160,
+        "virtual_size": 2215668,
+        "offset": 224375808,
+        "size": 2215936
+      }
+    ],
+    "normal_imports": {
+      "rva": 207154924,
+      "size": 100,
+      "file_offset": 207150316,
+      "libraries": [
+        {
+          "name": "ADVAPI32.dll",
+          "descriptor_file_offset": 207150316,
+          "symbols": [
+            {
+              "lookup_file_offset": 207150416,
+              "iat_rva": 207156488,
+              "name": "RegCloseKey",
+              "name_file_offset": 207153346
+            },
+            {
+              "lookup_file_offset": 207150424,
+              "iat_rva": 207156496,
+              "name": "RegOpenKeyExA",
+              "name_file_offset": 207153360
+            },
+            {
+              "lookup_file_offset": 207150432,
+              "iat_rva": 207156504,
+              "name": "RegQueryValueExA",
+              "name_file_offset": 207153376
+            }
+          ]
+        },
+        {
+          "name": "KERNEL32.dll",
+          "descriptor_file_offset": 207150336,
+          "symbols": [
+            {
+              "lookup_file_offset": 207150448,
+              "iat_rva": 207156520,
+              "name": "AcquireSRWLockExclusive",
+              "name_file_offset": 207153396
+            },
+            {
+              "lookup_file_offset": 207150456,
+              "iat_rva": 207156528,
+              "name": "AddVectoredContinueHandler",
+              "name_file_offset": 207153422
+            },
+            {
+              "lookup_file_offset": 207150464,
+              "iat_rva": 207156536,
+              "name": "AddVectoredExceptionHandler",
+              "name_file_offset": 207153452
+            },
+            {
+              "lookup_file_offset": 207150472,
+              "iat_rva": 207156544,
+              "name": "AreFileApisANSI",
+              "name_file_offset": 207153482
+            },
+            {
+              "lookup_file_offset": 207150480,
+              "iat_rva": 207156552,
+              "name": "CloseHandle",
+              "name_file_offset": 207153500
+            },
+            {
+              "lookup_file_offset": 207150488,
+              "iat_rva": 207156560,
+              "name": "CompareStringW",
+              "name_file_offset": 207153514
+            },
+            {
+              "lookup_file_offset": 207150496,
+              "iat_rva": 207156568,
+              "name": "CreateEventA",
+              "name_file_offset": 207153532
+            },
+            {
+              "lookup_file_offset": 207150504,
+              "iat_rva": 207156576,
+              "name": "CreateFileA",
+              "name_file_offset": 207153548
+            },
+            {
+              "lookup_file_offset": 207150512,
+              "iat_rva": 207156584,
+              "name": "CreateFileMappingW",
+              "name_file_offset": 207153562
+            },
+            {
+              "lookup_file_offset": 207150520,
+              "iat_rva": 207156592,
+              "name": "CreateFileW",
+              "name_file_offset": 207153584
+            },
+            {
+              "lookup_file_offset": 207150528,
+              "iat_rva": 207156600,
+              "name": "CreateIoCompletionPort",
+              "name_file_offset": 207153598
+            },
+            {
+              "lookup_file_offset": 207150536,
+              "iat_rva": 207156608,
+              "name": "CreateSemaphoreA",
+              "name_file_offset": 207153624
+            },
+            {
+              "lookup_file_offset": 207150544,
+              "iat_rva": 207156616,
+              "name": "CreateThread",
+              "name_file_offset": 207153644
+            },
+            {
+              "lookup_file_offset": 207150552,
+              "iat_rva": 207156624,
+              "name": "CreateWaitableTimerA",
+              "name_file_offset": 207153660
+            },
+            {
+              "lookup_file_offset": 207150560,
+              "iat_rva": 207156632,
+              "name": "CreateWaitableTimerExW",
+              "name_file_offset": 207153684
+            },
+            {
+              "lookup_file_offset": 207150568,
+              "iat_rva": 207156640,
+              "name": "DeleteCriticalSection",
+              "name_file_offset": 207153710
+            },
+            {
+              "lookup_file_offset": 207150576,
+              "iat_rva": 207156648,
+              "name": "DeleteFileW",
+              "name_file_offset": 207153734
+            },
+            {
+              "lookup_file_offset": 207150584,
+              "iat_rva": 207156656,
+              "name": "DuplicateHandle",
+              "name_file_offset": 207153748
+            },
+            {
+              "lookup_file_offset": 207150592,
+              "iat_rva": 207156664,
+              "name": "EncodePointer",
+              "name_file_offset": 207153766
+            },
+            {
+              "lookup_file_offset": 207150600,
+              "iat_rva": 207156672,
+              "name": "EnterCriticalSection",
+              "name_file_offset": 207153782
+            },
+            {
+              "lookup_file_offset": 207150608,
+              "iat_rva": 207156680,
+              "name": "EnumSystemLocalesW",
+              "name_file_offset": 207153806
+            },
+            {
+              "lookup_file_offset": 207150616,
+              "iat_rva": 207156688,
+              "name": "ExitProcess",
+              "name_file_offset": 207153828
+            },
+            {
+              "lookup_file_offset": 207150624,
+              "iat_rva": 207156696,
+              "name": "ExitThread",
+              "name_file_offset": 207153842
+            },
+            {
+              "lookup_file_offset": 207150632,
+              "iat_rva": 207156704,
+              "name": "FindClose",
+              "name_file_offset": 207153856
+            },
+            {
+              "lookup_file_offset": 207150640,
+              "iat_rva": 207156712,
+              "name": "FindFirstFileExW",
+              "name_file_offset": 207153868
+            },
+            {
+              "lookup_file_offset": 207150648,
+              "iat_rva": 207156720,
+              "name": "FindNextFileW",
+              "name_file_offset": 207153888
+            },
+            {
+              "lookup_file_offset": 207150656,
+              "iat_rva": 207156728,
+              "name": "FlsAlloc",
+              "name_file_offset": 207153904
+            },
+            {
+              "lookup_file_offset": 207150664,
+              "iat_rva": 207156736,
+              "name": "FlsFree",
+              "name_file_offset": 207153916
+            },
+            {
+              "lookup_file_offset": 207150672,
+              "iat_rva": 207156744,
+              "name": "FlsGetValue",
+              "name_file_offset": 207153926
+            },
+            {
+              "lookup_file_offset": 207150680,
+              "iat_rva": 207156752,
+              "name": "FlsSetValue",
+              "name_file_offset": 207153940
+            },
+            {
+              "lookup_file_offset": 207150688,
+              "iat_rva": 207156760,
+              "name": "FlushFileBuffers",
+              "name_file_offset": 207153954
+            },
+            {
+              "lookup_file_offset": 207150696,
+              "iat_rva": 207156768,
+              "name": "FlushViewOfFile",
+              "name_file_offset": 207153974
+            },
+            {
+              "lookup_file_offset": 207150704,
+              "iat_rva": 207156776,
+              "name": "FormatMessageA",
+              "name_file_offset": 207153992
+            },
+            {
+              "lookup_file_offset": 207150712,
+              "iat_rva": 207156784,
+              "name": "FormatMessageW",
+              "name_file_offset": 207154010
+            },
+            {
+              "lookup_file_offset": 207150720,
+              "iat_rva": 207156792,
+              "name": "FreeEnvironmentStringsW",
+              "name_file_offset": 207154028
+            },
+            {
+              "lookup_file_offset": 207150728,
+              "iat_rva": 207156800,
+              "name": "FreeLibrary",
+              "name_file_offset": 207154054
+            },
+            {
+              "lookup_file_offset": 207150736,
+              "iat_rva": 207156808,
+              "name": "FreeLibraryAndExitThread",
+              "name_file_offset": 207154068
+            },
+            {
+              "lookup_file_offset": 207150744,
+              "iat_rva": 207156816,
+              "name": "GetACP",
+              "name_file_offset": 207154096
+            },
+            {
+              "lookup_file_offset": 207150752,
+              "iat_rva": 207156824,
+              "name": "GetCPInfo",
+              "name_file_offset": 207154106
+            },
+            {
+              "lookup_file_offset": 207150760,
+              "iat_rva": 207156832,
+              "name": "GetCommandLineA",
+              "name_file_offset": 207154118
+            },
+            {
+              "lookup_file_offset": 207150768,
+              "iat_rva": 207156840,
+              "name": "GetCommandLineW",
+              "name_file_offset": 207154136
+            },
+            {
+              "lookup_file_offset": 207150776,
+              "iat_rva": 207156848,
+              "name": "GetConsoleMode",
+              "name_file_offset": 207154154
+            },
+            {
+              "lookup_file_offset": 207150784,
+              "iat_rva": 207156856,
+              "name": "GetConsoleOutputCP",
+              "name_file_offset": 207154172
+            },
+            {
+              "lookup_file_offset": 207150792,
+              "iat_rva": 207156864,
+              "name": "GetCurrentProcess",
+              "name_file_offset": 207154194
+            },
+            {
+              "lookup_file_offset": 207150800,
+              "iat_rva": 207156872,
+              "name": "GetCurrentProcessId",
+              "name_file_offset": 207154214
+            },
+            {
+              "lookup_file_offset": 207150808,
+              "iat_rva": 207156880,
+              "name": "GetCurrentThreadId",
+              "name_file_offset": 207154236
+            },
+            {
+              "lookup_file_offset": 207150816,
+              "iat_rva": 207156888,
+              "name": "GetDateFormatW",
+              "name_file_offset": 207154258
+            },
+            {
+              "lookup_file_offset": 207150824,
+              "iat_rva": 207156896,
+              "name": "GetDriveTypeW",
+              "name_file_offset": 207154276
+            },
+            {
+              "lookup_file_offset": 207150832,
+              "iat_rva": 207156904,
+              "name": "GetDynamicTimeZoneInformation",
+              "name_file_offset": 207154292
+            },
+            {
+              "lookup_file_offset": 207150840,
+              "iat_rva": 207156912,
+              "name": "GetEnvironmentStringsW",
+              "name_file_offset": 207154324
+            },
+            {
+              "lookup_file_offset": 207150848,
+              "iat_rva": 207156920,
+              "name": "GetErrorMode",
+              "name_file_offset": 207154350
+            },
+            {
+              "lookup_file_offset": 207150856,
+              "iat_rva": 207156928,
+              "name": "GetFileAttributesExW",
+              "name_file_offset": 207154366
+            },
+            {
+              "lookup_file_offset": 207150864,
+              "iat_rva": 207156936,
+              "name": "GetFileAttributesW",
+              "name_file_offset": 207154390
+            },
+            {
+              "lookup_file_offset": 207150872,
+              "iat_rva": 207156944,
+              "name": "GetFileInformationByHandle",
+              "name_file_offset": 207154412
+            },
+            {
+              "lookup_file_offset": 207150880,
+              "iat_rva": 207156952,
+              "name": "GetFileSize",
+              "name_file_offset": 207154442
+            },
+            {
+              "lookup_file_offset": 207150888,
+              "iat_rva": 207156960,
+              "name": "GetFileSizeEx",
+              "name_file_offset": 207154456
+            },
+            {
+              "lookup_file_offset": 207150896,
+              "iat_rva": 207156968,
+              "name": "GetFileType",
+              "name_file_offset": 207154472
+            },
+            {
+              "lookup_file_offset": 207150904,
+              "iat_rva": 207156976,
+              "name": "GetFullPathNameW",
+              "name_file_offset": 207154486
+            },
+            {
+              "lookup_file_offset": 207150912,
+              "iat_rva": 207156984,
+              "name": "GetLastError",
+              "name_file_offset": 207154506
+            },
+            {
+              "lookup_file_offset": 207150920,
+              "iat_rva": 207156992,
+              "name": "GetLocaleInfoEx",
+              "name_file_offset": 207154522
+            },
+            {
+              "lookup_file_offset": 207150928,
+              "iat_rva": 207157000,
+              "name": "GetLocaleInfoW",
+              "name_file_offset": 207154540
+            },
+            {
+              "lookup_file_offset": 207150936,
+              "iat_rva": 207157008,
+              "name": "GetLogicalProcessorInformation",
+              "name_file_offset": 207154558
+            },
+            {
+              "lookup_file_offset": 207150944,
+              "iat_rva": 207157016,
+              "name": "GetModuleFileNameW",
+              "name_file_offset": 207154592
+            },
+            {
+              "lookup_file_offset": 207150952,
+              "iat_rva": 207157024,
+              "name": "GetModuleHandleExW",
+              "name_file_offset": 207154614
+            },
+            {
+              "lookup_file_offset": 207150960,
+              "iat_rva": 207157032,
+              "name": "GetModuleHandleW",
+              "name_file_offset": 207154636
+            },
+            {
+              "lookup_file_offset": 207150968,
+              "iat_rva": 207157040,
+              "name": "GetOEMCP",
+              "name_file_offset": 207154656
+            },
+            {
+              "lookup_file_offset": 207150976,
+              "iat_rva": 207157048,
+              "name": "GetOverlappedResult",
+              "name_file_offset": 207154668
+            },
+            {
+              "lookup_file_offset": 207150984,
+              "iat_rva": 207157056,
+              "name": "GetProcAddress",
+              "name_file_offset": 207154690
+            },
+            {
+              "lookup_file_offset": 207150992,
+              "iat_rva": 207157064,
+              "name": "GetProcessAffinityMask",
+              "name_file_offset": 207154708
+            },
+            {
+              "lookup_file_offset": 207151000,
+              "iat_rva": 207157072,
+              "name": "GetProcessHeap",
+              "name_file_offset": 207154734
+            },
+            {
+              "lookup_file_offset": 207151008,
+              "iat_rva": 207157080,
+              "name": "GetQueuedCompletionStatusEx",
+              "name_file_offset": 207154752
+            },
+            {
+              "lookup_file_offset": 207151016,
+              "iat_rva": 207157088,
+              "name": "GetStartupInfoW",
+              "name_file_offset": 207154782
+            },
+            {
+              "lookup_file_offset": 207151024,
+              "iat_rva": 207157096,
+              "name": "GetStdHandle",
+              "name_file_offset": 207154800
+            },
+            {
+              "lookup_file_offset": 207151032,
+              "iat_rva": 207157104,
+              "name": "GetStringTypeW",
+              "name_file_offset": 207154816
+            },
+            {
+              "lookup_file_offset": 207151040,
+              "iat_rva": 207157112,
+              "name": "GetSystemDirectoryA",
+              "name_file_offset": 207154834
+            },
+            {
+              "lookup_file_offset": 207151048,
+              "iat_rva": 207157120,
+              "name": "GetSystemDirectoryW",
+              "name_file_offset": 207154856
+            },
+            {
+              "lookup_file_offset": 207151056,
+              "iat_rva": 207157128,
+              "name": "GetSystemInfo",
+              "name_file_offset": 207154878
+            },
+            {
+              "lookup_file_offset": 207151064,
+              "iat_rva": 207157136,
+              "name": "GetSystemTimeAsFileTime",
+              "name_file_offset": 207154894
+            },
+            {
+              "lookup_file_offset": 207151072,
+              "iat_rva": 207157144,
+              "name": "GetTempPathW",
+              "name_file_offset": 207154920
+            },
+            {
+              "lookup_file_offset": 207151080,
+              "iat_rva": 207157152,
+              "name": "GetThreadContext",
+              "name_file_offset": 207154936
+            },
+            {
+              "lookup_file_offset": 207151088,
+              "iat_rva": 207157160,
+              "name": "GetTickCount64",
+              "name_file_offset": 207154956
+            },
+            {
+              "lookup_file_offset": 207151096,
+              "iat_rva": 207157168,
+              "name": "GetTimeFormatW",
+              "name_file_offset": 207154974
+            },
+            {
+              "lookup_file_offset": 207151104,
+              "iat_rva": 207157176,
+              "name": "GetTimeZoneInformation",
+              "name_file_offset": 207154992
+            },
+            {
+              "lookup_file_offset": 207151112,
+              "iat_rva": 207157184,
+              "name": "GetUserDefaultLCID",
+              "name_file_offset": 207155018
+            },
+            {
+              "lookup_file_offset": 207151120,
+              "iat_rva": 207157192,
+              "name": "HeapAlloc",
+              "name_file_offset": 207155040
+            },
+            {
+              "lookup_file_offset": 207151128,
+              "iat_rva": 207157200,
+              "name": "HeapCompact",
+              "name_file_offset": 207155052
+            },
+            {
+              "lookup_file_offset": 207151136,
+              "iat_rva": 207157208,
+              "name": "HeapCreate",
+              "name_file_offset": 207155066
+            },
+            {
+              "lookup_file_offset": 207151144,
+              "iat_rva": 207157216,
+              "name": "HeapDestroy",
+              "name_file_offset": 207155080
+            },
+            {
+              "lookup_file_offset": 207151152,
+              "iat_rva": 207157224,
+              "name": "HeapFree",
+              "name_file_offset": 207155094
+            },
+            {
+              "lookup_file_offset": 207151160,
+              "iat_rva": 207157232,
+              "name": "HeapQueryInformation",
+              "name_file_offset": 207155106
+            },
+            {
+              "lookup_file_offset": 207151168,
+              "iat_rva": 207157240,
+              "name": "HeapReAlloc",
+              "name_file_offset": 207155130
+            },
+            {
+              "lookup_file_offset": 207151176,
+              "iat_rva": 207157248,
+              "name": "HeapSize",
+              "name_file_offset": 207155144
+            },
+            {
+              "lookup_file_offset": 207151184,
+              "iat_rva": 207157256,
+              "name": "HeapValidate",
+              "name_file_offset": 207155156
+            },
+            {
+              "lookup_file_offset": 207151192,
+              "iat_rva": 207157264,
+              "name": "InitializeConditionVariable",
+              "name_file_offset": 207155172
+            },
+            {
+              "lookup_file_offset": 207151200,
+              "iat_rva": 207157272,
+              "name": "InitializeCriticalSection",
+              "name_file_offset": 207155202
+            },
+            {
+              "lookup_file_offset": 207151208,
+              "iat_rva": 207157280,
+              "name": "InitializeCriticalSectionAndSpinCount",
+              "name_file_offset": 207155230
+            },
+            {
+              "lookup_file_offset": 207151216,
+              "iat_rva": 207157288,
+              "name": "InitializeCriticalSectionEx",
+              "name_file_offset": 207155270
+            },
+            {
+              "lookup_file_offset": 207151224,
+              "iat_rva": 207157296,
+              "name": "InitializeSListHead",
+              "name_file_offset": 207155300
+            },
+            {
+              "lookup_file_offset": 207151232,
+              "iat_rva": 207157304,
+              "name": "InitializeSRWLock",
+              "name_file_offset": 207155322
+            },
+            {
+              "lookup_file_offset": 207151240,
+              "iat_rva": 207157312,
+              "name": "IsDebuggerPresent",
+              "name_file_offset": 207155342
+            },
+            {
+              "lookup_file_offset": 207151248,
+              "iat_rva": 207157320,
+              "name": "IsProcessorFeaturePresent",
+              "name_file_offset": 207155362
+            },
+            {
+              "lookup_file_offset": 207151256,
+              "iat_rva": 207157328,
+              "name": "IsValidCodePage",
+              "name_file_offset": 207155390
+            },
+            {
+              "lookup_file_offset": 207151264,
+              "iat_rva": 207157336,
+              "name": "IsValidLocale",
+              "name_file_offset": 207155408
+            },
+            {
+              "lookup_file_offset": 207151272,
+              "iat_rva": 207157344,
+              "name": "LCMapStringW",
+              "name_file_offset": 207155424
+            },
+            {
+              "lookup_file_offset": 207151280,
+              "iat_rva": 207157352,
+              "name": "LeaveCriticalSection",
+              "name_file_offset": 207155440
+            },
+            {
+              "lookup_file_offset": 207151288,
+              "iat_rva": 207157360,
+              "name": "LoadLibraryA",
+              "name_file_offset": 207155464
+            },
+            {
+              "lookup_file_offset": 207151296,
+              "iat_rva": 207157368,
+              "name": "LoadLibraryExW",
+              "name_file_offset": 207155480
+            },
+            {
+              "lookup_file_offset": 207151304,
+              "iat_rva": 207157376,
+              "name": "LoadLibraryW",
+              "name_file_offset": 207155498
+            },
+            {
+              "lookup_file_offset": 207151312,
+              "iat_rva": 207157384,
+              "name": "LocalFree",
+              "name_file_offset": 207155514
+            },
+            {
+              "lookup_file_offset": 207151320,
+              "iat_rva": 207157392,
+              "name": "LockFileEx",
+              "name_file_offset": 207155526
+            },
+            {
+              "lookup_file_offset": 207151328,
+              "iat_rva": 207157400,
+              "name": "MapViewOfFile",
+              "name_file_offset": 207155540
+            },
+            {
+              "lookup_file_offset": 207151336,
+              "iat_rva": 207157408,
+              "name": "MultiByteToWideChar",
+              "name_file_offset": 207155556
+            },
+            {
+              "lookup_file_offset": 207151344,
+              "iat_rva": 207157416,
+              "name": "OutputDebugStringA",
+              "name_file_offset": 207155578
+            },
+            {
+              "lookup_file_offset": 207151352,
+              "iat_rva": 207157424,
+              "name": "PostQueuedCompletionStatus",
+              "name_file_offset": 207155600
+            },
+            {
+              "lookup_file_offset": 207151360,
+              "iat_rva": 207157432,
+              "name": "QueryPerformanceCounter",
+              "name_file_offset": 207155630
+            },
+            {
+              "lookup_file_offset": 207151368,
+              "iat_rva": 207157440,
+              "name": "QueryPerformanceFrequency",
+              "name_file_offset": 207155656
+            },
+            {
+              "lookup_file_offset": 207151376,
+              "iat_rva": 207157448,
+              "name": "RaiseException",
+              "name_file_offset": 207155684
+            },
+            {
+              "lookup_file_offset": 207151384,
+              "iat_rva": 207157456,
+              "name": "RaiseFailFastException",
+              "name_file_offset": 207155702
+            },
+            {
+              "lookup_file_offset": 207151392,
+              "iat_rva": 207157464,
+              "name": "ReadConsoleW",
+              "name_file_offset": 207155728
+            },
+            {
+              "lookup_file_offset": 207151400,
+              "iat_rva": 207157472,
+              "name": "ReadFile",
+              "name_file_offset": 207155744
+            },
+            {
+              "lookup_file_offset": 207151408,
+              "iat_rva": 207157480,
+              "name": "ReleaseSRWLockExclusive",
+              "name_file_offset": 207155756
+            },
+            {
+              "lookup_file_offset": 207151416,
+              "iat_rva": 207157488,
+              "name": "ReleaseSemaphore",
+              "name_file_offset": 207155782
+            },
+            {
+              "lookup_file_offset": 207151424,
+              "iat_rva": 207157496,
+              "name": "ResetEvent",
+              "name_file_offset": 207155802
+            },
+            {
+              "lookup_file_offset": 207151432,
+              "iat_rva": 207157504,
+              "name": "ResumeThread",
+              "name_file_offset": 207155816
+            },
+            {
+              "lookup_file_offset": 207151440,
+              "iat_rva": 207157512,
+              "name": "RtlCaptureContext",
+              "name_file_offset": 207155832
+            },
+            {
+              "lookup_file_offset": 207151448,
+              "iat_rva": 207157520,
+              "name": "RtlCaptureStackBackTrace",
+              "name_file_offset": 207155852
+            },
+            {
+              "lookup_file_offset": 207151456,
+              "iat_rva": 207157528,
+              "name": "RtlLookupFunctionEntry",
+              "name_file_offset": 207155880
+            },
+            {
+              "lookup_file_offset": 207151464,
+              "iat_rva": 207157536,
+              "name": "RtlPcToFileHeader",
+              "name_file_offset": 207155906
+            },
+            {
+              "lookup_file_offset": 207151472,
+              "iat_rva": 207157544,
+              "name": "RtlUnwind",
+              "name_file_offset": 207155926
+            },
+            {
+              "lookup_file_offset": 207151480,
+              "iat_rva": 207157552,
+              "name": "RtlUnwindEx",
+              "name_file_offset": 207155938
+            },
+            {
+              "lookup_file_offset": 207151488,
+              "iat_rva": 207157560,
+              "name": "RtlVirtualUnwind",
+              "name_file_offset": 207155952
+            },
+            {
+              "lookup_file_offset": 207151496,
+              "iat_rva": 207157568,
+              "name": "SetConsoleCtrlHandler",
+              "name_file_offset": 207155972
+            },
+            {
+              "lookup_file_offset": 207151504,
+              "iat_rva": 207157576,
+              "name": "SetEndOfFile",
+              "name_file_offset": 207155996
+            },
+            {
+              "lookup_file_offset": 207151512,
+              "iat_rva": 207157584,
+              "name": "SetEnvironmentVariableW",
+              "name_file_offset": 207156012
+            },
+            {
+              "lookup_file_offset": 207151520,
+              "iat_rva": 207157592,
+              "name": "SetErrorMode",
+              "name_file_offset": 207156038
+            },
+            {
+              "lookup_file_offset": 207151528,
+              "iat_rva": 207157600,
+              "name": "SetEvent",
+              "name_file_offset": 207156054
+            },
+            {
+              "lookup_file_offset": 207151536,
+              "iat_rva": 207157608,
+              "name": "SetFilePointerEx",
+              "name_file_offset": 207156066
+            },
+            {
+              "lookup_file_offset": 207151544,
+              "iat_rva": 207157616,
+              "name": "SetLastError",
+              "name_file_offset": 207156086
+            },
+            {
+              "lookup_file_offset": 207151552,
+              "iat_rva": 207157624,
+              "name": "SetProcessPriorityBoost",
+              "name_file_offset": 207156102
+            },
+            {
+              "lookup_file_offset": 207151560,
+              "iat_rva": 207157632,
+              "name": "SetStdHandle",
+              "name_file_offset": 207156128
+            },
+            {
+              "lookup_file_offset": 207151568,
+              "iat_rva": 207157640,
+              "name": "SetThreadContext",
+              "name_file_offset": 207156144
+            },
+            {
+              "lookup_file_offset": 207151576,
+              "iat_rva": 207157648,
+              "name": "SetThreadPriority",
+              "name_file_offset": 207156164
+            },
+            {
+              "lookup_file_offset": 207151584,
+              "iat_rva": 207157656,
+              "name": "SetUnhandledExceptionFilter",
+              "name_file_offset": 207156184
+            },
+            {
+              "lookup_file_offset": 207151592,
+              "iat_rva": 207157664,
+              "name": "SetWaitableTimer",
+              "name_file_offset": 207156214
+            },
+            {
+              "lookup_file_offset": 207151600,
+              "iat_rva": 207157672,
+              "name": "Sleep",
+              "name_file_offset": 207156234
+            },
+            {
+              "lookup_file_offset": 207151608,
+              "iat_rva": 207157680,
+              "name": "SleepConditionVariableSRW",
+              "name_file_offset": 207156242
+            },
+            {
+              "lookup_file_offset": 207151616,
+              "iat_rva": 207157688,
+              "name": "SuspendThread",
+              "name_file_offset": 207156270
+            },
+            {
+              "lookup_file_offset": 207151624,
+              "iat_rva": 207157696,
+              "name": "SwitchToThread",
+              "name_file_offset": 207156286
+            },
+            {
+              "lookup_file_offset": 207151632,
+              "iat_rva": 207157704,
+              "name": "TerminateProcess",
+              "name_file_offset": 207156304
+            },
+            {
+              "lookup_file_offset": 207151640,
+              "iat_rva": 207157712,
+              "name": "TlsAlloc",
+              "name_file_offset": 207156324
+            },
+            {
+              "lookup_file_offset": 207151648,
+              "iat_rva": 207157720,
+              "name": "TlsFree",
+              "name_file_offset": 207156336
+            },
+            {
+              "lookup_file_offset": 207151656,
+              "iat_rva": 207157728,
+              "name": "TlsGetValue",
+              "name_file_offset": 207156346
+            },
+            {
+              "lookup_file_offset": 207151664,
+              "iat_rva": 207157736,
+              "name": "TlsSetValue",
+              "name_file_offset": 207156360
+            },
+            {
+              "lookup_file_offset": 207151672,
+              "iat_rva": 207157744,
+              "name": "TryAcquireSRWLockExclusive",
+              "name_file_offset": 207156374
+            },
+            {
+              "lookup_file_offset": 207151680,
+              "iat_rva": 207157752,
+              "name": "TryEnterCriticalSection",
+              "name_file_offset": 207156404
+            },
+            {
+              "lookup_file_offset": 207151688,
+              "iat_rva": 207157760,
+              "name": "UnhandledExceptionFilter",
+              "name_file_offset": 207156430
+            },
+            {
+              "lookup_file_offset": 207151696,
+              "iat_rva": 207157768,
+              "name": "UnlockFileEx",
+              "name_file_offset": 207156458
+            },
+            {
+              "lookup_file_offset": 207151704,
+              "iat_rva": 207157776,
+              "name": "UnmapViewOfFile",
+              "name_file_offset": 207156474
+            },
+            {
+              "lookup_file_offset": 207151712,
+              "iat_rva": 207157784,
+              "name": "VirtualAlloc",
+              "name_file_offset": 207156492
+            },
+            {
+              "lookup_file_offset": 207151720,
+              "iat_rva": 207157792,
+              "name": "VirtualFree",
+              "name_file_offset": 207156508
+            },
+            {
+              "lookup_file_offset": 207151728,
+              "iat_rva": 207157800,
+              "name": "VirtualProtect",
+              "name_file_offset": 207156522
+            },
+            {
+              "lookup_file_offset": 207151736,
+              "iat_rva": 207157808,
+              "name": "VirtualQuery",
+              "name_file_offset": 207156540
+            },
+            {
+              "lookup_file_offset": 207151744,
+              "iat_rva": 207157816,
+              "name": "WaitForMultipleObjects",
+              "name_file_offset": 207156556
+            },
+            {
+              "lookup_file_offset": 207151752,
+              "iat_rva": 207157824,
+              "name": "WaitForSingleObject",
+              "name_file_offset": 207156582
+            },
+            {
+              "lookup_file_offset": 207151760,
+              "iat_rva": 207157832,
+              "name": "WaitForSingleObjectEx",
+              "name_file_offset": 207156604
+            },
+            {
+              "lookup_file_offset": 207151768,
+              "iat_rva": 207157840,
+              "name": "WakeAllConditionVariable",
+              "name_file_offset": 207156628
+            },
+            {
+              "lookup_file_offset": 207151776,
+              "iat_rva": 207157848,
+              "name": "WakeConditionVariable",
+              "name_file_offset": 207156656
+            },
+            {
+              "lookup_file_offset": 207151784,
+              "iat_rva": 207157856,
+              "name": "WerGetFlags",
+              "name_file_offset": 207156680
+            },
+            {
+              "lookup_file_offset": 207151792,
+              "iat_rva": 207157864,
+              "name": "WerSetFlags",
+              "name_file_offset": 207156694
+            },
+            {
+              "lookup_file_offset": 207151800,
+              "iat_rva": 207157872,
+              "name": "WideCharToMultiByte",
+              "name_file_offset": 207156708
+            },
+            {
+              "lookup_file_offset": 207151808,
+              "iat_rva": 207157880,
+              "name": "WriteConsoleW",
+              "name_file_offset": 207156730
+            },
+            {
+              "lookup_file_offset": 207151816,
+              "iat_rva": 207157888,
+              "name": "WriteFile",
+              "name_file_offset": 207156746
+            }
+          ]
+        },
+        {
+          "name": "bcrypt.dll",
+          "descriptor_file_offset": 207150356,
+          "symbols": [
+            {
+              "lookup_file_offset": 207151832,
+              "iat_rva": 207157904,
+              "name": "BCryptCloseAlgorithmProvider",
+              "name_file_offset": 207156758
+            },
+            {
+              "lookup_file_offset": 207151840,
+              "iat_rva": 207157912,
+              "name": "BCryptGenRandom",
+              "name_file_offset": 207156790
+            },
+            {
+              "lookup_file_offset": 207151848,
+              "iat_rva": 207157920,
+              "name": "BCryptOpenAlgorithmProvider",
+              "name_file_offset": 207156808
+            }
+          ]
+        },
+        {
+          "name": "dbghelp.dll",
+          "descriptor_file_offset": 207150376,
+          "symbols": [
+            {
+              "lookup_file_offset": 207151864,
+              "iat_rva": 207157936,
+              "name": "SymFromAddr",
+              "name_file_offset": 207156838
+            }
+          ]
+        }
+      ]
+    },
+    "delay_imports": {
+      "rva": 0,
+      "size": 0,
+      "file_offset": null,
+      "libraries": []
+    },
+    "debug": [
+      {
+        "kind": 2,
+        "directory_file_offset": 207148932,
+        "payload_rva": 207153596,
+        "payload_file_offset": 207148988,
+        "payload_size": 69,
+        "codeview": {
+          "signature": "RSDS",
+          "pdb_basename": "cli.pdb",
+          "guid": "83e26de3-15f3-d35f-4c4c-44205044422e",
+          "age": 1
+        }
+      },
+      {
+        "kind": 16,
+        "directory_file_offset": 207148960,
+        "payload_rva": 0,
+        "payload_file_offset": 0,
+        "payload_size": 0
+      }
+    ],
+    "literals": {
+      "wincred_dpapi": {
+        "CredReadW": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74575188,
+            "first_rva": 74579796,
+            "count": 1
+          }
+        ],
+        "CredWriteW": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74681962,
+            "first_rva": 74686570,
+            "count": 1
+          }
+        ],
+        "CredDeleteW": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74795441,
+            "first_rva": 74800049,
+            "count": 1
+          }
+        ],
+        "CredEnumerateW": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75114815,
+            "first_rva": 75119423,
+            "count": 1
+          }
+        ],
+        "CredFree": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74475094,
+            "first_rva": 74479702,
+            "count": 1
+          }
+        ],
+        "CryptProtectData": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75290602,
+            "first_rva": 75295210,
+            "count": 1
+          }
+        ],
+        "CryptUnprotectData": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75456317,
+            "first_rva": 75460925,
+            "count": 1
+          }
+        ],
+        "CryptProtectMemory": [],
+        "CryptUnprotectMemory": [],
+        "NCryptProtectSecret": [],
+        "NCryptUnprotectSecret": [],
+        "NCryptCreateProtectionDescriptor": [],
+        "NCryptCloseProtectionDescriptor": [],
+        "CRYPTPROTECT_LOCAL_MACHINE": [],
+        "ADVAPI32.dll": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 207156850,
+            "first_rva": 207161458,
+            "count": 1
+          }
+        ],
+        "CRYPT32.dll": [],
+        "ncrypt.dll": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74784542,
+            "first_rva": 74789150,
+            "count": 1
+          }
+        ],
+        "keyring": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74372502,
+            "first_rva": 74377110,
+            "count": 146
+          }
+        ],
+        "windows_native": []
+      },
+      "resolver": {
+        "GetProcAddress": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75104553,
+            "first_rva": 75109161,
+            "count": 5
+          }
+        ],
+        "LoadLibraryA": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 207155464,
+            "first_rva": 207160072,
+            "count": 1
+          }
+        ],
+        "LoadLibraryW": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74900575,
+            "first_rva": 74905183,
+            "count": 3
+          }
+        ],
+        "LoadLibraryExW": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75109201,
+            "first_rva": 75113809,
+            "count": 3
+          }
+        ],
+        "GetModuleHandleW": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75286378,
+            "first_rva": 75290986,
+            "count": 2
+          }
+        ],
+        "LdrGetProcedureAddress": [],
+        "LdrLoadDll": []
+      },
+      "acp_and_worker": {
+        "session/new": [],
+        "session/prompt": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 85894371,
+            "first_rva": 85898979,
+            "count": 2
+          }
+        ],
+        "process-per-session": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75526319,
+            "first_rva": 75530927,
+            "count": 1
+          }
+        ],
+        "process_per_session": [],
+        "CreateProcessW": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75104497,
+            "first_rva": 75109105,
+            "count": 1
+          }
+        ],
+        "CreateProcessAsUserW": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75604485,
+            "first_rva": 75609093,
+            "count": 1
+          }
+        ],
+        "AssignProcessToJobObject": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75920473,
+            "first_rva": 75925081,
+            "count": 2
+          }
+        ],
+        "CreateJobObjectW": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75290650,
+            "first_rva": 75295258,
+            "count": 1
+          }
+        ],
+        "SetInformationJobObject": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75859124,
+            "first_rva": 75863732,
+            "count": 2
+          }
+        ],
+        "IsProcessInJob": [],
+        "QueryInformationJobObject": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75979123,
+            "first_rva": 75983731,
+            "count": 2
+          }
+        ],
+        "TerminateJobObject": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75456587,
+            "first_rva": 75461195,
+            "count": 3
+          }
+        ],
+        "DuplicateHandle": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75193839,
+            "first_rva": 75198447,
+            "count": 5
+          }
+        ],
+        "stdio": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74239113,
+            "first_rva": 74243721,
+            "count": 237
+          },
+          {
+            "encoding": "ascii",
+            "section": ".data",
+            "first_file_offset": 209315670,
+            "first_rva": 209323350,
+            "count": 3
+          }
+        ],
+        "worker_pool": [],
+        "leader": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74447920,
+            "first_rva": 74452528,
+            "count": 6
+          }
+        ],
+        "mcpServers": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74674222,
+            "first_rva": 74678830,
+            "count": 43
+          }
+        ]
+      },
+      "refresh_and_cache": {
+        "refresh_token": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75003190,
+            "first_rva": 75007798,
+            "count": 31
+          }
+        ],
+        "access_token": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74908279,
+            "first_rva": 74912887,
+            "count": 85
+          }
+        ],
+        "token_profile": [],
+        "TokenProfile": [],
+        "CachedCredential": [],
+        "oauth-personal": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75102187,
+            "first_rva": 75106795,
+            "count": 1
+          }
+        ],
+        "invalid_grant": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75005920,
+            "first_rva": 75010528,
+            "count": 2
+          }
+        ],
+        "refresh_access_token": [],
+        "expires_at": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74762282,
+            "first_rva": 74766890,
+            "count": 36
+          }
+        ],
+        "credential_cache": [],
+        "keyring_cache": [],
+        "credentials.json": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 76460511,
+            "first_rva": 76465119,
+            "count": 2
+          }
+        ],
+        "oauth_creds.json": [],
+        "credential_store": [],
+        "migration": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74566062,
+            "first_rva": 74570670,
+            "count": 414
+          }
+        ],
+        "fallback": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74536606,
+            "first_rva": 74541214,
+            "count": 228
+          },
+          {
+            "encoding": "ascii",
+            "section": ".data",
+            "first_file_offset": 208156980,
+            "first_rva": 208164660,
+            "count": 1
+          }
+        ]
+      },
+      "settings_and_files": {
+        "app-data-dir": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74898523,
+            "first_rva": 74903131,
+            "count": 1
+          }
+        ],
+        "log-file": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74466470,
+            "first_rva": 74471078,
+            "count": 3
+          }
+        ],
+        "include-default-customizations": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 76221826,
+            "first_rva": 76226434,
+            "count": 3
+          }
+        ],
+        "disable-telemetry": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75367995,
+            "first_rva": 75372603,
+            "count": 1
+          }
+        ],
+        "APPDATA": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74373916,
+            "first_rva": 74378524,
+            "count": 8
+          }
+        ],
+        "LOCALAPPDATA": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74899135,
+            "first_rva": 74903743,
+            "count": 3
+          }
+        ],
+        "USERPROFILE": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74784771,
+            "first_rva": 74789379,
+            "count": 5
+          }
+        ],
+        "GEMINI_HOME": [],
+        "AGY_ADC_AUTH": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74898355,
+            "first_rva": 74902963,
+            "count": 14
+          }
+        ],
+        "settings.json": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75002917,
+            "first_rva": 75007525,
+            "count": 47
+          }
+        ],
+        "mcp_config.json": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 75194619,
+            "first_rva": 75199227,
+            "count": 35
+          }
+        ],
+        "antigravity-cli-auto-updater": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 77154822,
+            "first_rva": 77159430,
+            "count": 1
+          }
+        ],
+        "CreateFileW": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74786883,
+            "first_rva": 74791491,
+            "count": 4
+          }
+        ],
+        "ReplaceFileW": [],
+        "MoveFileExW": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74787675,
+            "first_rva": 74792283,
+            "count": 1
+          }
+        ],
+        "DeleteFileW": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74786894,
+            "first_rva": 74791502,
+            "count": 4
+          }
+        ],
+        "SetFileInformationByHandle": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 76029244,
+            "first_rva": 76033852,
+            "count": 2
+          }
+        ],
+        "policy": [
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74309754,
+            "first_rva": 74314362,
+            "count": 4421
+          },
+          {
+            "encoding": "ascii",
+            "section": ".data",
+            "first_file_offset": 208296374,
+            "first_rva": 208304054,
+            "count": 11
+          },
+          {
+            "encoding": "ascii",
+            "section": "protodes",
+            "first_file_offset": 224353860,
+            "first_rva": 260931652,
+            "count": 1
+          }
+        ],
+        "trust": [
+          {
+            "encoding": "ascii",
+            "section": ".text",
+            "first_file_offset": 43269417,
+            "first_rva": 43271977,
+            "count": 4
+          },
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74366322,
+            "first_rva": 74370930,
+            "count": 685
+          },
+          {
+            "encoding": "ascii",
+            "section": ".data",
+            "first_file_offset": 208305395,
+            "first_rva": 208313075,
+            "count": 3
+          }
+        ],
+        "plugins": [
+          {
+            "encoding": "ascii",
+            "section": ".text",
+            "first_file_offset": 24916090,
+            "first_rva": 24918650,
+            "count": 3
+          },
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74370367,
+            "first_rva": 74374975,
+            "count": 4080
+          },
+          {
+            "encoding": "ascii",
+            "section": ".data",
+            "first_file_offset": 209189394,
+            "first_rva": 209197074,
+            "count": 141
+          }
+        ],
+        "hooks": [
+          {
+            "encoding": "ascii",
+            "section": ".text",
+            "first_file_offset": 27389015,
+            "first_rva": 27391575,
+            "count": 3
+          },
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74240108,
+            "first_rva": 74244716,
+            "count": 2902
+          },
+          {
+            "encoding": "ascii",
+            "section": ".data",
+            "first_file_offset": 208296282,
+            "first_rva": 208303962,
+            "count": 9
+          }
+        ],
+        "skills": [
+          {
+            "encoding": "ascii",
+            "section": ".text",
+            "first_file_offset": 60097911,
+            "first_rva": 60100471,
+            "count": 2
+          },
+          {
+            "encoding": "ascii",
+            "section": ".rdata",
+            "first_file_offset": 74296014,
+            "first_rva": 74300622,
+            "count": 584
+          },
+          {
+            "encoding": "ascii",
+            "section": ".data",
+            "first_file_offset": 209190720,
+            "first_rva": 209198400,
+            "count": 3
+          }
+        ]
+      }
+    },
+    "rip_relative_byte_candidates": [
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 14595697,
+        "rva": 14598257,
+        "target_rva": 75007798,
+        "pattern": "488d0dbec69903",
+        "exception_function": [
+          14597728,
+          14598455,
+          207161580
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 14597624,
+        "rva": 14600184,
+        "target_rva": 75007798,
+        "pattern": "488d0d37bf9903",
+        "exception_function": [
+          14598464,
+          14601593,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 14611708,
+        "rva": 14614268,
+        "target_rva": 75007798,
+        "pattern": "488d0d33889903",
+        "exception_function": [
+          14614080,
+          14614757,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 14611887,
+        "rva": 14614447,
+        "target_rva": 75007798,
+        "pattern": "488d0d80879903",
+        "exception_function": [
+          14614080,
+          14614757,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 14715970,
+        "rva": 14718530,
+        "target_rva": 75007798,
+        "pattern": "488d0dedf09703",
+        "exception_function": [
+          14718304,
+          14718967,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 14716160,
+        "rva": 14718720,
+        "target_rva": 75007798,
+        "pattern": "488d0d2ff09703",
+        "exception_function": [
+          14718304,
+          14718967,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 18933084,
+        "rva": 18935644,
+        "target_rva": 75007798,
+        "pattern": "488d0dd3975703",
+        "exception_function": [
+          18935424,
+          18936554,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 18933263,
+        "rva": 18935823,
+        "target_rva": 75007798,
+        "pattern": "488d0d20975703",
+        "exception_function": [
+          18935424,
+          18936554,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 18938401,
+        "rva": 18940961,
+        "target_rva": 75007798,
+        "pattern": "488d0d0e835703",
+        "exception_function": [
+          18936896,
+          18941246,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 19143746,
+        "rva": 19146306,
+        "target_rva": 75007798,
+        "pattern": "488d0ded605403",
+        "exception_function": [
+          19146112,
+          19146671,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 19143952,
+        "rva": 19146512,
+        "target_rva": 75007798,
+        "pattern": "488d0d1f605403",
+        "exception_function": [
+          19146112,
+          19146671,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 20502961,
+        "rva": 20505521,
+        "target_rva": 75007798,
+        "pattern": "488d0d7ea33f03",
+        "exception_function": [
+          20498080,
+          20547540,
+          207161544
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 20540036,
+        "rva": 20542596,
+        "target_rva": 75007798,
+        "pattern": "488d0dab123f03",
+        "exception_function": [
+          20498080,
+          20547540,
+          207161544
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 27076101,
+        "rva": 27078661,
+        "target_rva": 75007798,
+        "pattern": "488d052a57db02",
+        "exception_function": [
+          27078016,
+          27080428,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 27076248,
+        "rva": 27078808,
+        "target_rva": 75007798,
+        "pattern": "488d159756db02",
+        "exception_function": [
+          27078016,
+          27080428,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 27077166,
+        "rva": 27079726,
+        "target_rva": 75007798,
+        "pattern": "488d050153db02",
+        "exception_function": [
+          27078016,
+          27080428,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 27077320,
+        "rva": 27079880,
+        "target_rva": 75007798,
+        "pattern": "488d156752db02",
+        "exception_function": [
+          27078016,
+          27080428,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 38767637,
+        "rva": 38770197,
+        "target_rva": 75007798,
+        "pattern": "488d0d1af12802",
+        "exception_function": [
+          38769856,
+          38773463,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 38767835,
+        "rva": 38770395,
+        "target_rva": 75007798,
+        "pattern": "488d0d54f02802",
+        "exception_function": [
+          38769856,
+          38773463,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "process-per-session"
+        ],
+        "offset": 65235026,
+        "rva": 65237586,
+        "target_rva": 75530927,
+        "pattern": "488d3d56109d00",
+        "exception_function": [
+          65237152,
+          65239451,
+          207161592
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69449179,
+        "rva": 69451739,
+        "target_rva": 207157056,
+        "pattern": "ff155f373508",
+        "exception_function": [
+          69451712,
+          69451769,
+          207162036
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69656469,
+        "rva": 69659029,
+        "target_rva": 207157056,
+        "pattern": "ff15a50d3208",
+        "exception_function": [
+          69658592,
+          69661381,
+          207185392
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69656564,
+        "rva": 69659124,
+        "target_rva": 207157056,
+        "pattern": "ff15460d3208",
+        "exception_function": [
+          69658592,
+          69661381,
+          207185392
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69656714,
+        "rva": 69659274,
+        "target_rva": 207157056,
+        "pattern": "ff15b00c3208",
+        "exception_function": [
+          69658592,
+          69661381,
+          207185392
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69656809,
+        "rva": 69659369,
+        "target_rva": 207157056,
+        "pattern": "ff15510c3208",
+        "exception_function": [
+          69658592,
+          69661381,
+          207185392
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69656904,
+        "rva": 69659464,
+        "target_rva": 207157056,
+        "pattern": "ff15f20b3208",
+        "exception_function": [
+          69658592,
+          69661381,
+          207185392
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69657054,
+        "rva": 69659614,
+        "target_rva": 207157056,
+        "pattern": "ff155c0b3208",
+        "exception_function": [
+          69658592,
+          69661381,
+          207185392
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69657149,
+        "rva": 69659709,
+        "target_rva": 207157056,
+        "pattern": "ff15fd0a3208",
+        "exception_function": [
+          69658592,
+          69661381,
+          207185392
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69657244,
+        "rva": 69659804,
+        "target_rva": 207157056,
+        "pattern": "ff159e0a3208",
+        "exception_function": [
+          69658592,
+          69661381,
+          207185392
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69657339,
+        "rva": 69659899,
+        "target_rva": 207157056,
+        "pattern": "ff153f0a3208",
+        "exception_function": [
+          69658592,
+          69661381,
+          207185392
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69657434,
+        "rva": 69659994,
+        "target_rva": 207157056,
+        "pattern": "ff15e0093208",
+        "exception_function": [
+          69658592,
+          69661381,
+          207185392
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69657529,
+        "rva": 69660089,
+        "target_rva": 207157056,
+        "pattern": "ff1581093208",
+        "exception_function": [
+          69658592,
+          69661381,
+          207185392
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69657624,
+        "rva": 69660184,
+        "target_rva": 207157056,
+        "pattern": "ff1522093208",
+        "exception_function": [
+          69658592,
+          69661381,
+          207185392
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69658998,
+        "rva": 69661558,
+        "target_rva": 207157056,
+        "pattern": "ff15c4033208",
+        "exception_function": [
+          69661392,
+          69662843,
+          207185420
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69659094,
+        "rva": 69661654,
+        "target_rva": 207157056,
+        "pattern": "ff1564033208",
+        "exception_function": [
+          69661392,
+          69662843,
+          207185420
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69659373,
+        "rva": 69661933,
+        "target_rva": 207157056,
+        "pattern": "ff154d023208",
+        "exception_function": [
+          69661392,
+          69662843,
+          207185420
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69659468,
+        "rva": 69662028,
+        "target_rva": 207157056,
+        "pattern": "ff15ee013208",
+        "exception_function": [
+          69661392,
+          69662843,
+          207185420
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69660422,
+        "rva": 69662982,
+        "target_rva": 207157056,
+        "pattern": "ff1534fe3108",
+        "exception_function": [
+          69662848,
+          69663530,
+          207167692
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69660517,
+        "rva": 69663077,
+        "target_rva": 207157056,
+        "pattern": "ff15d5fd3108",
+        "exception_function": [
+          69662848,
+          69663530,
+          207167692
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69660612,
+        "rva": 69663172,
+        "target_rva": 207157056,
+        "pattern": "ff1576fd3108",
+        "exception_function": [
+          69662848,
+          69663530,
+          207167692
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69660707,
+        "rva": 69663267,
+        "target_rva": 207157056,
+        "pattern": "ff1517fd3108",
+        "exception_function": [
+          69662848,
+          69663530,
+          207167692
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69661104,
+        "rva": 69663664,
+        "target_rva": 207157056,
+        "pattern": "ff158afb3108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69661202,
+        "rva": 69663762,
+        "target_rva": 207157056,
+        "pattern": "ff1528fb3108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69661300,
+        "rva": 69663860,
+        "target_rva": 207157056,
+        "pattern": "ff15c6fa3108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69661398,
+        "rva": 69663958,
+        "target_rva": 207157056,
+        "pattern": "ff1564fa3108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69661496,
+        "rva": 69664056,
+        "target_rva": 207157056,
+        "pattern": "ff1502fa3108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69661594,
+        "rva": 69664154,
+        "target_rva": 207157056,
+        "pattern": "ff15a0f93108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69661692,
+        "rva": 69664252,
+        "target_rva": 207157056,
+        "pattern": "ff153ef93108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69661790,
+        "rva": 69664350,
+        "target_rva": 207157056,
+        "pattern": "ff15dcf83108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69661888,
+        "rva": 69664448,
+        "target_rva": 207157056,
+        "pattern": "ff157af83108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69661986,
+        "rva": 69664546,
+        "target_rva": 207157056,
+        "pattern": "ff1518f83108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69662084,
+        "rva": 69664644,
+        "target_rva": 207157056,
+        "pattern": "ff15b6f73108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69662182,
+        "rva": 69664742,
+        "target_rva": 207157056,
+        "pattern": "ff1554f73108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69662280,
+        "rva": 69664840,
+        "target_rva": 207157056,
+        "pattern": "ff15f2f63108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69662378,
+        "rva": 69664938,
+        "target_rva": 207157056,
+        "pattern": "ff1590f63108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69662476,
+        "rva": 69665036,
+        "target_rva": 207157056,
+        "pattern": "ff152ef63108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69662574,
+        "rva": 69665134,
+        "target_rva": 207157056,
+        "pattern": "ff15ccf53108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69662672,
+        "rva": 69665232,
+        "target_rva": 207157056,
+        "pattern": "ff156af53108",
+        "exception_function": [
+          69663536,
+          69665459,
+          207161920
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69663135,
+        "rva": 69665695,
+        "target_rva": 207157056,
+        "pattern": "ff159bf33108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69663230,
+        "rva": 69665790,
+        "target_rva": 207157056,
+        "pattern": "ff153cf33108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69663325,
+        "rva": 69665885,
+        "target_rva": 207157056,
+        "pattern": "ff15ddf23108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69663420,
+        "rva": 69665980,
+        "target_rva": 207157056,
+        "pattern": "ff157ef23108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69663515,
+        "rva": 69666075,
+        "target_rva": 207157056,
+        "pattern": "ff151ff23108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69663610,
+        "rva": 69666170,
+        "target_rva": 207157056,
+        "pattern": "ff15c0f13108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69663705,
+        "rva": 69666265,
+        "target_rva": 207157056,
+        "pattern": "ff1561f13108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69663800,
+        "rva": 69666360,
+        "target_rva": 207157056,
+        "pattern": "ff1502f13108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69663895,
+        "rva": 69666455,
+        "target_rva": 207157056,
+        "pattern": "ff15a3f03108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69663990,
+        "rva": 69666550,
+        "target_rva": 207157056,
+        "pattern": "ff1544f03108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69664085,
+        "rva": 69666645,
+        "target_rva": 207157056,
+        "pattern": "ff15e5ef3108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69664180,
+        "rva": 69666740,
+        "target_rva": 207157056,
+        "pattern": "ff1586ef3108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69664275,
+        "rva": 69666835,
+        "target_rva": 207157056,
+        "pattern": "ff1527ef3108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69664370,
+        "rva": 69666930,
+        "target_rva": 207157056,
+        "pattern": "ff15c8ee3108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69664465,
+        "rva": 69667025,
+        "target_rva": 207157056,
+        "pattern": "ff1569ee3108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69664560,
+        "rva": 69667120,
+        "target_rva": 207157056,
+        "pattern": "ff150aee3108",
+        "exception_function": [
+          69665472,
+          69667527,
+          207185444
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69741391,
+        "rva": 69743951,
+        "target_rva": 207157056,
+        "pattern": "488b35eac13008",
+        "exception_function": [
+          69743840,
+          69744228,
+          207175608
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69741791,
+        "rva": 69744351,
+        "target_rva": 207157056,
+        "pattern": "488b355ac03008",
+        "exception_function": [
+          69744240,
+          69744628,
+          207175608
+        ]
+      },
+      {
+        "names": [
+          "LoadLibraryW IAT"
+        ],
+        "offset": 73894332,
+        "rva": 73896892,
+        "target_rva": 207157376,
+        "pattern": "ff15be64f107",
+        "exception_function": [
+          73896464,
+          73897505,
+          207483900
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 73894353,
+        "rva": 73896913,
+        "target_rva": 207157056,
+        "pattern": "ff156963f107",
+        "exception_function": [
+          73896464,
+          73897505,
+          207483900
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 73953959,
+        "rva": 73956519,
+        "target_rva": 207157056,
+        "pattern": "ff15937af007",
+        "exception_function": [
+          73956460,
+          73956560,
+          207486720
+        ]
+      },
+      {
+        "names": [
+          "LoadLibraryExW IAT"
+        ],
+        "offset": 74061205,
+        "rva": 74063765,
+        "target_rva": 207157368,
+        "pattern": "ff15ddd8ee07",
+        "exception_function": [
+          74063656,
+          74064090,
+          207492760
+        ]
+      },
+      {
+        "names": [
+          "LoadLibraryExW IAT"
+        ],
+        "offset": 74061289,
+        "rva": 74063849,
+        "target_rva": 207157368,
+        "pattern": "ff1589d8ee07",
+        "exception_function": [
+          74063656,
+          74064090,
+          207492760
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 74061510,
+        "rva": 74064070,
+        "target_rva": 207157056,
+        "pattern": "ff1574d6ee07",
+        "exception_function": [
+          74063656,
+          74064090,
+          207492760
+        ]
+      },
+      {
+        "names": [
+          "LoadLibraryExW IAT"
+        ],
+        "offset": 74125413,
+        "rva": 74127973,
+        "target_rva": 207157368,
+        "pattern": "ff150ddeed07",
+        "exception_function": [
+          74127840,
+          74128175,
+          207495736
+        ]
+      },
+      {
+        "names": [
+          "LoadLibraryExW IAT"
+        ],
+        "offset": 74125469,
+        "rva": 74128029,
+        "target_rva": 207157368,
+        "pattern": "ff15d5dded07",
+        "exception_function": [
+          74127840,
+          74128175,
+          207495736
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 74125591,
+        "rva": 74128151,
+        "target_rva": 207157056,
+        "pattern": "ff1523dced07",
+        "exception_function": [
+          74127840,
+          74128175,
+          207495736
+        ]
+      },
+      {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 74156512,
+        "rva": 74159072,
+        "target_rva": 207157056,
+        "pattern": "ff255a63ed07",
+        "exception_function": null
+      },
+      {
+        "names": [
+          "LoadLibraryExW IAT"
+        ],
+        "offset": 74156816,
+        "rva": 74159376,
+        "target_rva": 207157368,
+        "pattern": "ff256263ed07",
+        "exception_function": null
+      },
+      {
+        "names": [
+          "LoadLibraryW IAT"
+        ],
+        "offset": 74156832,
+        "rva": 74159392,
+        "target_rva": 207157376,
+        "pattern": "ff255a63ed07",
+        "exception_function": null
+      }
+    ],
+    "go_metadata": {
+      "pclntab_file_offset": 94399520,
+      "pclntab_rva": 94404128,
+      "functions": 226235,
+      "files": 7389,
+      "header_text_start": 0,
+      "moduledata_file_offset": 207491840,
+      "text_start_rva": 4096,
+      "text_end_rva": 69435120,
+      "buildinfo_file_offset": 207491584,
+      "compiler": "go1.28-20261102-RC01 cl/1012564305 +298f53e483 X:boringcrypto,nogolistexportnewformat",
+      "module_record_length": 0,
+      "direct_calls": [
+        {
+          "call_rva": 65237611,
+          "file_offset": 65235051,
+          "bytes": "e8108937fc",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/acp.RegisterFlags",
+            "entry_rva": 65237152,
+            "name_file_offset": 119917051,
+            "table_index": 219903
+          },
+          "target": {
+            "name": "google3/base/go/flag.(*FlagSet).declareFlag",
+            "entry_rva": 1768320,
+            "name_file_offset": 94594296,
+            "table_index": 5207
+          }
+        },
+        {
+          "call_rva": 65245846,
+          "file_offset": 65243286,
+          "bytes": "e84505fdff",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/acp.runWith",
+            "entry_rva": 65243040,
+            "name_file_offset": 119917384,
+            "table_index": 219906
+          },
+          "target": {
+            "name": "google3/third_party/jetski/cli/acp/server/server.Serve",
+            "entry_rva": 65050592,
+            "name_file_offset": 119857284,
+            "table_index": 219207
+          }
+        },
+        {
+          "call_rva": 65246069,
+          "file_offset": 65243509,
+          "bytes": "e8c6000000",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/acp.runWith",
+            "entry_rva": 65243040,
+            "name_file_offset": 119917384,
+            "table_index": 219906
+          },
+          "target": {
+            "name": "google3/third_party/jetski/cli/acp/acp.runRouter",
+            "entry_rva": 65246272,
+            "name_file_offset": 119917645,
+            "table_index": 219907
+          }
+        },
+        {
+          "call_rva": 65249799,
+          "file_offset": 65247239,
+          "bytes": "e8d423dcfd",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/router/router.SpawnWorkerProcesses.func1",
+            "entry_rva": 65249600,
+            "name_file_offset": 119918171,
+            "table_index": 219914
+          },
+          "target": {
+            "name": "google3/third_party/jetski/go_utils/jexec/jexec.HostCommand",
+            "entry_rva": 29345248,
+            "name_file_offset": 106228554,
+            "table_index": 118977
+          }
+        },
+        {
+          "call_rva": 65249869,
+          "file_offset": 65247309,
+          "bytes": "e8ee62b7fc",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/router/router.SpawnWorkerProcesses.func1",
+            "entry_rva": 65249600,
+            "name_file_offset": 119918171,
+            "table_index": 219914
+          },
+          "target": {
+            "name": "os/exec.(*Cmd).StdinPipe",
+            "entry_rva": 10159424,
+            "name_file_offset": 98560981,
+            "table_index": 49995
+          }
+        },
+        {
+          "call_rva": 65249904,
+          "file_offset": 65247344,
+          "bytes": "e84b65b7fc",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/router/router.SpawnWorkerProcesses.func1",
+            "entry_rva": 65249600,
+            "name_file_offset": 119918171,
+            "table_index": 219914
+          },
+          "target": {
+            "name": "os/exec.(*Cmd).StdoutPipe",
+            "entry_rva": 10160064,
+            "name_file_offset": 98561006,
+            "table_index": 49996
+          }
+        },
+        {
+          "call_rva": 65249936,
+          "file_offset": 65247376,
+          "bytes": "e88b24dcfd",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/router/router.SpawnWorkerProcesses.func1",
+            "entry_rva": 65249600,
+            "name_file_offset": 119918171,
+            "table_index": 219914
+          },
+          "target": {
+            "name": "google3/third_party/jetski/go_utils/jexec/jexec.(*Cmd).Start",
+            "entry_rva": 29345568,
+            "name_file_offset": 106228808,
+            "table_index": 118980
+          }
+        },
+        {
+          "call_rva": 65060080,
+          "file_offset": 65057520,
+          "bytes": "e84b310000",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/server/server.(*Server).handleSessionNew",
+            "entry_rva": 65059552,
+            "name_file_offset": 119858750,
+            "table_index": 219224
+          },
+          "target": {
+            "name": "google3/third_party/jetski/cli/acp/server/server.(*Server).preloadMCPServers",
+            "entry_rva": 65072704,
+            "name_file_offset": 119860635,
+            "table_index": 219237
+          }
+        },
+        {
+          "call_rva": 65081624,
+          "file_offset": 65079064,
+          "bytes": "e86343feff",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/server/server.(*Server).openSession",
+            "entry_rva": 65080960,
+            "name_file_offset": 119861479,
+            "table_index": 219243
+          },
+          "target": {
+            "name": "google3/third_party/jetski/cli/acp/server/server.(*Server).requireAuth",
+            "entry_rva": 64967808,
+            "name_file_offset": 119848410,
+            "table_index": 219133
+          }
+        },
+        {
+          "call_rva": 65073208,
+          "file_offset": 65070648,
+          "bytes": "e803a6bcfd",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/server/server.(*Server).preloadMCPServers",
+            "entry_rva": 65072704,
+            "name_file_offset": 119860635,
+            "table_index": 219237
+          },
+          "target": {
+            "name": "google3/third_party/jetski/cortex/utils/mcp/mcp.(*McpManager).LoadFromSpecs",
+            "entry_rva": 27104832,
+            "name_file_offset": 105466659,
+            "table_index": 111561
+          }
+        },
+        {
+          "call_rva": 65006597,
+          "file_offset": 65004037,
+          "bytes": "e8b6def9fe",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/server/server.(*acpAuthAdapter).EnsureAuthenticated",
+            "entry_rva": 65006560,
+            "name_file_offset": 119852527,
+            "table_index": 219163
+          },
+          "target": {
+            "name": "google3/third_party/jetski/cli/acp/auth/auth.(*Manager).EnsureAuthenticated",
+            "entry_rva": 47827648,
+            "name_file_offset": 113399796,
+            "table_index": 170175
+          }
+        },
+        {
+          "call_rva": 47829226,
+          "file_offset": 47826666,
+          "bytes": "e8f1b7ffff",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/auth/auth.(*Manager).EnsureAuthenticated",
+            "entry_rva": 47827648,
+            "name_file_offset": 113399796,
+            "table_index": 170175
+          },
+          "target": {
+            "name": "google3/third_party/jetski/cli/acp/auth/auth.inferSilentMethod",
+            "entry_rva": 47810784,
+            "name_file_offset": 113397552,
+            "table_index": 170147
+          }
+        },
+        {
+          "call_rva": 47811395,
+          "file_offset": 47808835,
+          "bytes": "e838faffff",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/auth/auth.inferSilentMethod",
+            "entry_rva": 47810784,
+            "name_file_offset": 113397552,
+            "table_index": 170147
+          },
+          "target": {
+            "name": "google3/third_party/jetski/cli/acp/auth/auth.loadPersistedMethod",
+            "entry_rva": 47809920,
+            "name_file_offset": 113397298,
+            "table_index": 170144
+          }
+        },
+        {
+          "call_rva": 47809946,
+          "file_offset": 47807386,
+          "bytes": "e821ffffff",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/auth/auth.loadPersistedMethod",
+            "entry_rva": 47809920,
+            "name_file_offset": 113397298,
+            "table_index": 170144
+          },
+          "target": {
+            "name": "google3/third_party/jetski/cli/acp/auth/auth.acpAuthStateFilePath",
+            "entry_rva": 47809728,
+            "name_file_offset": 113397232,
+            "table_index": 170143
+          }
+        },
+        {
+          "call_rva": 47861455,
+          "file_offset": 47858895,
+          "bytes": "e8ac2076ff",
+          "source": {
+            "name": "google3/third_party/jetski/cli/acp/auth/auth.NewBackendTokenStore",
+            "entry_rva": 47860512,
+            "name_file_offset": 113401544,
+            "table_index": 170198
+          },
+          "target": {
+            "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.NewCompositeTokenStorage",
+            "entry_rva": 38825856,
+            "name_file_offset": 111238629,
+            "table_index": 153445
+          }
+        },
+        {
+          "call_rva": 47567211,
+          "file_offset": 47564651,
+          "bytes": "e8906386ff",
+          "source": {
+            "name": "google3/third_party/jetski/cli/backend/backend.(*ServerBackend).TrySilentAuth",
+            "entry_rva": 47567168,
+            "name_file_offset": 113217189,
+            "table_index": 169189
+          },
+          "target": {
+            "name": "google3/third_party/jetski/cli/backend/auth/auth.(*ChainedAuth).Authenticate",
+            "entry_rva": 39597312,
+            "name_file_offset": 111465285,
+            "table_index": 155102
+          }
+        },
+        {
+          "call_rva": 38833901,
+          "file_offset": 38831341,
+          "bytes": "e8ee120000",
+          "source": {
+            "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*compositeTokenStorage).LoadStoredToken",
+            "entry_rva": 38833856,
+            "name_file_offset": 111239983,
+            "table_index": 153454
+          },
+          "target": {
+            "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*compositeTokenStorage).loadFromKeyring",
+            "entry_rva": 38838752,
+            "name_file_offset": 111241150,
+            "table_index": 153461
+          }
+        },
+        {
+          "call_rva": 38833933,
+          "file_offset": 38831373,
+          "bytes": "e8ee310000",
+          "source": {
+            "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*compositeTokenStorage).LoadStoredToken",
+            "entry_rva": 38833856,
+            "name_file_offset": 111239983,
+            "table_index": 153454
+          },
+          "target": {
+            "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*compositeTokenStorage).healKeyringTokenFromFile",
+            "entry_rva": 38846720,
+            "name_file_offset": 111243036,
+            "table_index": 153476
+          }
+        },
+        {
+          "call_rva": 38834342,
+          "file_offset": 38831782,
+          "bytes": "e8150a0000",
+          "source": {
+            "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*compositeTokenStorage).UpdateStoredToken",
+            "entry_rva": 38834112,
+            "name_file_offset": 111240103,
+            "table_index": 153455
+          },
+          "target": {
+            "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*compositeTokenStorage).writeKeyring",
+            "entry_rva": 38836928,
+            "name_file_offset": 111240803,
+            "table_index": 153458
+          }
+        },
+        {
+          "call_rva": 38834464,
+          "file_offset": 38831904,
+          "bytes": "e8fb2b0000",
+          "source": {
+            "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*compositeTokenStorage).UpdateStoredToken",
+            "entry_rva": 38834112,
+            "name_file_offset": 111240103,
+            "table_index": 153455
+          },
+          "target": {
+            "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*compositeTokenStorage).migrateKeyringAndApplyFileMetadata",
+            "entry_rva": 38845728,
+            "name_file_offset": 111242653,
+            "table_index": 153473
+          }
+        },
+        {
+          "call_rva": 38845961,
+          "file_offset": 38843401,
+          "bytes": "e8b2d3ffff",
+          "source": {
+            "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*compositeTokenStorage).migrateKeyringAndApplyFileMetadata",
+            "entry_rva": 38845728,
+            "name_file_offset": 111242653,
+            "table_index": 153473
+          },
+          "target": {
+            "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.writeStoredTokenTo",
+            "entry_rva": 38834624,
+            "name_file_offset": 111240324,
+            "table_index": 153456
+          }
+        },
+        {
+          "call_rva": 38846183,
+          "file_offset": 38843623,
+          "bytes": "e8f4e9ffff",
+          "source": {
+            "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*compositeTokenStorage).migrateKeyringAndApplyFileMetadata",
+            "entry_rva": 38845728,
+            "name_file_offset": 111242653,
+            "table_index": 153473
+          },
+          "target": {
+            "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*compositeTokenStorage).removeKeyringQuietly",
+            "entry_rva": 38840544,
+            "name_file_offset": 111241494,
+            "table_index": 153464
+          }
+        },
+        {
+          "call_rva": 13885324,
+          "file_offset": 13882764,
+          "bytes": "e84ffaffff",
+          "source": {
+            "name": "google3/third_party/golang/github_com/zalando/go_keyring/v/v0/keyring.windowsKeychain.Get",
+            "entry_rva": 13885248,
+            "name_file_offset": 101787939,
+            "table_index": 78381
+          },
+          "target": {
+            "name": "google3/third_party/golang/github_com/danieljoos/wincred/v/v1/wincred.GetGenericCredential",
+            "entry_rva": 13883872,
+            "name_file_offset": 101786938,
+            "table_index": 78369
+          }
+        },
+        {
+          "call_rva": 13883904,
+          "file_offset": 13881344,
+          "bytes": "e81bf9ffff",
+          "source": {
+            "name": "google3/third_party/golang/github_com/danieljoos/wincred/v/v1/wincred.GetGenericCredential",
+            "entry_rva": 13883872,
+            "name_file_offset": 101786938,
+            "table_index": 78369
+          },
+          "target": {
+            "name": "google3/third_party/golang/github_com/danieljoos/wincred/v/v1/wincred.sysCredRead",
+            "entry_rva": 13882144,
+            "name_file_offset": 101786602,
+            "table_index": 78365
+          }
+        },
+        {
+          "call_rva": 13882371,
+          "file_offset": 13879811,
+          "bytes": "e898dc36ff",
+          "source": {
+            "name": "google3/third_party/golang/github_com/danieljoos/wincred/v/v1/wincred.sysCredRead",
+            "entry_rva": 13882144,
+            "name_file_offset": 101786602,
+            "table_index": 78365
+          },
+          "target": {
+            "name": "syscall.SyscallN",
+            "entry_rva": 700576,
+            "name_file_offset": 94497809,
+            "table_index": 2410
+          }
+        },
+        {
+          "call_rva": 13885814,
+          "file_offset": 13883254,
+          "bytes": "e8a5f3ffff",
+          "source": {
+            "name": "google3/third_party/golang/github_com/zalando/go_keyring/v/v0/keyring.windowsKeychain.Set",
+            "entry_rva": 13885504,
+            "name_file_offset": 101788124,
+            "table_index": 78382
+          },
+          "target": {
+            "name": "google3/third_party/golang/github_com/danieljoos/wincred/v/v1/wincred.sysCredWrite",
+            "entry_rva": 13882656,
+            "name_file_offset": 101786684,
+            "table_index": 78366
+          }
+        },
+        {
+          "call_rva": 13886096,
+          "file_offset": 13883536,
+          "bytes": "e82bf3ffff",
+          "source": {
+            "name": "google3/third_party/golang/github_com/zalando/go_keyring/v/v0/keyring.windowsKeychain.Delete",
+            "entry_rva": 13885920,
+            "name_file_offset": 101788402,
+            "table_index": 78383
+          },
+          "target": {
+            "name": "google3/third_party/golang/github_com/danieljoos/wincred/v/v1/wincred.sysCredDelete",
+            "entry_rva": 13882816,
+            "name_file_offset": 101786767,
+            "table_index": 78367
+          }
+        },
+        {
+          "call_rva": 39617588,
+          "file_offset": 39615028,
+          "bytes": "e8c7c1b6fd",
+          "source": {
+            "name": "google3/third_party/jetski/cli/backend/auth/auth.(*cliFileTokenStorage).updateStoredToken",
+            "entry_rva": 39616960,
+            "name_file_offset": 111469368,
+            "table_index": 155149
+          },
+          "target": {
+            "name": "os.WriteFile",
+            "entry_rva": 1263104,
+            "name_file_offset": 94554010,
+            "table_index": 4072
+          }
+        },
+        {
+          "call_rva": 39610208,
+          "file_offset": 39607648,
+          "bytes": "e8fbebffff",
+          "source": {
+            "name": "google3/third_party/jetski/cli/backend/auth/auth.refreshAndSaveStoredToken",
+            "entry_rva": 39609280,
+            "name_file_offset": 111467618,
+            "table_index": 155128
+          },
+          "target": {
+            "name": "google3/third_party/jetski/cli/backend/auth/auth.(*savingTokenSource).Token",
+            "entry_rva": 39605088,
+            "name_file_offset": 111467070,
+            "table_index": 155120
+          }
+        },
+        {
+          "call_rva": 39633715,
+          "file_offset": 39631155,
+          "bytes": "e82890ffff",
+          "source": {
+            "name": "google3/third_party/jetski/cli/backend/auth/auth.(*keyringAuth).TryAuth.func1",
+            "entry_rva": 39632096,
+            "name_file_offset": 111471783,
+            "table_index": 155177
+          },
+          "target": {
+            "name": "google3/third_party/jetski/cli/backend/auth/auth.(*savingTokenSource).Token",
+            "entry_rva": 39605088,
+            "name_file_offset": 111467070,
+            "table_index": 155120
+          }
+        },
+        {
+          "call_rva": 39525485,
+          "file_offset": 39522925,
+          "bytes": "e8eee2ffff",
+          "source": {
+            "name": "google3/third_party/jetski/language_server/auth_client/authclient.(*AuthClient).onTokenRefreshed",
+            "entry_rva": 39524704,
+            "name_file_offset": 111445407,
+            "table_index": 154932
+          },
+          "target": {
+            "name": "google3/third_party/jetski/language_server/auth_client/authclient.(*AuthClient).applyStoredToken",
+            "entry_rva": 39518048,
+            "name_file_offset": 111443835,
+            "table_index": 154918
+          }
+        }
+      ]
+    }
+  },
+  "decoded_references": [
+    {
+      "target": "GetProcAddress IAT",
+      "begin_va": 5438160832,
+      "end_va": 5438160865,
+      "instruction_va": 5438160859,
+      "line": "000000014423BFDB: FF 15 5F 37 35 08  call        qword ptr [000000014C58F740h]",
+      "candidate": {
+        "names": [
+          "GetProcAddress IAT"
+        ],
+        "offset": 69449179,
+        "rva": 69451739,
+        "target_rva": 207157056,
+        "pattern": "ff155f373508",
+        "exception_function": [
+          69451712,
+          69451769,
+          207162036
+        ]
+      }
+    },
+    {
+      "target": "refresh_token",
+      "begin_va": 5383306848,
+      "end_va": 5383307384,
+      "instruction_va": 5383307377,
+      "line": "0000000140DEC071: 48 8D 0D BE C6 99  lea         rcx,[0000000144788736h]",
+      "candidate": {
+        "names": [
+          "refresh_token"
+        ],
+        "offset": 14595697,
+        "rva": 14598257,
+        "target_rva": 75007798,
+        "pattern": "488d0dbec69903",
+        "exception_function": [
+          14597728,
+          14598455,
+          207161580
+        ]
+      }
+    },
+    {
+      "target": "process-per-session",
+      "begin_va": 5433946272,
+      "end_va": 5433946713,
+      "instruction_va": 5433946706,
+      "line": "0000000143E37252: 48 8D 3D 56 10 9D  lea         rdi,[00000001448082AFh]",
+      "candidate": {
+        "names": [
+          "process-per-session"
+        ],
+        "offset": 65235026,
+        "rva": 65237586,
+        "target_rva": 75530927,
+        "pattern": "488d3d56109d00",
+        "exception_function": [
+          65237152,
+          65239451,
+          207161592
+        ]
+      }
+    },
+    {
+      "target": "LoadLibraryExW IAT",
+      "begin_va": 5442772776,
+      "end_va": 5442772891,
+      "instruction_va": 5442772885,
+      "line": "00000001446A1F95: FF 15 DD D8 EE 07  call        qword ptr [000000014C58F878h]",
+      "candidate": {
+        "names": [
+          "LoadLibraryExW IAT"
+        ],
+        "offset": 74061205,
+        "rva": 74063765,
+        "target_rva": 207157368,
+        "pattern": "ff15ddd8ee07",
+        "exception_function": [
+          74063656,
+          74064090,
+          207492760
+        ]
+      }
+    }
+  ],
+  "binary_tools": {
+    "parser": "work/benchmarks/stage-1.15/inspect_binary.py",
+    "disassembler": "Microsoft DUMPBIN",
+    "disassembler_file_version": "14.51.36260.0",
+    "scope": "Bounded linear disassembly from checked exception or named Go entries. The parser independently checks byte positions and direct-call relative destinations.",
+    "layout_sources": [
+      "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format",
+      "https://go.dev/src/debug/buildinfo/buildinfo.go",
+      "https://go.dev/src/debug/gosym/pclntab.go",
+      "https://go.dev/src/runtime/symtab.go"
+    ],
+    "coverage": "Outermost PE import and section metadata, selected file-backed literals and named Go functions. Other modules and payloads, unreviewed instruction ranges, indirect calls and runtime paths are outside this coverage."
+  },
+  "claims": {
+    "archive_spawn": {
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "statement": "The archived Python driver directly spawned the installed CLI executable in its trial workspace with three redirected stdio streams.",
+      "limitation": "No intervening launcher appears before that root in driver code. The archive contains no descendant process inventory or effective token observation.",
+      "refs": [
+        {
+          "artifact": "harness",
+          "line_start": 63,
+          "line_end": 74
+        },
+        {
+          "artifact": "harness",
+          "line_start": 242,
+          "line_end": 265
+        },
+        {
+          "artifact": "previous_ledger",
+          "pointer": "/claims/1"
+        }
+      ]
+    },
+    "archive_environment": {
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "statement": "The driver passed an allowlisted environment with ordinary identity and profile variables if present, trial TEMP and TMP, and disabled Git terminal prompts.",
+      "limitation": "The names describe the archived code, and no actual environment values are part of this investigation. The provider root can access state outside that environment, and fixture inheritance is unobserved.",
+      "refs": [
+        {
+          "artifact": "harness",
+          "line_start": 23,
+          "line_end": 29
+        },
+        {
+          "artifact": "harness",
+          "line_start": 43,
+          "line_end": 50
+        },
+        {
+          "artifact": "previous_ledger",
+          "pointer": "/claims/2"
+        }
+      ]
+    },
+    "archive_settings": {
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "statement": "The archive shows relative app-data and separate log selectors, four ordinary settings paths screened for MCP and permissions, and a bounded before/after hash check.",
+      "limitation": "The driver itself read those settings historically. Sampled settings hashes and trial directory removal cannot show provider reads, transient writes or credential preservation.",
+      "refs": [
+        {
+          "artifact": "harness",
+          "line_start": 242,
+          "line_end": 265
+        },
+        {
+          "artifact": "harness",
+          "line_start": 364,
+          "line_end": 371
+        },
+        {
+          "artifact": "control",
+          "pointer": "/normal_settings_unchanged"
+        },
+        {
+          "artifact": "treatment",
+          "pointer": "/isolated_app_data_removed"
+        }
+      ]
+    },
+    "archive_cached": {
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "statement": "Both accepted ACP v1 records label the session existing signed-in Google Antigravity session. The driver assigned the label after session/new and sent no token or authenticate request.",
+      "limitation": "The label is a driver attribution after session creation, not an authorization identity, credential-source trace, refresh observation or proof of subscription billing.",
+      "refs": [
+        {
+          "artifact": "harness",
+          "line_start": 340,
+          "line_end": 360
+        },
+        {
+          "artifact": "control",
+          "pointer": "/auth_category"
+        },
+        {
+          "artifact": "treatment",
+          "pointer": "/auth_category"
+        },
+        {
+          "artifact": "attempt",
+          "pointer": "/auth_category"
+        },
+        {
+          "artifact": "previous_ledger",
+          "pointer": "/claims/4"
+        }
+      ]
+    },
+    "archive_fixture": {
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "statement": "Each accepted run registered one session-scoped local Python MCP fixture with empty explicit environment overrides. The control recorded twelve fixture operations and the treatment one.",
+      "limitation": "An empty override list does not prove an empty or filtered inherited environment. Fixture interaction establishes one MCP surface only. The user and policy perimeter remains unobserved.",
+      "refs": [
+        {
+          "artifact": "harness",
+          "line_start": 298,
+          "line_end": 320
+        },
+        {
+          "artifact": "harness",
+          "line_start": 340,
+          "line_end": 350
+        },
+        {
+          "artifact": "control",
+          "pointer": "/server_metrics/operations"
+        },
+        {
+          "artifact": "treatment",
+          "pointer": "/server_metrics/operations"
+        }
+      ]
+    },
+    "archive_lifecycle": {
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "statement": "Both accepted roots exited zero without forced kill. Each registered fixture recorded start and stop with code zero and was sampled as gone afterward.",
+      "limitation": "Direct-root wait and later fixture PID sampling supply no retained fixture identity, complete descendant accounting, native exit code for the fixture, independent bidirectional EOF or Job membership.",
+      "refs": [
+        {
+          "artifact": "harness",
+          "line_start": 110,
+          "line_end": 124
+        },
+        {
+          "artifact": "harness",
+          "line_start": 480,
+          "line_end": 496
+        },
+        {
+          "artifact": "harness",
+          "line_start": 532,
+          "line_end": 538
+        },
+        {
+          "artifact": "control",
+          "pointer": "/client_process"
+        },
+        {
+          "artifact": "control",
+          "pointer": "/server_processes"
+        },
+        {
+          "artifact": "treatment",
+          "pointer": "/client_process"
+        },
+        {
+          "artifact": "treatment",
+          "pointer": "/server_processes"
+        },
+        {
+          "artifact": "previous_ledger",
+          "pointer": "/claims/5"
+        }
+      ]
+    },
+    "tag_scope": {
+      "classification": "VERSION_MATCHED_RELEASE_METADATA",
+      "statement": "The official 1.5.18 tag resolves to the listed changelog commit and its public tree. The exact release advertises eight platform archives.",
+      "limitation": "Inspection found release notes, examples, templates and artwork. No exact implementation, lockfile, build recipe or public symbol package was established in this tree and asset inventory.",
+      "refs": [
+        {
+          "pointer": "/release/entries"
+        },
+        {
+          "pointer": "/release/reviewed_commit_history"
+        },
+        {
+          "pointer": "/release/asset_names"
+        },
+        {
+          "url": "https://api.github.com/repos/google-antigravity/antigravity-cli/git/trees/81cbba094c9c075ec930a5e6ee2cd6c958d2f952?recursive=1",
+          "section": "Exact tag tree"
+        }
+      ]
+    },
+    "exact_notes": {
+      "classification": "VERSION_MATCHED_OFFICIAL_DOC",
+      "statement": "Exact 1.5.18 release notes cover Windows cross-drive plugin loading and file-URI permission fixes.",
+      "limitation": "The release notes supply no precise cache resolution, refresh, persistence or ACP ownership contract.",
+      "refs": [
+        {
+          "url": "https://github.com/google-antigravity/antigravity-cli/blob/81cbba094c9c075ec930a5e6ee2cd6c958d2f952/CHANGELOG.md#L7-L15",
+          "section": "1.5.18"
+        },
+        {
+          "pointer": "/release/revision"
+        }
+      ]
+    },
+    "prior_refresh_notes": {
+      "classification": "OFFICIAL_DOC_OTHER_RELEASE",
+      "statement": "The 1.5.17 notes describe proactive Google OAuth refresh and retry of a pre-stream 401. They separately describe remote MCP OAuth renewal.",
+      "limitation": "These lines describe an earlier release and different OAuth surfaces. They do not establish the exact cached ACP trigger, authority or writeback.",
+      "refs": [
+        {
+          "url": "https://github.com/google-antigravity/antigravity-cli/blob/81cbba094c9c075ec930a5e6ee2cd6c958d2f952/CHANGELOG.md#L17-L29",
+          "section": "1.5.17"
+        }
+      ]
+    },
+    "binary_identity": {
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "statement": "The official Windows ZIP and its sole AMD64 PE member match the reviewed sizes and full SHA-256 and SHA-512 digests, respectively.",
+      "limitation": "The ZIP member name differs from the installed filename in the archived route. The previous manifest-derived SHA-512 bridges the identity, with no new installed-binary access.",
+      "refs": [
+        {
+          "pointer": "/identity"
+        },
+        {
+          "pointer": "/binary/machine"
+        },
+        {
+          "artifact": "previous_ledger",
+          "pointer": "/artifact"
+        }
+      ]
+    },
+    "binary_debug": {
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "statement": "The PE CodeView record identifies cli.pdb with a GUID and age. The COFF symbol table fields are empty. Go build information includes a compiler marker and an empty embedded module record.",
+      "limitation": "The CodeView record is a pointer to symbols. The tag and asset inventory supplies no matching PDB or reproducible build manifest. The compiler string cannot establish provider source correspondence.",
+      "refs": [
+        {
+          "pointer": "/binary/debug"
+        },
+        {
+          "pointer": "/binary/go_metadata"
+        },
+        {
+          "pointer": "/release/asset_names"
+        }
+      ]
+    },
+    "imports": {
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "statement": "The outer PE normal import directory records named resolver and file APIs, and the delay-import directory has zero RVA and size. Selected WinCred, DPAPI and DPAPI-NG names are absent from the normal named imports.",
+      "limitation": "Imports describe only the top-level PE import metadata. Resolution through other functions, tables, modules, helpers or representations remains possible. This measurement cannot establish runtime nonuse.",
+      "refs": [
+        {
+          "pointer": "/binary/normal_imports"
+        },
+        {
+          "pointer": "/binary/delay_imports"
+        },
+        {
+          "pointer": "/binary/literals/wincred_dpapi"
+        }
+      ]
+    },
+    "resolver_calls": {
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "statement": "Bounded disassembly confirms separate calls through GetProcAddress and LoadLibraryExW import slots. WinCred and standard DPAPI spellings are found as ASCII substrings.",
+      "limitation": "The resolver call samples do not identify the corresponding WinCred or DPAPI addresses. No route-specific DPAPI or DPAPI-NG call, flag or descriptor was established.",
+      "refs": [
+        {
+          "pointer": "/decoded_references/0"
+        },
+        {
+          "pointer": "/decoded_references/3"
+        },
+        {
+          "pointer": "/binary/literals/wincred_dpapi"
+        }
+      ]
+    },
+    "go_keyring": {
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "statement": "Selected Go functions link windowsKeychain.Get to GetGenericCredential to sysCredRead and SyscallN. Separate Set/Delete methods call the corresponding WinCred wrappers.",
+      "limitation": "This narrows the linked implementation to code and named wrappers, including the generic-read code path. Dispatch target, input profile and actual use by the archived route were not established.",
+      "refs": [
+        {
+          "pointer": "/binary/go_metadata/direct_calls/22"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/23"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/24"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/25"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/26"
+        }
+      ]
+    },
+    "go_acp_route": {
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "statement": "The compiled ACP flag registration references process-per-session. runWith calls Serve and runRouter from distinct branches. The selected worker launch function uses HostCommand, stdin/stdout pipes and Start.",
+      "limitation": "These static branches confirm a compiled worker option and launch path. The archived harness omitted the process-per-session flag. Pinned default, inherited state and actual route worker selection or job membership are unverified.",
+      "refs": [
+        {
+          "pointer": "/decoded_references/2"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/0"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/1"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/2"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/3"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/4"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/5"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/6"
+        },
+        {
+          "artifact": "harness",
+          "line_start": 259,
+          "line_end": 265
+        }
+      ]
+    },
+    "go_acp_backend": {
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "statement": "Decoded calls connect the session-new handler to MCP preload and the session opening code to its authentication check. The ACP auth adapter calls EnsureAuthenticated, which calls inferSilentMethod. The silent-selection code can read a persisted method, and the ACP backend token-store constructor calls NewCompositeTokenStorage.",
+      "limitation": "This establishes ACP-linked control and storage code. Interface dispatch and runtime branch values remain unresolved. The persisted method selector is distinct from the actual token producer or credential contents.",
+      "refs": [
+        {
+          "pointer": "/binary/go_metadata/direct_calls/7"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/8"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/9"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/10"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/11"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/12"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/13"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/14"
+        }
+      ]
+    },
+    "go_storage": {
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "statement": "The linked composite load calls a keyring load and file healing. Update can reach keyring writing and migration, and migration calls file writing and quiet keyring removal. A CLI file-storage routine has a direct WriteFile call.",
+      "limitation": "Exact static paths show alternate behavior is compiled. They do not establish effective target derivation, location, precedence, principal, DPAPI scope or execution of these branches in the archived route.",
+      "refs": [
+        {
+          "pointer": "/binary/go_metadata/direct_calls/16"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/17"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/18"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/19"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/20"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/21"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/27"
+        }
+      ]
+    },
+    "go_refresh": {
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "statement": "Two CLI auth paths call the saving token source. A separate compiled refresh callback has a direct edge to applyStoredToken. A bounded OAuth helper references the refresh_token literal.",
+      "limitation": "The sampled functions do not settle which process, trigger, shared authority, concurrency path or destination applied to the archived grant. The helper's literal use does not establish a live refresh.",
+      "refs": [
+        {
+          "pointer": "/decoded_references/1"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/28"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/29"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/30"
+        }
+      ]
+    },
+    "go_settings": {
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "statement": "Selected ASCII and UTF-16LE probes record platform, settings, updater, MCP, policy and file vocabulary with section and offset. The actual ACP session handler includes an MCP preload path.",
+      "limitation": "Names alone cannot establish effective configuration precedence, managed policy, trust, built-ins, plugin and hook loading, file operations, update or memory behavior.",
+      "refs": [
+        {
+          "pointer": "/binary/literals/settings_and_files"
+        },
+        {
+          "pointer": "/binary/literals/acp_and_worker"
+        },
+        {
+          "pointer": "/binary/go_metadata/direct_calls/9"
+        }
+      ]
+    },
+    "rolling_auth": {
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "statement": "The current vendor guide describes cached CLI credentials in ACP, silent native keyring sign-in and cross-surface sharing of saved sign-in.",
+      "limitation": "Rolling documentation gives no exact 1.5.18 namespace, issuer, precedence or lifecycle contract.",
+      "refs": [
+        {
+          "url": "https://antigravity.google/docs/ide/extensions/acp/#authentication",
+          "section": "Authentication"
+        },
+        {
+          "url": "https://antigravity.google/docs/install/#local-silent-keyring-sign-in",
+          "section": "Local silent keyring sign-in"
+        }
+      ]
+    },
+    "rolling_workers": {
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "statement": "Current editor ACP documentation lists process-per-session as opt-in, with a separate process for each session in that mode.",
+      "limitation": "This is a rolling editor-facing guide. Its stated default does not settle the exact-release behavior or archived process tree.",
+      "refs": [
+        {
+          "url": "https://antigravity.google/docs/ide/extensions/acp/#acp-flags",
+          "section": "ACP flags"
+        }
+      ]
+    },
+    "rolling_settings": {
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "statement": "Current material describes user settings, project configuration, plugin-supplied MCP, hooks, imported skills and managed tool policy.",
+      "limitation": "The guide cannot establish the exact precedence, trust, process or effective tool set of 1.5.18.",
+      "refs": [
+        {
+          "url": "https://antigravity.google/docs/settings",
+          "section": "Configuration file location"
+        },
+        {
+          "url": "https://antigravity.google/docs/mcp?tab=cli",
+          "section": "Global and workspace server configs"
+        },
+        {
+          "url": "https://antigravity.google/docs/hooks",
+          "section": "Hooks"
+        },
+        {
+          "url": "https://antigravity.google/docs/plugins?tab=cli",
+          "section": "Plugins"
+        },
+        {
+          "url": "https://antigravity.google/docs/permissions",
+          "section": "Permissions"
+        }
+      ]
+    },
+    "windows_contract": {
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "statement": "Windows CredRead selects the credential set associated with the effective token's logon session and takes a target and type. DPAPI and DPAPI-NG use different scope inputs. Ordinary process creation uses the caller's security context.",
+      "limitation": "These Windows platform contracts describe prerequisites, not which API, token, target, persistence or protection scope the pinned route actually used.",
+      "refs": [
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credreadw",
+          "section": "Parameters"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/wincred/ns-wincred-credentialw",
+          "section": "Persist"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata",
+          "section": "dwFlags"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptprotectsecret",
+          "section": "Protection descriptor"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw",
+          "section": "Security context"
+        }
+      ]
+    },
+    "same_principal": {
+      "classification": "INFERENCE",
+      "statement": "The archived normal child launch and filesystem selectors do not establish a separate Windows principal or separate credential set.",
+      "limitation": "An ACP worker, PID, profile directory or sandbox flag does not by itself supply evidence of a different effective Windows principal. No runtime token was inspected.",
+      "refs": [
+        {
+          "artifact": "harness",
+          "line_start": 63,
+          "line_end": 74
+        },
+        {
+          "artifact": "harness",
+          "line_start": 242,
+          "line_end": 265
+        },
+        {
+          "pointer": "/claims/windows_contract"
+        },
+        {
+          "pointer": "/claims/go_acp_route"
+        }
+      ]
+    },
+    "unknown_source": {
+      "classification": "UNKNOWN",
+      "statement": "The archived award of an existing-sign-in category never identified the winning producer, profile, acquisition path or token transport.",
+      "limitation": "The identified selection and storage paths are alternatives. Exact route reachability through concrete interfaces and read target are open.",
+      "refs": [
+        {
+          "pointer": "/claims/archive_cached"
+        },
+        {
+          "pointer": "/claims/go_acp_backend"
+        },
+        {
+          "pointer": "/claims/go_keyring"
+        },
+        {
+          "pointer": "/claims/go_storage"
+        }
+      ]
+    },
+    "unknown_store": {
+      "classification": "UNKNOWN",
+      "statement": "Whether ordinary files or WinCred were accessed and what scope, target, Type, Persist, fallback, deletion or writeback applied to this run remain unknown.",
+      "limitation": "The exact binary contains generic credential and file branches, while the historical evidence supplies no runtime storage measurements.",
+      "refs": [
+        {
+          "pointer": "/claims/archive_settings"
+        },
+        {
+          "pointer": "/claims/go_keyring"
+        },
+        {
+          "pointer": "/claims/go_storage"
+        },
+        {
+          "pointer": "/claims/windows_contract"
+        }
+      ]
+    },
+    "unknown_refresh": {
+      "classification": "UNKNOWN",
+      "statement": "The effective refresh process and authority, triggers, concurrent refresh, rotation and actual destination remain unknown.",
+      "limitation": "Neither the earlier release note nor sampled compiled refresh and migration functions identify the archived owner, effective branch or outcome.",
+      "refs": [
+        {
+          "pointer": "/claims/prior_refresh_notes"
+        },
+        {
+          "pointer": "/claims/go_refresh"
+        },
+        {
+          "pointer": "/claims/go_storage"
+        }
+      ]
+    },
+    "unknown_effects": {
+      "classification": "UNKNOWN",
+      "statement": "No route-specific evidence establishes unchanged account, subscriptions, device registrations, remote sessions or other signed-in clients.",
+      "limitation": "Local evidence cannot establish remote effects or effects on ordinary clients.",
+      "refs": [
+        {
+          "artifact": "original",
+          "pointer": "/candidates/4/findings/provider_side_session_device_effects"
+        },
+        {
+          "pointer": "/claims/archive_cached"
+        }
+      ]
+    },
+    "unknown_worker": {
+      "classification": "UNKNOWN",
+      "statement": "Native worker activation, pooling, helpers, leader or service, Windows Job membership, actual MCP parentage, inherited handles and EOF remain unknown.",
+      "limitation": "The historical root and fixture are separate observations, and the compiled alternate worker branches do not identify the historical runtime graph.",
+      "refs": [
+        {
+          "pointer": "/claims/archive_lifecycle"
+        },
+        {
+          "pointer": "/claims/go_acp_route"
+        },
+        {
+          "pointer": "/claims/go_acp_backend"
+        },
+        {
+          "pointer": "/claims/same_principal"
+        }
+      ]
+    },
+    "unknown_tools": {
+      "classification": "UNKNOWN",
+      "statement": "Effective policy order, trust, imported and built-in tools, child configuration, updates and session or memory persistence remain unknown.",
+      "limitation": "The limited observed tool operations and requested restrictions do not prove the full native perimeter.",
+      "refs": [
+        {
+          "pointer": "/claims/archive_fixture"
+        },
+        {
+          "pointer": "/claims/archive_settings"
+        },
+        {
+          "pointer": "/claims/go_settings"
+        },
+        {
+          "pointer": "/claims/rolling_settings"
+        }
+      ]
+    }
+  },
+  "findings": {
+    "existing_subscription_compatibility": {
+      "state": "PARTIAL",
+      "detail": "Historical ACP v1 worked under the archived existing Google sign-in category.",
+      "unresolved": "Same grant, entitlement source and provider usage attribution.",
+      "evidence": [
+        "archive_cached",
+        "rolling_auth",
+        "unknown_effects"
+      ]
+    },
+    "token_acquisition_source": {
+      "state": "UNKNOWN",
+      "detail": "The pinned ACP route links to silent method selection and composite storage. The actual producer, profile, cache hit and token transfer are unresolved.",
+      "unresolved": "Concrete route dispatch and a supported token provenance for the pinned build.",
+      "evidence": [
+        "go_acp_backend",
+        "go_keyring",
+        "unknown_source"
+      ]
+    },
+    "ordinary_credentials_untouched": {
+      "state": "UNKNOWN",
+      "detail": "The historical harness sampled settings and redirected specific paths. It did not observe credential access.",
+      "unresolved": "Positive exclusion of ordinary credential files and stores in the effective route.",
+      "evidence": [
+        "archive_settings",
+        "same_principal",
+        "unknown_store"
+      ]
+    },
+    "persistent_credential_storage_untouched": {
+      "state": "UNKNOWN",
+      "detail": "The linked code contains keyring, file-healing and migration paths. The archived branch and storage effects are unobserved.",
+      "unresolved": "Exact precedence, fallback, write, replacement and deletion, including startup and shutdown.",
+      "evidence": [
+        "go_storage",
+        "unknown_store"
+      ]
+    },
+    "windows_credential_store_untouched": {
+      "state": "UNKNOWN",
+      "detail": "The exact build contains Windows keyring wrappers and selected DPAPI names. The actual Windows security context and store access are unobserved.",
+      "unresolved": "Effective logon principal, target and credential type, persistence, API and protection scope.",
+      "evidence": [
+        "imports",
+        "resolver_calls",
+        "go_keyring",
+        "windows_contract",
+        "same_principal",
+        "unknown_store"
+      ]
+    },
+    "refresh_ownership": {
+      "state": "UNKNOWN",
+      "detail": "A saving token source and refresh callback are linked. The archive did not identify the active owner or conditions.",
+      "unresolved": "Which process renews under which authority and triggers, with races and helper behavior.",
+      "evidence": [
+        "go_refresh",
+        "prior_refresh_notes",
+        "unknown_refresh"
+      ]
+    },
+    "refresh_persistence_destination": {
+      "state": "UNKNOWN",
+      "detail": "Linked branches can write files or keyring and migrate state. Actual refresh writeback was unobserved.",
+      "unresolved": "Destination, persistence, rotation and treatment of old credentials in the effective route.",
+      "evidence": [
+        "go_refresh",
+        "go_storage",
+        "unknown_refresh"
+      ]
+    },
+    "provider_side_session_device_effects": {
+      "state": "UNKNOWN",
+      "detail": "Historical session success supplies no provider-side state audit.",
+      "unresolved": "Account, device, entitlement, remote session and ordinary-client impact.",
+      "evidence": [
+        "archive_cached",
+        "unknown_effects"
+      ]
+    },
+    "configuration_and_tool_isolation": {
+      "state": "UNKNOWN",
+      "detail": "One fixture registration and scoped tool decisions are recorded. The exact full configuration and policy load were unobserved.",
+      "unresolved": "Effective policy, trust, built-ins, MCP, plugin, hook and skill loading, session and memory state and updater activity.",
+      "evidence": [
+        "archive_fixture",
+        "archive_settings",
+        "go_settings",
+        "rolling_settings",
+        "unknown_tools"
+      ]
+    },
+    "worker_and_process_isolation": {
+      "state": "UNKNOWN",
+      "detail": "The archive observed the direct ACP root and sampled the fixture. The pinned binary contains distinct serve and router paths.",
+      "unresolved": "Effective launch and ownership graph, principal, worker/leader/pool/helper state, Job Objects, environment, handles and EOF.",
+      "evidence": [
+        "archive_spawn",
+        "archive_lifecycle",
+        "go_acp_route",
+        "go_acp_backend",
+        "same_principal",
+        "unknown_worker"
+      ]
+    },
+    "pinned_release_support": {
+      "state": "PARTIAL",
+      "detail": "Historical stdio ACP and exact executable linkage are substantiated. Scoped static edges do not establish a supported credential isolation contract.",
+      "unresolved": "Exact release source correspondence or published supported acquisition and refresh behavior with complete route coverage.",
+      "evidence": [
+        "tag_scope",
+        "exact_notes",
+        "binary_identity",
+        "binary_debug",
+        "go_acp_backend",
+        "unknown_source"
+      ]
+    }
+  }
+}
