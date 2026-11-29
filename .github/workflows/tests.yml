@@ -103,3 +103,9 @@ jobs:
           python -B -W error -m unittest discover -s work/benchmarks/stage-1.12/tests -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B -W error work/benchmarks/stage-1.12/public_evidence.py
+      - name: Verify Stage 1.13 Grok isolation evidence and zero authorization
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.13/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.13/public_evidence.py

@@ -1,0 +1,1445 @@
+{
+  "schema_version": 1,
+  "project_baseline": "b699ea87f8abeee7cd0b351a5cc0968fc73c9a36",
+  "provider": "Grok Build",
+  "version": "1.0.92",
+  "platform": "windows-x64",
+  "artifact": {
+    "installed_name": "grok.exe",
+    "url": "https://x.ai/cli/grok-1.0.92-windows-x86_64.exe",
+    "sha256": "060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7",
+    "build_marker": "b06756fd6256",
+    "file_bytes": 187417232,
+    "format": "PE32+ AMD64",
+    "method": "Read the official download as bytes, validate full SHA-256 and size before examining PE sections, normal/delay import directories and bounded ASCII/UTF-16LE literals. No code loading or execution."
+  },
+  "mirror": {
+    "repository": "https://github.com/xai-org/grok-build",
+    "revision": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+    "source_rev": "559751fdcec02d413e4c57c8832ab275e4f44980",
+    "archive_sha256": "dbd918f18a2a013fd6379bb000a140f3c790509babb4c0f26f7bf453cb824afb",
+    "source_rev_sha256": "ef218bf538f31e240aff551a39d6d9a6564b03bb2a75c49f309bf46015ee3030",
+    "correspondence": "UNESTABLISHED"
+  },
+  "claims": [
+    {
+      "id": "archived_identity",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "repository": "project",
+        "path": "outputs/stage-1.5/route-matrix.json",
+        "revision": "b699ea87f8abeee7cd0b351a5cc0968fc73c9a36",
+        "line_start": 658,
+        "line_end": 671,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/b699ea87f8abeee7cd0b351a5cc0968fc73c9a36/outputs/stage-1.5/route-matrix.json#L658-L671",
+        "file_sha256": "7be11e1c7aafcf3e89e1069e2598639fbacb6b3ffbb66db8c4a1607c1c5176a4",
+        "line_count": 675
+      },
+      "statement": "The accepted record identifies 1.0.92 Windows x64 grok.exe, build b06756fd6256 and the official binary SHA-256.",
+      "limitation": "The archived digest identifies the binary and says nothing about credential semantics."
+    },
+    {
+      "id": "archived_symlink",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "repository": "project",
+        "path": "work/benchmarks/stage-1.2/agent_trials.py",
+        "revision": "b699ea87f8abeee7cd0b351a5cc0968fc73c9a36",
+        "line_start": 374,
+        "line_end": 397,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/b699ea87f8abeee7cd0b351a5cc0968fc73c9a36/work/benchmarks/stage-1.2/agent_trials.py#L374-L397",
+        "file_sha256": "5ebece4a3a7c077936d0f86e5fd82483c3c7e8b676b9cb0a79ad5fff244a4bb8",
+        "line_count": 567
+      },
+      "statement": "The Python driver read ordinary .grok/auth.json to check for an xAI OAuth entry and hash it, then used Path.symlink_to to link scratch GROK_HOME/auth.json directly to that ordinary file. A failed link blocked the run.",
+      "limitation": "The archive proves no copy or independent credential store. It does not trace which native reads or writes occurred."
+    },
+    {
+      "id": "archived_controls",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "repository": "project",
+        "path": "work/benchmarks/stage-1.2/agent_trials.py",
+        "revision": "b699ea87f8abeee7cd0b351a5cc0968fc73c9a36",
+        "line_start": 392,
+        "line_end": 429,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/b699ea87f8abeee7cd0b351a5cc0968fc73c9a36/work/benchmarks/stage-1.2/agent_trials.py#L392-L429",
+        "file_sha256": "5ebece4a3a7c077936d0f86e5fd82483c3c7e8b676b9cb0a79ad5fff244a4bb8",
+        "line_count": 567
+      },
+      "statement": "The driver set a scratch home and updater-disable environment and CLI controls, disabled selected Claude/Cursor imports, added scratch trust and one stdio MCP definition, and selected an exact fixture allow rule with explicit denies. Its inspect gate checked named hooks, plugins, MCP and user/project layers.",
+      "limitation": "These are requested or inspected controls, not a complete attestation of built-ins, managed sources, schedulers or every loaded tool."
+    },
+    {
+      "id": "archived_launch",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "repository": "project",
+        "path": "work/benchmarks/stage-1.2/agent_trials.py",
+        "revision": "b699ea87f8abeee7cd0b351a5cc0968fc73c9a36",
+        "line_start": 424,
+        "line_end": 449,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/b699ea87f8abeee7cd0b351a5cc0968fc73c9a36/work/benchmarks/stage-1.2/agent_trials.py#L424-L449",
+        "file_sha256": "5ebece4a3a7c077936d0f86e5fd82483c3c7e8b676b9cb0a79ad5fff244a4bb8",
+        "line_count": 567
+      },
+      "statement": "The Python driver launched the CLI directly, headless with streaming JSON and stdin disabled. The runner registered one stdio Python MCP operation through CLI config and classified generic search or use events as out of scope.",
+      "limitation": "No TUI or ACP session was launched in this run. Native fixture parentage, descendant and pipe ownership were unverified."
+    },
+    {
+      "id": "archived_shutdown",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "repository": "project",
+        "path": "work/benchmarks/stage-1.2/agent_trials.py",
+        "revision": "b699ea87f8abeee7cd0b351a5cc0968fc73c9a36",
+        "line_start": 467,
+        "line_end": 477,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/b699ea87f8abeee7cd0b351a5cc0968fc73c9a36/work/benchmarks/stage-1.2/agent_trials.py#L467-L477",
+        "file_sha256": "5ebece4a3a7c077936d0f86e5fd82483c3c7e8b676b9cb0a79ad5fff244a4bb8",
+        "line_count": 567
+      },
+      "statement": "The runner collected root exit status, compared ordinary auth-file bytes before and after and removed the scratch symlink.",
+      "limitation": "Matching end hashes exclude neither access, transient mutation, refresh nor provider-side changes. No worker token or native server EOF was measured here."
+    },
+    {
+      "id": "archived_treatment",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "repository": "project",
+        "path": "outputs/stage-1.2/runs/grok-treatment.json",
+        "revision": "b699ea87f8abeee7cd0b351a5cc0968fc73c9a36",
+        "line_start": 20,
+        "line_end": 64,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/b699ea87f8abeee7cd0b351a5cc0968fc73c9a36/outputs/stage-1.2/runs/grok-treatment.json#L20-L64",
+        "file_sha256": "aea935c39626a754818c15adaa91c790207e89bb730b45e57979642f70070f01",
+        "line_count": 343
+      },
+      "statement": "The pinned treatment records one completed qualified fixture call, root exit zero and no out-of-scope event in that run.",
+      "limitation": "One successful treatment does not establish a universally isolated tool catalog, independent account state or descendant settlement."
+    },
+    {
+      "id": "archived_control_search",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "repository": "project",
+        "path": "outputs/stage-1.2/runs/grok-control.json",
+        "revision": "b699ea87f8abeee7cd0b351a5cc0968fc73c9a36",
+        "line_start": 146,
+        "line_end": 154,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/b699ea87f8abeee7cd0b351a5cc0968fc73c9a36/outputs/stage-1.2/runs/grok-control.json#L146-L154",
+        "file_sha256": "71ccad81c032922c438611ffb8190e606d69e38e7b764334806f5651b809ce5d",
+        "line_count": 851
+      },
+      "statement": "The pinned control contains unqualified_or_unapproved_search_tool despite the requested scope and records root exit zero.",
+      "limitation": "The evidence is an observed out-of-scope tool event. It does not establish web access, successful lookup, or the underlying dispatch cause."
+    },
+    {
+      "id": "native_lifecycle",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "repository": "project",
+        "path": "outputs/wpai-stage-0b-0c-compatibility.md",
+        "revision": "b699ea87f8abeee7cd0b351a5cc0968fc73c9a36",
+        "line_start": 55,
+        "line_end": 60,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/b699ea87f8abeee7cd0b351a5cc0968fc73c9a36/outputs/wpai-stage-0b-0c-compatibility.md#L55-L60",
+        "file_sha256": "7cfb330369486c57f9adc438cb3413ce8ba4d08819268f225e82d901f0a1109d",
+        "line_count": 109
+      },
+      "statement": "The separate native Grok ACP close and subscribed headless single-echo follow-up observed probe exit 1 with no genuine EOF. The Grok roots exited zero.",
+      "limitation": "The Stage 0C native observations do not establish a clean shutdown for the Stage 1.2 treatment or authenticate any new run."
+    },
+    {
+      "id": "supervised_lifecycle",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "repository": "project",
+        "path": "outputs/stage-0c-grok-supervised-evidence.json",
+        "revision": "b699ea87f8abeee7cd0b351a5cc0968fc73c9a36",
+        "line_start": 120,
+        "line_end": 193,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/b699ea87f8abeee7cd0b351a5cc0968fc73c9a36/outputs/stage-0c-grok-supervised-evidence.json#L120-L193",
+        "file_sha256": "3b43f6e296c1edf6773a6976341070104f3c52a396334701bd07e7f145a18fa2",
+        "line_count": 344
+      },
+      "statement": "The independent owner controlled fixture stdin closure and observed fixture EOF in the split route.",
+      "limitation": "The owner-controlled result applies to the split route only and does not show native worker, process or credential isolation."
+    },
+    {
+      "id": "prior_status",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "repository": "project",
+        "path": "outputs/stage-1.7/future-preflight-decisions.md",
+        "revision": "b699ea87f8abeee7cd0b351a5cc0968fc73c9a36",
+        "line_start": 29,
+        "line_end": 38,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/b699ea87f8abeee7cd0b351a5cc0968fc73c9a36/outputs/stage-1.7/future-preflight-decisions.md#L29-L38",
+        "file_sha256": "9007402999f746d9222f625e25c7683e7e8daa306af0a8d081232b8d6adf71de",
+        "line_count": 38
+      },
+      "statement": "The accepted Grok assessment records PARTIAL_ISOLATION, unresolved exact source and refresh, and prior extra-tool evidence.",
+      "limitation": "New binary identity or static observations do not authorize a live preflight or establish independent credential state."
+    },
+    {
+      "id": "mirror_marker",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "unmatched_mirror",
+      "locator": {
+        "repository": "upstream_mirror",
+        "path": "SOURCE_REV",
+        "revision": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+        "line_start": 1,
+        "line_end": 1,
+        "line_count": 1,
+        "file_sha256": "ef218bf538f31e240aff551a39d6d9a6564b03bb2a75c49f309bf46015ee3030",
+        "url": "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/SOURCE_REV#L1-L1"
+      },
+      "statement": "The frozen public mirror declares upstream source revision 559751fdcec02d413e4c57c8832ab275e4f44980. The public main observed during review was the same mirror commit.",
+      "limitation": "The declared revision differs from b06756fd6256. Neither the mirror commit nor its source tag is matched to the executable."
+    },
+    {
+      "id": "mirror_external",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "unmatched_mirror",
+      "locator": {
+        "repository": "upstream_mirror",
+        "path": "crates/codegen/xai-grok-login/src/external_auth.rs",
+        "revision": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+        "line_start": 62,
+        "line_end": 83,
+        "line_count": 253,
+        "file_sha256": "8e019664aaba8a9ff01eca1e2063fb3a41e81c36e4d8839fe55a1d553fbfd4c5",
+        "url": "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-login/src/external_auth.rs#L62-L83"
+      },
+      "statement": "The unmatched source has a separate external-provider refresh subprocess path with a bounded timeout.",
+      "limitation": "This cannot establish the pinned binary's producer, lock, writeback, timeout, inherited environment or support contract."
+    },
+    {
+      "id": "mirror_pool",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "unmatched_mirror",
+      "locator": {
+        "repository": "upstream_mirror",
+        "path": "crates/codegen/xai-grok-shell/src/session/acp_session_impl/spawn.rs",
+        "revision": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+        "line_start": 1138,
+        "line_end": 1156,
+        "line_count": 3197,
+        "file_sha256": "2bdb7c35a33d060717ab2098053cf115c5130af4f6929f0b9ff0f92256dc71cf",
+        "url": "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-shell/src/session/acp_session_impl/spawn.rs#L1138-L1156"
+      },
+      "statement": "The unmatched mirror can import live MCP clients from a parent pool during session construction.",
+      "limitation": "This does not place a shared pool or any subagent hierarchy in the archived streaming-JSON process."
+    },
+    {
+      "id": "mirror_leader",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "unmatched_mirror",
+      "locator": {
+        "repository": "upstream_mirror",
+        "path": "crates/codegen/xai-grok-shell/src/leader/in_process.rs",
+        "revision": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+        "line_start": 1,
+        "line_end": 28,
+        "line_count": 125,
+        "file_sha256": "ab4c6d83ad7d0c02658b83193ba8c4ed3385a440cc76bf30b769d95905659a1b",
+        "url": "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-shell/src/leader/in_process.rs#L1-L28"
+      },
+      "statement": "The unmatched mirror includes a leader path with an in-process agent.",
+      "limitation": "It cannot establish a pinned leader, worker, separate process, credential scope or cleanup behavior."
+    },
+    {
+      "id": "official_artifact",
+      "classification": "VERSION_MATCHED_RELEASE_METADATA",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "url": "https://x.ai/cli/grok-1.0.92-windows-x86_64.exe",
+        "section": "Official Windows x64 artifact",
+        "artifact_sha256": "060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7",
+        "build_marker": "b06756fd6256"
+      },
+      "statement": "The current public official URL returned the exact archived checksum.",
+      "limitation": "No source-to-binary attestation or runtime evidence comes from download identity."
+    },
+    {
+      "id": "binary_identity",
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "url": "https://x.ai/cli/grok-1.0.92-windows-x86_64.exe",
+        "artifact_sha256": "060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7",
+        "build_marker": "b06756fd6256",
+        "section": "AMD64 COFF machine field and complete embedded build label in .rdata",
+        "observation_key": "build_label",
+        "file_bytes": 187417232,
+        "machine": "0x8664"
+      },
+      "statement": "The pinned 187417232-byte PE32+ executable contains the exact 1.0.92 (b06756fd6256) label.",
+      "limitation": "Artifact identity and a label do not establish any particular public source relationship or credential behavior."
+    },
+    {
+      "id": "binary_credentials",
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "url": "https://x.ai/cli/grok-1.0.92-windows-x86_64.exe",
+        "artifact_sha256": "060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7",
+        "build_marker": "b06756fd6256",
+        "section": "Normal and delay imports plus bounded ASCII and UTF-16LE search in .rdata",
+        "observation_key": "binary_credentials",
+        "file_bytes": 187417232,
+        "machine": "0x8664"
+      },
+      "statement": "None of the selected Credential Manager or DPAPI/DPAPI-NG names is present as a named normal or delay import or as a selected literal in .rdata.",
+      "limitation": "Ordinal, obfuscated or dynamically resolved APIs and separate modules and helpers are outside the negative result. Cryptography imports are not proof of DPAPI credential use."
+    },
+    {
+      "id": "binary_auth",
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "url": "https://x.ai/cli/grok-1.0.92-windows-x86_64.exe",
+        "artifact_sha256": "060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7",
+        "build_marker": "b06756fd6256",
+        "section": ".rdata authentication labels",
+        "observation_key": "binary_auth",
+        "file_bytes": 187417232,
+        "machine": "0x8664"
+      },
+      "statement": "Selected literals include auth.json, access/refresh token names, device-code labels, XAI_API_KEY, auth_provider_command and ephemeral.",
+      "limitation": "Literal evidence does not identify which executable path uses them, whether an ephemeral backend exists, token storage, grant type or behavior."
+    },
+    {
+      "id": "binary_state",
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "url": "https://x.ai/cli/grok-1.0.92-windows-x86_64.exe",
+        "artifact_sha256": "060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7",
+        "build_marker": "b06756fd6256",
+        "section": ".rdata configuration and state labels",
+        "observation_key": "binary_state",
+        "file_bytes": 187417232,
+        "machine": "0x8664"
+      },
+      "statement": "Selected literal locations cover Grok home and config variables, settings, trust, MCP credentials, session and memory state, cache or database vocabulary, and updater controls.",
+      "limitation": "No file paths, scope, startup behavior, provider action or exclusion can be inferred from marker presence."
+    },
+    {
+      "id": "binary_workers",
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "url": "https://x.ai/cli/grok-1.0.92-windows-x86_64.exe",
+        "artifact_sha256": "060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7",
+        "build_marker": "b06756fd6256",
+        "section": "Normal and delay imports plus .rdata process and worker markers",
+        "observation_key": "binary_workers",
+        "file_bytes": 187417232,
+        "machine": "0x8664"
+      },
+      "statement": "The normal table includes named process, Job Object, token and dynamic-loader imports. Selected literals include breakaway, leader, shared MCP, subagent, scheduler and streaming markers. The delay table lists Projected File System imports.",
+      "limitation": "The binary observation cannot assign these APIs or markers to Stage 1.2 headless, prove a job or distinct security context, or establish reuse, worker lifetime or updater execution."
+    },
+    {
+      "id": "release_1092",
+      "classification": "VERSION_MATCHED_OFFICIAL_DOC",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "url": "https://x.ai/changelog/build",
+        "section": "Grok Build 1.0.92 / November 19, 2026",
+        "accessed_on": "2026-11-29",
+        "release": "1.0.92"
+      },
+      "statement": "The version-scoped notes mention headless MCP image results and inspect reporting of hooks a headless run could load, including trust-gated hooks. The section provides no auth-path description.",
+      "limitation": "An inspect improvement is not proof of a full tool catalog or exact keyring, auth, refresh or account semantics."
+    },
+    {
+      "id": "release_1014",
+      "classification": "OFFICIAL_DOC_OTHER_RELEASE",
+      "applicable_version": "1.0.14",
+      "locator": {
+        "url": "https://x.ai/changelog/build",
+        "section": "Grok Build 1.0.14 / OIDC change",
+        "accessed_on": "2026-11-29",
+        "release": "1.0.14"
+      },
+      "statement": "The earlier release notes state OIDC refresh became proactive by default.",
+      "limitation": "This earlier note does not prove the pinned build still uses that timing or any owner, locking, persistence, rotation or remote effect."
+    },
+    {
+      "id": "auth_priority",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/enterprise",
+        "section": "Authentication, API key and per-model ordering",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current docs describe browser OIDC, device-code, external provider and API-key auth. Current precedence is model API key, configured model environment key, active session credential, then XAI_API_KEY.",
+      "limitation": "The 1.0.92 exact lookup, persistent state and tool/session precedence are unverified. API-key entitlement is separate from the ordinary OAuth subscription."
+    },
+    {
+      "id": "login_device",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/overview",
+        "section": "Sign-in options",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current first launch uses browser sign-in. Device-code sign-in documents a separate remote/headless authorization.",
+      "limitation": "A previously signed-in browser or another device does not prove reuse of the exact existing CLI grant or nonmutation of an existing session."
+    },
+    {
+      "id": "external_provider",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/enterprise",
+        "section": "External auth provider",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "The current guide describes a configured executable and token response, with separate foreground sign-in and unattended refresh contexts.",
+      "limitation": "No supported producer of the existing xAI subscription grant or no-persistence contract is established for the pinned CLI or any helper."
+    },
+    {
+      "id": "enterprise_login",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/enterprise",
+        "section": "Enterprise OIDC and restricting login methods",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current enterprise docs describe different OIDC issuers and team/API-key policy enforcement at login, reuse and refresh. A nonconforming saved session can be cleared under current policy.",
+      "limitation": "The pinned Windows managed-policy locations, clearing behavior and ordinary session/device effects remain unverified. Enterprise entitlement is a different authorization."
+    },
+    {
+      "id": "subscription_links",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/x-subscription/unify-accounts",
+        "section": "Account linking and subscription unification",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "The current subscription guide describes unifying or linking product accounts and entitlements.",
+      "limitation": "This is account management. It does not document an isolated existing OAuth grant handoff to Grok Build 1.0.92."
+    },
+    {
+      "id": "settings",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/settings",
+        "section": "Scopes and config example",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current settings document environment, user, project, managed defaults and requirements. User config may be rooted under GROK_HOME. Project settings can add MCP, plugins and permission rules.",
+      "limitation": "This cannot identify the exact effects of GROK_CONFIG or GROK_CONFIG_PATH, Windows system paths, effective merged policy or trust of the pinned build."
+    },
+    {
+      "id": "config_precedence",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/enterprise",
+        "section": "Configuration and compatibility policies",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current enterprise guidance lists managed/default and requirements precedence and describes compatibility ingestion. Requirements bind selected behaviors despite user changes.",
+      "limitation": "Locations shown in the guide do not settle Windows behavior or make a scratch home a policy override."
+    },
+    {
+      "id": "mcp_oauth",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/features/mcp-servers",
+        "section": "MCP configuration, OAuth and compatibility",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current docs describe stdio and remote MCP, environment interpolation, OAuth credentials under ~/.grok/mcp_credentials.json and importing MCP definitions from compatible sources.",
+      "limitation": "MCP OAuth authorizes the MCP service. The exact 1.0.92 storage, refresh writeback, environment filtering and launch ownership remain unknown."
+    },
+    {
+      "id": "plugins_hooks",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/features/skills-plugins-marketplaces",
+        "section": "Plugin, marketplace, agent and skill sources",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current plugins can supply skills, agents, hooks, MCP and LSP servers. User, repo, imported and marketplace sources can affect the tool surface.",
+      "limitation": "The pinned headless catalog, enablement, trust and enforcement of requested import exclusions are unverified."
+    },
+    {
+      "id": "hook_trust",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/features/hooks",
+        "section": "Configuration, project trust and lifecycle events",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current hooks can have global, project and imported definitions. Project hook trust is persisted and also applies to project MCP and LSP.",
+      "limitation": "This does not establish which hooks, inherited environment or trust sources applied in the pinned route."
+    },
+    {
+      "id": "tool_sources",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/cli/reference",
+        "section": "Inspection, tools and command surface",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current CLI inspection reports discovered settings, hooks, skills, MCP and plugins. Tool and worktree selection can be configured separately.",
+      "limitation": "A historical inspect result is not an independent runtime inventory of built-in, backend and inherited tools."
+    },
+    {
+      "id": "headless",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/cli/headless-scripting",
+        "section": "Output formats, persistence, update controls and ACP",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current guide describes streaming JSON, explicit session persistence and updater controls, and discusses ACP separately.",
+      "limitation": "It does not justify using ACP or TUI behavior for the archived headless route or prove worker and updater control on 1.0.92."
+    },
+    {
+      "id": "sessions",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/features/sessions",
+        "section": "Session location, resume and compaction",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current docs describe conversation storage under ~/.grok/sessions and compatible resume behavior across TUI, headless and ACP.",
+      "limitation": "Conversation storage and mode interoperability are not evidence of a shared or independently isolated auth implementation."
+    },
+    {
+      "id": "background",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/features/background-tasks",
+        "section": "Background commands, subagents, scheduled prompts and monitors",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current docs describe background commands, subagents, recurring prompts and monitor scripts alongside an active conversation.",
+      "limitation": "The pinned process owner, job membership, persistence, security context and account-state effects remain unverified."
+    },
+    {
+      "id": "workflow_modes",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.x.ai/build/modes-and-commands",
+        "section": "Workflows and session exercises",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current modes document saved workflows, permission modes and session controls.",
+      "limitation": "This does not establish whether the pinned headless route loads a workflow or worker despite explicit fixture restrictions."
+    },
+    {
+      "id": "wincred",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credreadw",
+        "section": "Description and TargetName/Type",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "The Win32 read selects a typed named credential from the credential set associated with the current token's logon session.",
+      "limitation": "Windows rules do not identify a Grok target, account scope, type or actual API call."
+    },
+    {
+      "id": "dpapi",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata",
+        "section": "Description and local-machine flag",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "DPAPI can normally bind protected data to the same user and computer, and a machine-scope flag changes that boundary.",
+      "limitation": "Neither the API contract nor other crypto imports establish Grok's use of DPAPI or its scope or output path."
+    },
+    {
+      "id": "windows_process",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw",
+        "section": "Security context and environment block",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Ordinary process creation uses the calling process's security context even when given another environment or working directory.",
+      "limitation": "A changed PID, root directory, worker or Job Object does not itself create a new authentication principal."
+    },
+    {
+      "id": "separation",
+      "classification": "INFERENCE",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "claim_ids": [
+          "wincred",
+          "dpapi",
+          "windows_process",
+          "archived_symlink"
+        ],
+        "section": "Assessment of linked evidence"
+      },
+      "statement": "A separate Windows logon may select another OS credential set. Changing GROK_HOME, mode or worker alone supplies no independent principal or existing grant. The archived symbolic link exposes ordinary file state to that route.",
+      "limitation": "No supported method for using the ordinary grant from a distinct Windows logon was demonstrated."
+    },
+    {
+      "id": "credential_storage",
+      "classification": "UNKNOWN",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "claim_ids": [
+          "binary_credentials",
+          "binary_auth",
+          "mirror_marker",
+          "archived_symlink",
+          "mirror_auth_store"
+        ],
+        "section": "Unresolved after static review"
+      },
+      "statement": "Pinned lookups, exact ordinary versus alternate files, target naming components, keyring use, DPAPI flags, migration, fallback, deletion and replacement are unresolved.",
+      "limitation": "An archive naming a file and static data do not establish end-to-end file or credential-store provenance."
+    },
+    {
+      "id": "memory_producer",
+      "classification": "UNKNOWN",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "claim_ids": [
+          "binary_auth",
+          "external_provider",
+          "mirror_external",
+          "archived_symlink",
+          "mirror_profile_slot"
+        ],
+        "section": "Unresolved after static review"
+      },
+      "statement": "No supported pinned host or memory backend and no authorized producer capable of seeding a new process without ordinary store access were established.",
+      "limitation": "Caching a token or reading subprocess output does not establish a memory-only account lifecycle."
+    },
+    {
+      "id": "refresh",
+      "classification": "UNKNOWN",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "claim_ids": [
+          "release_1014",
+          "binary_auth",
+          "credential_storage",
+          "enterprise_login",
+          "mirror_refresh_lock"
+        ],
+        "section": "Unresolved after static review"
+      },
+      "statement": "Exact lifetime, proactive or 401-triggered refresh, owner, locking, concurrent rotation or reuse protection and replacement token destination are unresolved.",
+      "limitation": "Earlier notes and current refreshability do not establish persistence into the ordinary file, independent credentials or memory."
+    },
+    {
+      "id": "remote_effects",
+      "classification": "UNKNOWN",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "claim_ids": [
+          "login_device",
+          "enterprise_login",
+          "subscription_links",
+          "refresh"
+        ],
+        "section": "Unresolved after static review"
+      },
+      "statement": "No applicable vendor assurance establishes unchanged provider-side account, device, session and other clients during reuse, renewal, login, switching, logout or background reuse.",
+      "limitation": "An unchanged local hash or cleared file cannot prove server-side effects or revocation."
+    },
+    {
+      "id": "policy_tools",
+      "classification": "UNKNOWN",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "claim_ids": [
+          "archived_controls",
+          "archived_control_search",
+          "settings",
+          "config_precedence",
+          "mcp_oauth",
+          "plugins_hooks",
+          "hook_trust",
+          "background",
+          "workflow_modes",
+          "mirror_config"
+        ],
+        "section": "Unresolved after static review"
+      },
+      "statement": "Complete effective policy, environment override, state paths, builds and all tool-source precedence remain unresolved. The historical control disproves the claim that its tool scope excluded all other events.",
+      "limitation": "A fresh directory, returned MCP list and requested switches cannot erase the control counterexample."
+    },
+    {
+      "id": "workers",
+      "classification": "UNKNOWN",
+      "applicable_version": "1.0.92",
+      "locator": {
+        "claim_ids": [
+          "archived_launch",
+          "native_lifecycle",
+          "supervised_lifecycle",
+          "binary_workers",
+          "mirror_pool",
+          "mirror_leader",
+          "background"
+        ],
+        "section": "Unresolved after static review"
+      },
+      "statement": "Beyond the historical direct root and configured fixture, native launch chain, process handles, job assignment, breakaway, shared pool and leader reuse, shutdown and worker credential inheritance remain unknown.",
+      "limitation": "The split fixture's owner-controlled EOF is separate from native outcomes and authorizes no new session."
+    },
+    {
+      "id": "mirror_auth_store",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "unmatched_mirror",
+      "locator": {
+        "repository": "upstream_mirror",
+        "path": "crates/codegen/xai-grok-login/src/storage.rs",
+        "revision": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+        "line_start": 41,
+        "line_end": 112,
+        "line_count": 646,
+        "file_sha256": "aad07ce4de07e4da1dfd896261332a1e913b31a7ca0d1a838d55899a218f955e",
+        "url": "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-login/src/storage.rs#L41-L112"
+      },
+      "statement": "The unmatched source has distribution-aware file selection and an auth.json reader.",
+      "limitation": "This is not exact 1.0.92 evidence for disk loading, alternate keys or fallback."
+    },
+    {
+      "id": "mirror_refresh_lock",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "unmatched_mirror",
+      "locator": {
+        "repository": "upstream_mirror",
+        "path": "crates/codegen/xai-grok-login/src/manager/lock.rs",
+        "revision": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+        "line_start": 220,
+        "line_end": 252,
+        "line_count": 593,
+        "file_sha256": "d03defcbefe86bcf9df95734ebdbf4659ba83382c9e1a1323b9b0eb52f177f1d",
+        "url": "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-login/src/manager/lock.rs#L220-L252"
+      },
+      "statement": "The unmatched source tries an exclusive file lock for refresh coordination.",
+      "limitation": "The pinned locking scope, lock destination and ownership are unverified."
+    },
+    {
+      "id": "mirror_profile_slot",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "unmatched_mirror",
+      "locator": {
+        "repository": "upstream_mirror",
+        "path": "crates/codegen/xai-grok-login/src/auth_provider.rs",
+        "revision": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+        "line_start": 465,
+        "line_end": 500,
+        "line_count": 592,
+        "file_sha256": "c009a133f5601cc780fbdd7766ab0777e480cd3cb2f36518586773defa43d868",
+        "url": "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-login/src/auth_provider.rs#L465-L500"
+      },
+      "statement": "The unmatched source includes an auth-provider path that caches a minted token in a process-local slot.",
+      "limitation": "No evidence that the pinned provider uses this for existing subscription grants, or that the producer stays outside ordinary storage."
+    },
+    {
+      "id": "mirror_config",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "unmatched_mirror",
+      "locator": {
+        "repository": "upstream_mirror",
+        "path": "crates/codegen/xai-grok-config/src/config_layers.rs",
+        "revision": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+        "line_start": 112,
+        "line_end": 156,
+        "line_count": 719,
+        "file_sha256": "2b47994e4167718ac1971ef6f24657299e50f2cdb07dec49cc36df47fcfbfe8c",
+        "url": "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-config/src/config_layers.rs#L112-L156"
+      },
+      "statement": "The unmatched mirror treats environment overlay data separately in a merge with requirements applied last.",
+      "limitation": "The exact pinned precedence, source enumeration and system/Windows overrides remain unknown."
+    }
+  ],
+  "binary_observations": {
+    "machine": "0x8664",
+    "coff_machine_file_offset": 124,
+    "sections": {
+      ".text": {
+        "rva": 4096,
+        "file_offset": 1024,
+        "file_size": 152077824
+      },
+      ".rdata": {
+        "rva": 152084480,
+        "file_offset": 152078848,
+        "file_size": 31836672
+      },
+      ".data": {
+        "rva": 183922688,
+        "file_offset": 183915520,
+        "file_size": 292864
+      },
+      ".pdata": {
+        "rva": 184262656,
+        "file_offset": 184208384,
+        "file_size": 2469376
+      },
+      ".gfids": {
+        "rva": 186732544,
+        "file_offset": 186677760,
+        "file_size": 512
+      },
+      ".tls": {
+        "rva": 186736640,
+        "file_offset": 186678272,
+        "file_size": 7680
+      },
+      "_RDATA": {
+        "rva": 186744832,
+        "file_offset": 186685952,
+        "file_size": 512
+      },
+      ".reloc": {
+        "rva": 186748928,
+        "file_offset": 186686464,
+        "file_size": 718848
+      }
+    },
+    "build_label": {
+      "text": "1.0.92 (b06756fd6256)",
+      "section": ".rdata",
+      "file_offset": 152194760
+    },
+    "literal_section": ".rdata",
+    "markers": {
+      "binary_credentials": [
+        {
+          "literal": "CredReadA",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredReadA",
+          "encoding": "utf-16-le",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredReadW",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredReadW",
+          "encoding": "utf-16-le",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredWriteA",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredWriteA",
+          "encoding": "utf-16-le",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredWriteW",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredWriteW",
+          "encoding": "utf-16-le",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredDeleteA",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredDeleteA",
+          "encoding": "utf-16-le",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredDeleteW",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredDeleteW",
+          "encoding": "utf-16-le",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredEnumerateA",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredEnumerateA",
+          "encoding": "utf-16-le",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredEnumerateW",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredEnumerateW",
+          "encoding": "utf-16-le",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredFree",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CredFree",
+          "encoding": "utf-16-le",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CryptProtectData",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CryptProtectData",
+          "encoding": "utf-16-le",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CryptUnprotectData",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CryptUnprotectData",
+          "encoding": "utf-16-le",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "NCryptProtectSecret",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "NCryptProtectSecret",
+          "encoding": "utf-16-le",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "NCryptUnprotectSecret",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "NCryptUnprotectSecret",
+          "encoding": "utf-16-le",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        }
+      ],
+      "binary_auth": [
+        {
+          "literal": "auth.json",
+          "encoding": "ascii",
+          "first_file_offset": 152182425,
+          "count_in_rdata": 105
+        },
+        {
+          "literal": "refresh_token",
+          "encoding": "ascii",
+          "first_file_offset": 152135370,
+          "count_in_rdata": 64
+        },
+        {
+          "literal": "access_token",
+          "encoding": "ascii",
+          "first_file_offset": 152179342,
+          "count_in_rdata": 36
+        },
+        {
+          "literal": "device_code",
+          "encoding": "ascii",
+          "first_file_offset": 157196597,
+          "count_in_rdata": 14
+        },
+        {
+          "literal": "XAI_API_KEY",
+          "encoding": "ascii",
+          "first_file_offset": 152176770,
+          "count_in_rdata": 81
+        },
+        {
+          "literal": "auth_provider_command",
+          "encoding": "ascii",
+          "first_file_offset": 152205962,
+          "count_in_rdata": 30
+        },
+        {
+          "literal": "ephemeral",
+          "encoding": "ascii",
+          "first_file_offset": 153435061,
+          "count_in_rdata": 5
+        }
+      ],
+      "binary_state": [
+        {
+          "literal": "GROK_HOME",
+          "encoding": "ascii",
+          "first_file_offset": 152888189,
+          "count_in_rdata": 56
+        },
+        {
+          "literal": "GROK_CONFIG",
+          "encoding": "ascii",
+          "first_file_offset": 153031335,
+          "count_in_rdata": 32
+        },
+        {
+          "literal": "GROK_CONFIG_PATH",
+          "encoding": "ascii",
+          "first_file_offset": 153031351,
+          "count_in_rdata": 12
+        },
+        {
+          "literal": "config.toml",
+          "encoding": "ascii",
+          "first_file_offset": 152204917,
+          "count_in_rdata": 449
+        },
+        {
+          "literal": "requirements.toml",
+          "encoding": "ascii",
+          "first_file_offset": 152206232,
+          "count_in_rdata": 132
+        },
+        {
+          "literal": "trusted_folders.toml",
+          "encoding": "ascii",
+          "first_file_offset": 153212040,
+          "count_in_rdata": 8
+        },
+        {
+          "literal": "mcp_credentials.json",
+          "encoding": "ascii",
+          "first_file_offset": 152887823,
+          "count_in_rdata": 4
+        },
+        {
+          "literal": "session_history",
+          "encoding": "ascii",
+          "first_file_offset": 154409465,
+          "count_in_rdata": 4
+        },
+        {
+          "literal": "sessions",
+          "encoding": "ascii",
+          "first_file_offset": 152187282,
+          "count_in_rdata": 510
+        },
+        {
+          "literal": "memory",
+          "encoding": "ascii",
+          "first_file_offset": 152185218,
+          "count_in_rdata": 1275
+        },
+        {
+          "literal": "context",
+          "encoding": "ascii",
+          "first_file_offset": 152081464,
+          "count_in_rdata": 1039
+        },
+        {
+          "literal": "cache",
+          "encoding": "ascii",
+          "first_file_offset": 152088814,
+          "count_in_rdata": 867
+        },
+        {
+          "literal": "sqlite",
+          "encoding": "ascii",
+          "first_file_offset": 152622821,
+          "count_in_rdata": 235
+        },
+        {
+          "literal": "logs",
+          "encoding": "ascii",
+          "first_file_offset": 152235566,
+          "count_in_rdata": 224
+        },
+        {
+          "literal": "GROK_DISABLE_AUTOUPDATER",
+          "encoding": "ascii",
+          "first_file_offset": 152210522,
+          "count_in_rdata": 6
+        },
+        {
+          "literal": "no-auto-update",
+          "encoding": "ascii",
+          "first_file_offset": 153379836,
+          "count_in_rdata": 5
+        }
+      ],
+      "binary_workers": [
+        {
+          "literal": "CreateProcessW",
+          "encoding": "ascii",
+          "first_file_offset": 168461531,
+          "count_in_rdata": 2
+        },
+        {
+          "literal": "CreateProcessAsUserW",
+          "encoding": "ascii",
+          "first_file_offset": null,
+          "count_in_rdata": 0
+        },
+        {
+          "literal": "CreateJobObjectW",
+          "encoding": "ascii",
+          "first_file_offset": 166135056,
+          "count_in_rdata": 3
+        },
+        {
+          "literal": "AssignProcessToJobObject",
+          "encoding": "ascii",
+          "first_file_offset": 166134905,
+          "count_in_rdata": 5
+        },
+        {
+          "literal": "SetInformationJobObject",
+          "encoding": "ascii",
+          "first_file_offset": 166134990,
+          "count_in_rdata": 5
+        },
+        {
+          "literal": "TerminateJobObject",
+          "encoding": "ascii",
+          "first_file_offset": 166134967,
+          "count_in_rdata": 2
+        },
+        {
+          "literal": "GetProcAddress",
+          "encoding": "ascii",
+          "first_file_offset": 183509451,
+          "count_in_rdata": 2
+        },
+        {
+          "literal": "OpenProcessToken",
+          "encoding": "ascii",
+          "first_file_offset": 183679190,
+          "count_in_rdata": 1
+        },
+        {
+          "literal": "OpenThreadToken",
+          "encoding": "ascii",
+          "first_file_offset": 183679210,
+          "count_in_rdata": 1
+        },
+        {
+          "literal": "GetTokenInformation",
+          "encoding": "ascii",
+          "first_file_offset": 183679054,
+          "count_in_rdata": 1
+        },
+        {
+          "literal": "CREATE_BREAKAWAY_FROM_JOB",
+          "encoding": "ascii",
+          "first_file_offset": 160396043,
+          "count_in_rdata": 1
+        },
+        {
+          "literal": "--leader",
+          "encoding": "ascii",
+          "first_file_offset": 152194426,
+          "count_in_rdata": 21
+        },
+        {
+          "literal": "worker",
+          "encoding": "ascii",
+          "first_file_offset": 152082215,
+          "count_in_rdata": 1263
+        },
+        {
+          "literal": "shared_mcp",
+          "encoding": "ascii",
+          "first_file_offset": 155857039,
+          "count_in_rdata": 8
+        },
+        {
+          "literal": "stream-json",
+          "encoding": "ascii",
+          "first_file_offset": 153398112,
+          "count_in_rdata": 1
+        },
+        {
+          "literal": "compatibility",
+          "encoding": "ascii",
+          "first_file_offset": 152268201,
+          "count_in_rdata": 68
+        },
+        {
+          "literal": "hooks.json",
+          "encoding": "ascii",
+          "first_file_offset": 153062454,
+          "count_in_rdata": 25
+        },
+        {
+          "literal": "marketplace",
+          "encoding": "ascii",
+          "first_file_offset": 152267121,
+          "count_in_rdata": 349
+        },
+        {
+          "literal": "scheduled_task",
+          "encoding": "ascii",
+          "first_file_offset": 154554673,
+          "count_in_rdata": 14
+        },
+        {
+          "literal": "subagent",
+          "encoding": "ascii",
+          "first_file_offset": 152190123,
+          "count_in_rdata": 1597
+        },
+        {
+          "literal": "workflows",
+          "encoding": "ascii",
+          "first_file_offset": 152245407,
+          "count_in_rdata": 168
+        },
+        {
+          "literal": "monitors",
+          "encoding": "ascii",
+          "first_file_offset": 153585419,
+          "count_in_rdata": 14
+        }
+      ]
+    },
+    "import_directories": {
+      "normal": {
+        "file_offset": 183665480,
+        "file_size": 380,
+        "libraries": [
+          {
+            "name": "kernel32.dll",
+            "descriptor_file_offset": 183665480,
+            "thunk_count": 267,
+            "selected_named_imports": [
+              {
+                "name": "AssignProcessToJobObject",
+                "file_offset": 183672588
+              },
+              {
+                "name": "CreateJobObjectW",
+                "file_offset": 183672950
+              },
+              {
+                "name": "CreateProcessW",
+                "file_offset": 183673036
+              },
+              {
+                "name": "GetProcAddress",
+                "file_offset": 183674724
+              },
+              {
+                "name": "SetInformationJobObject",
+                "file_offset": 183677056
+              },
+              {
+                "name": "TerminateJobObject",
+                "file_offset": 183677296
+              }
+            ]
+          },
+          {
+            "name": "api-ms-win-core-synch-l1-2-0.dll",
+            "descriptor_file_offset": 183665500,
+            "thunk_count": 3,
+            "selected_named_imports": []
+          },
+          {
+            "name": "ws2_32.dll",
+            "descriptor_file_offset": 183665520,
+            "thunk_count": 27,
+            "selected_named_imports": []
+          },
+          {
+            "name": "shell32.dll",
+            "descriptor_file_offset": 183665540,
+            "thunk_count": 3,
+            "selected_named_imports": []
+          },
+          {
+            "name": "user32.dll",
+            "descriptor_file_offset": 183665560,
+            "thunk_count": 16,
+            "selected_named_imports": []
+          },
+          {
+            "name": "bcryptprimitives.dll",
+            "descriptor_file_offset": 183665580,
+            "thunk_count": 1,
+            "selected_named_imports": []
+          },
+          {
+            "name": "powrprof.dll",
+            "descriptor_file_offset": 183665600,
+            "thunk_count": 2,
+            "selected_named_imports": []
+          },
+          {
+            "name": "advapi32.dll",
+            "descriptor_file_offset": 183665620,
+            "thunk_count": 32,
+            "selected_named_imports": [
+              {
+                "name": "GetTokenInformation",
+                "file_offset": 183679054
+              },
+              {
+                "name": "OpenProcessToken",
+                "file_offset": 183679190
+              },
+              {
+                "name": "OpenThreadToken",
+                "file_offset": 183679210
+              }
+            ]
+          },
+          {
+            "name": "crypt32.dll",
+            "descriptor_file_offset": 183665640,
+            "thunk_count": 14,
+            "selected_named_imports": []
+          },
+          {
+            "name": "ntdll.dll",
+            "descriptor_file_offset": 183665660,
+            "thunk_count": 10,
+            "selected_named_imports": []
+          },
+          {
+            "name": "userenv.dll",
+            "descriptor_file_offset": 183665680,
+            "thunk_count": 1,
+            "selected_named_imports": []
+          },
+          {
+            "name": "combase.dll",
+            "descriptor_file_offset": 183665700,
+            "thunk_count": 1,
+            "selected_named_imports": []
+          },
+          {
+            "name": "ole32.dll",
+            "descriptor_file_offset": 183665720,
+            "thunk_count": 4,
+            "selected_named_imports": []
+          },
+          {
+            "name": "oleaut32.dll",
+            "descriptor_file_offset": 183665740,
+            "thunk_count": 3,
+            "selected_named_imports": []
+          },
+          {
+            "name": "shlwapi.dll",
+            "descriptor_file_offset": 183665760,
+            "thunk_count": 1,
+            "selected_named_imports": []
+          },
+          {
+            "name": "secur32.dll",
+            "descriptor_file_offset": 183665780,
+            "thunk_count": 7,
+            "selected_named_imports": []
+          },
+          {
+            "name": "psapi.dll",
+            "descriptor_file_offset": 183665800,
+            "thunk_count": 3,
+            "selected_named_imports": []
+          },
+          {
+            "name": "bcrypt.dll",
+            "descriptor_file_offset": 183665820,
+            "thunk_count": 1,
+            "selected_named_imports": []
+          }
+        ]
+      },
+      "delay": {
+        "file_offset": 183627904,
+        "file_size": 64,
+        "libraries": [
+          {
+            "name": "projectedfslib.dll",
+            "descriptor_file_offset": 183627904,
+            "thunk_count": 17,
+            "selected_named_imports": []
+          }
+        ]
+      }
+    }
+  }
+}

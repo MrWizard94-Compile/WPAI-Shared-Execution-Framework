@@ -1,0 +1,1285 @@
+{
+  "schema_version": 1,
+  "provider": "grok",
+  "release": "1.0.92",
+  "historical_stage_1_7_classification": "PARTIAL_ISOLATION",
+  "historical_counterexample": {
+    "path": "outputs/stage-1.2/runs/grok-control.json",
+    "event": "unqualified_or_unapproved_search_tool",
+    "arm": "control",
+    "observed": true
+  },
+  "provider_decision": "NO-GO",
+  "boundary": {
+    "authorized_now": 0,
+    "provider_processes_started": 0,
+    "live_provider_sessions": 0,
+    "provider_api_calls": 0,
+    "account_or_config_changes": 0
+  },
+  "candidates": [
+    {
+      "id": "fresh_grok_home",
+      "mechanism": "Fresh GROK_HOME with no ordinary auth reference",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "UNKNOWN",
+          "detail": "A new directory does not contain a grant or establish which fallback would run."
+        },
+        "token_acquisition_source": {
+          "state": "UNKNOWN",
+          "detail": "No supported isolated producer for the already-held grant was established."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "No proven exclusion of file, keyring, migration, fallback or replacement."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "A new GROK_HOME does not select a distinct Windows logon or credential set."
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "The process and authority responsible for renewing this grant are unverified."
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "The location and behavior of pinned refresh writeback are unverified."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "UNKNOWN",
+        "new_oauth_authorization_or_consent": "UNKNOWN",
+        "refresh_or_token_exchange": "UNKNOWN",
+        "persistent_token_writeback": "UNKNOWN",
+        "shared_windows_credential_set": "CONDITIONAL",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "NOT_REQUIRED_BY_MECHANISM"
+      },
+      "evidence_provenance": [
+        "archived_symlink",
+        "binary_state",
+        "separation",
+        "credential_storage",
+        "memory_producer",
+        "refresh",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "existing_subscription_compatibility",
+        "token_acquisition_source",
+        "ordinary_credentials_untouched",
+        "persistent_credential_storage_untouched",
+        "windows_credential_store_untouched",
+        "refresh_ownership",
+        "refresh_persistence_destination",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "ordinary_auth_file",
+      "mechanism": "Ordinary auth.json reuse through a scratch symbolic link",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "PARTIAL",
+          "detail": "The archived headless route used the existing subscription with a linked ordinary file."
+        },
+        "token_acquisition_source": {
+          "state": "DISPROVEN",
+          "detail": "The runner read the ordinary file and referenced the same target by a symbolic link."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "DISPROVEN",
+          "detail": "The route depends on opening or transferring ordinary persisted credentials."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "DISPROVEN",
+          "detail": "The route depends on opening or transferring ordinary persisted credentials."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The build's Windows credential access, identity and target selection are unverified."
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "The process and authority responsible for renewing this grant are unverified."
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "The location and behavior of pinned refresh writeback are unverified."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "DISPROVEN",
+          "detail": "The archived control recorded an unapproved search-tool event under the requested scope."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "PARTIAL",
+          "detail": "Historically exercised in headless mode. The independent route is unproven."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "REQUIRED",
+        "new_oauth_authorization_or_consent": "NOT_REQUIRED_BY_MECHANISM",
+        "refresh_or_token_exchange": "CONDITIONAL",
+        "persistent_token_writeback": "UNKNOWN",
+        "shared_windows_credential_set": "UNKNOWN",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "NOT_REQUIRED_BY_MECHANISM"
+      },
+      "evidence_provenance": [
+        "archived_symlink",
+        "archived_controls",
+        "archived_shutdown",
+        "archived_treatment",
+        "archived_control_search",
+        "credential_storage",
+        "refresh",
+        "remote_effects",
+        "workers"
+      ],
+      "unresolved": [
+        "existing_subscription_compatibility",
+        "windows_credential_store_untouched",
+        "refresh_ownership",
+        "refresh_persistence_destination",
+        "provider_side_session_device_effects",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "separate_auth_profile",
+      "mechanism": "Separate auth file or profile",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "UNKNOWN",
+          "detail": "A separate file or profile does not itself carry the subscription grant."
+        },
+        "token_acquisition_source": {
+          "state": "UNKNOWN",
+          "detail": "Copying, linking or migrating ordinary auth would touch it; no supported isolated source was found."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "DISPROVEN",
+          "detail": "This mechanism relies on a persistent file or profile."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The build's Windows credential access, identity and target selection are unverified."
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "The process and authority responsible for renewing this grant are unverified."
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "The location and behavior of pinned refresh writeback are unverified."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "CONDITIONAL",
+        "new_oauth_authorization_or_consent": "CONDITIONAL",
+        "refresh_or_token_exchange": "CONDITIONAL",
+        "persistent_token_writeback": "UNKNOWN",
+        "shared_windows_credential_set": "UNKNOWN",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "NOT_REQUIRED_BY_MECHANISM"
+      },
+      "evidence_provenance": [
+        "archived_symlink",
+        "binary_auth",
+        "mirror_auth_store",
+        "credential_storage",
+        "memory_producer",
+        "refresh",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "existing_subscription_compatibility",
+        "token_acquisition_source",
+        "ordinary_credentials_untouched",
+        "windows_credential_store_untouched",
+        "refresh_ownership",
+        "refresh_persistence_destination",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "windows_store_or_dpapi",
+      "mechanism": "Windows Credential Manager or DPAPI-backed auth",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched evidence of a Grok Windows credential provider for this grant."
+        },
+        "token_acquisition_source": {
+          "state": "UNKNOWN",
+          "detail": "No supported isolated producer for the already-held grant was established."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "No proven exclusion of file, keyring, migration, fallback or replacement."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "Target naming, protection scope and API participation are unresolved."
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "The process and authority responsible for renewing this grant are unverified."
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "The location and behavior of pinned refresh writeback are unverified."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "CONDITIONAL",
+        "new_oauth_authorization_or_consent": "UNKNOWN",
+        "refresh_or_token_exchange": "CONDITIONAL",
+        "persistent_token_writeback": "CONDITIONAL",
+        "shared_windows_credential_set": "CONDITIONAL",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "NOT_REQUIRED_BY_MECHANISM"
+      },
+      "evidence_provenance": [
+        "binary_credentials",
+        "wincred",
+        "dpapi",
+        "credential_storage",
+        "separation",
+        "refresh",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "existing_subscription_compatibility",
+        "token_acquisition_source",
+        "ordinary_credentials_untouched",
+        "persistent_credential_storage_untouched",
+        "windows_credential_store_untouched",
+        "refresh_ownership",
+        "refresh_persistence_destination",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "shared_tui_headless",
+      "mechanism": "Existing OAuth session shared across TUI and headless",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "PARTIAL",
+          "detail": "Existing subscription auth was exercised headlessly with a linked ordinary file."
+        },
+        "token_acquisition_source": {
+          "state": "UNKNOWN",
+          "detail": "No proven transfer from a running TUI or distinct headless token producer."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "No proven exclusion of file, keyring, migration, fallback or replacement."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The build's Windows credential access, identity and target selection are unverified."
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "The process and authority responsible for renewing this grant are unverified."
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "The location and behavior of pinned refresh writeback are unverified."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "CONDITIONAL",
+        "new_oauth_authorization_or_consent": "NOT_REQUIRED_BY_MECHANISM",
+        "refresh_or_token_exchange": "CONDITIONAL",
+        "persistent_token_writeback": "UNKNOWN",
+        "shared_windows_credential_set": "CONDITIONAL",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "NOT_REQUIRED_BY_MECHANISM"
+      },
+      "evidence_provenance": [
+        "archived_treatment",
+        "archived_symlink",
+        "auth_priority",
+        "sessions",
+        "credential_storage",
+        "refresh",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "existing_subscription_compatibility",
+        "token_acquisition_source",
+        "ordinary_credentials_untouched",
+        "persistent_credential_storage_untouched",
+        "windows_credential_store_untouched",
+        "refresh_ownership",
+        "refresh_persistence_destination",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "shared_acp_editor",
+      "mechanism": "Existing OAuth session shared with ACP or editor",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "PARTIAL",
+          "detail": "Stage 0C documents cached OAuth in ACP. The target route uses headless streaming instead."
+        },
+        "token_acquisition_source": {
+          "state": "UNKNOWN",
+          "detail": "No supported isolated producer for the already-held grant was established."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "No proven exclusion of file, keyring, migration, fallback or replacement."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The build's Windows credential access, identity and target selection are unverified."
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "The process and authority responsible for renewing this grant are unverified."
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "The location and behavior of pinned refresh writeback are unverified."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "CONDITIONAL",
+        "new_oauth_authorization_or_consent": "NOT_REQUIRED_BY_MECHANISM",
+        "refresh_or_token_exchange": "CONDITIONAL",
+        "persistent_token_writeback": "UNKNOWN",
+        "shared_windows_credential_set": "CONDITIONAL",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "NOT_REQUIRED_BY_MECHANISM"
+      },
+      "evidence_provenance": [
+        "native_lifecycle",
+        "headless",
+        "sessions",
+        "auth_priority",
+        "credential_storage",
+        "refresh",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "existing_subscription_compatibility",
+        "token_acquisition_source",
+        "ordinary_credentials_untouched",
+        "persistent_credential_storage_untouched",
+        "windows_credential_store_untouched",
+        "refresh_ownership",
+        "refresh_persistence_destination",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "host_memory",
+      "mechanism": "Process-local or host-supplied existing OAuth grant",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "UNKNOWN",
+          "detail": "No supported pinned memory-only existing-grant handoff was found."
+        },
+        "token_acquisition_source": {
+          "state": "UNKNOWN",
+          "detail": "No supported isolated producer for the already-held grant was established."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "Literal ephemeral and unmatched process-local caches do not prove a memory-only backend."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The build's Windows credential access, identity and target selection are unverified."
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "The process and authority responsible for renewing this grant are unverified."
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "The location and behavior of pinned refresh writeback are unverified."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "UNKNOWN",
+        "new_oauth_authorization_or_consent": "UNKNOWN",
+        "refresh_or_token_exchange": "UNKNOWN",
+        "persistent_token_writeback": "UNKNOWN",
+        "shared_windows_credential_set": "UNKNOWN",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "NOT_REQUIRED_BY_MECHANISM"
+      },
+      "evidence_provenance": [
+        "binary_auth",
+        "mirror_profile_slot",
+        "external_provider",
+        "memory_producer",
+        "credential_storage",
+        "refresh",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "existing_subscription_compatibility",
+        "token_acquisition_source",
+        "ordinary_credentials_untouched",
+        "persistent_credential_storage_untouched",
+        "windows_credential_store_untouched",
+        "refresh_ownership",
+        "refresh_persistence_destination",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "browser_oauth",
+      "mechanism": "Interactive browser OIDC",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "PARTIAL",
+          "detail": "The same account can have the same plan through a new authorization flow."
+        },
+        "token_acquisition_source": {
+          "state": "DISPROVEN",
+          "detail": "The described sign-in requests a new authorization or token exchange."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "No proven exclusion of file, keyring, migration, fallback or replacement."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The build's Windows credential access, identity and target selection are unverified."
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "The process and authority responsible for renewing this grant are unverified."
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "The location and behavior of pinned refresh writeback are unverified."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "UNKNOWN",
+        "new_oauth_authorization_or_consent": "REQUIRED",
+        "refresh_or_token_exchange": "REQUIRED",
+        "persistent_token_writeback": "CONDITIONAL",
+        "shared_windows_credential_set": "UNKNOWN",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "NOT_REQUIRED_BY_MECHANISM"
+      },
+      "evidence_provenance": [
+        "login_device",
+        "auth_priority",
+        "enterprise_login",
+        "refresh",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "existing_subscription_compatibility",
+        "ordinary_credentials_untouched",
+        "persistent_credential_storage_untouched",
+        "windows_credential_store_untouched",
+        "refresh_ownership",
+        "refresh_persistence_destination",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "device_code",
+      "mechanism": "Device-code OAuth",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "PARTIAL",
+          "detail": "The same account can have the same plan through a new authorization flow."
+        },
+        "token_acquisition_source": {
+          "state": "DISPROVEN",
+          "detail": "The described sign-in requests a new authorization or token exchange."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "No proven exclusion of file, keyring, migration, fallback or replacement."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The build's Windows credential access, identity and target selection are unverified."
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "The process and authority responsible for renewing this grant are unverified."
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "The location and behavior of pinned refresh writeback are unverified."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "UNKNOWN",
+        "new_oauth_authorization_or_consent": "REQUIRED",
+        "refresh_or_token_exchange": "REQUIRED",
+        "persistent_token_writeback": "CONDITIONAL",
+        "shared_windows_credential_set": "UNKNOWN",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "NOT_REQUIRED_BY_MECHANISM"
+      },
+      "evidence_provenance": [
+        "login_device",
+        "auth_priority",
+        "binary_auth",
+        "refresh",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "existing_subscription_compatibility",
+        "ordinary_credentials_untouched",
+        "persistent_credential_storage_untouched",
+        "windows_credential_store_untouched",
+        "refresh_ownership",
+        "refresh_persistence_destination",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "api_key",
+      "mechanism": "Model-specific or environment xAI API-key authentication",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "DISPROVEN",
+          "detail": "The route uses an authorization distinct from the existing personal xAI OAuth grant."
+        },
+        "token_acquisition_source": {
+          "state": "DISPROVEN",
+          "detail": "A configured or environment API key independently authorizes API use."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "No proven exclusion of file, keyring, migration, fallback or replacement."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The build's Windows credential access, identity and target selection are unverified."
+        },
+        "refresh_ownership": {
+          "state": "DISPROVEN",
+          "detail": "This mechanism does not renew the ordinary personal OAuth grant."
+        },
+        "refresh_persistence_destination": {
+          "state": "DISPROVEN",
+          "detail": "This mechanism does not renew the ordinary personal OAuth grant."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "NOT_REQUIRED_BY_MECHANISM",
+        "new_oauth_authorization_or_consent": "NOT_REQUIRED_BY_MECHANISM",
+        "refresh_or_token_exchange": "NOT_REQUIRED_BY_MECHANISM",
+        "persistent_token_writeback": "CONDITIONAL",
+        "shared_windows_credential_set": "NOT_REQUIRED_BY_MECHANISM",
+        "provider_session_or_device_registration": "NOT_REQUIRED_BY_MECHANISM",
+        "new_account_or_billing_relationship": "CONDITIONAL"
+      },
+      "evidence_provenance": [
+        "auth_priority",
+        "binary_auth",
+        "enterprise_login",
+        "credential_storage",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "ordinary_credentials_untouched",
+        "persistent_credential_storage_untouched",
+        "windows_credential_store_untouched",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "external_provider",
+      "mechanism": "Configured external auth command",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "UNKNOWN",
+          "detail": "No verified source of the ordinary xAI subscription grant for an external command."
+        },
+        "token_acquisition_source": {
+          "state": "UNKNOWN",
+          "detail": "No supported isolated producer for the already-held grant was established."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "No proven exclusion of file, keyring, migration, fallback or replacement."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The build's Windows credential access, identity and target selection are unverified."
+        },
+        "refresh_ownership": {
+          "state": "PARTIAL",
+          "detail": "The current guide describes a helper for sign-in or refresh. Pinned delegation is unverified."
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "The location and behavior of pinned refresh writeback are unverified."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "UNKNOWN",
+        "new_oauth_authorization_or_consent": "CONDITIONAL",
+        "refresh_or_token_exchange": "CONDITIONAL",
+        "persistent_token_writeback": "UNKNOWN",
+        "shared_windows_credential_set": "CONDITIONAL",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "CONDITIONAL"
+      },
+      "evidence_provenance": [
+        "external_provider",
+        "mirror_external",
+        "mirror_profile_slot",
+        "memory_producer",
+        "refresh",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "existing_subscription_compatibility",
+        "token_acquisition_source",
+        "ordinary_credentials_untouched",
+        "persistent_credential_storage_untouched",
+        "windows_credential_store_untouched",
+        "refresh_ownership",
+        "refresh_persistence_destination",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "mcp_oauth",
+      "mechanism": "MCP server OAuth",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "DISPROVEN",
+          "detail": "The route uses an authorization distinct from the existing personal xAI OAuth grant."
+        },
+        "token_acquisition_source": {
+          "state": "DISPROVEN",
+          "detail": "MCP OAuth authorizes a tool service and does not supply the ordinary Grok grant."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "No proven exclusion of file, keyring, migration, fallback or replacement."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The build's Windows credential access, identity and target selection are unverified."
+        },
+        "refresh_ownership": {
+          "state": "DISPROVEN",
+          "detail": "This mechanism does not renew the ordinary personal OAuth grant."
+        },
+        "refresh_persistence_destination": {
+          "state": "DISPROVEN",
+          "detail": "This mechanism does not renew the ordinary personal OAuth grant."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "NOT_REQUIRED_BY_MECHANISM",
+        "new_oauth_authorization_or_consent": "CONDITIONAL",
+        "refresh_or_token_exchange": "CONDITIONAL",
+        "persistent_token_writeback": "CONDITIONAL",
+        "shared_windows_credential_set": "UNKNOWN",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "CONDITIONAL"
+      },
+      "evidence_provenance": [
+        "mcp_oauth",
+        "binary_state",
+        "credential_storage",
+        "refresh",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "ordinary_credentials_untouched",
+        "persistent_credential_storage_untouched",
+        "windows_credential_store_untouched",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "distinct_windows_logon",
+      "mechanism": "Genuinely distinct Windows logon principal",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "UNKNOWN",
+          "detail": "An independent Windows account has no established source for the existing xAI grant."
+        },
+        "token_acquisition_source": {
+          "state": "UNKNOWN",
+          "detail": "No supported isolated producer for the already-held grant was established."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "No proven exclusion of file, keyring, migration, fallback or replacement."
+        },
+        "windows_credential_store_untouched": {
+          "state": "PARTIAL",
+          "detail": "A distinct current logon can select a distinct Win32 credential set. Provider-wide isolation is unverified."
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "The process and authority responsible for renewing this grant are unverified."
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "The location and behavior of pinned refresh writeback are unverified."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "UNKNOWN",
+        "new_oauth_authorization_or_consent": "CONDITIONAL",
+        "refresh_or_token_exchange": "CONDITIONAL",
+        "persistent_token_writeback": "UNKNOWN",
+        "shared_windows_credential_set": "NOT_REQUIRED_BY_MECHANISM",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "NOT_REQUIRED_BY_MECHANISM"
+      },
+      "evidence_provenance": [
+        "wincred",
+        "dpapi",
+        "windows_process",
+        "separation",
+        "memory_producer",
+        "credential_storage",
+        "refresh",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "existing_subscription_compatibility",
+        "token_acquisition_source",
+        "ordinary_credentials_untouched",
+        "persistent_credential_storage_untouched",
+        "windows_credential_store_untouched",
+        "refresh_ownership",
+        "refresh_persistence_destination",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "linked_subscription",
+      "mechanism": "Official subscription account linking or unification",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "PARTIAL",
+          "detail": "Linked accounts may share entitlements under the current subscription program."
+        },
+        "token_acquisition_source": {
+          "state": "DISPROVEN",
+          "detail": "Account linking does not provide an isolated handoff of the ordinary Windows CLI grant."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "No proven exclusion of file, keyring, migration, fallback or replacement."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The build's Windows credential access, identity and target selection are unverified."
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "The process and authority responsible for renewing this grant are unverified."
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "The location and behavior of pinned refresh writeback are unverified."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "UNKNOWN",
+        "new_oauth_authorization_or_consent": "CONDITIONAL",
+        "refresh_or_token_exchange": "CONDITIONAL",
+        "persistent_token_writeback": "UNKNOWN",
+        "shared_windows_credential_set": "UNKNOWN",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "CONDITIONAL"
+      },
+      "evidence_provenance": [
+        "subscription_links",
+        "login_device",
+        "auth_priority",
+        "memory_producer",
+        "refresh",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "existing_subscription_compatibility",
+        "ordinary_credentials_untouched",
+        "persistent_credential_storage_untouched",
+        "windows_credential_store_untouched",
+        "refresh_ownership",
+        "refresh_persistence_destination",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    },
+    {
+      "id": "enterprise_or_workload",
+      "mechanism": "Enterprise OIDC, managed workload or cloud auth",
+      "findings": {
+        "existing_subscription_compatibility": {
+          "state": "DISPROVEN",
+          "detail": "The route uses an authorization distinct from the existing personal xAI OAuth grant."
+        },
+        "token_acquisition_source": {
+          "state": "DISPROVEN",
+          "detail": "Enterprise identity, broker or workload credential cannot stand in for the existing personal grant."
+        },
+        "ordinary_credentials_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The pinned application's ordinary credential access and side effects are unverified."
+        },
+        "persistent_credential_storage_untouched": {
+          "state": "UNKNOWN",
+          "detail": "No proven exclusion of file, keyring, migration, fallback or replacement."
+        },
+        "windows_credential_store_untouched": {
+          "state": "UNKNOWN",
+          "detail": "The build's Windows credential access, identity and target selection are unverified."
+        },
+        "refresh_ownership": {
+          "state": "UNKNOWN",
+          "detail": "The process and authority responsible for renewing this grant are unverified."
+        },
+        "refresh_persistence_destination": {
+          "state": "UNKNOWN",
+          "detail": "The location and behavior of pinned refresh writeback are unverified."
+        },
+        "provider_side_session_device_effects": {
+          "state": "UNKNOWN",
+          "detail": "No applicable vendor assurance of unchanged account, device, session or ordinary clients."
+        },
+        "configuration_and_tool_isolation": {
+          "state": "UNKNOWN",
+          "detail": "Effective policy, configuration sources, MCP OAuth and all built-in or inherited tools are unverified."
+        },
+        "worker_and_process_isolation": {
+          "state": "UNKNOWN",
+          "detail": "No complete pinned child, worker, job, leader or shared MCP lifecycle evidence."
+        },
+        "pinned_release_support": {
+          "state": "UNKNOWN",
+          "detail": "No version-matched contract establishes the complete route."
+        }
+      },
+      "route_conditions": {
+        "ordinary_credential_store_access": "UNKNOWN",
+        "new_oauth_authorization_or_consent": "CONDITIONAL",
+        "refresh_or_token_exchange": "CONDITIONAL",
+        "persistent_token_writeback": "UNKNOWN",
+        "shared_windows_credential_set": "UNKNOWN",
+        "provider_session_or_device_registration": "UNKNOWN",
+        "new_account_or_billing_relationship": "CONDITIONAL"
+      },
+      "evidence_provenance": [
+        "enterprise_login",
+        "auth_priority",
+        "external_provider",
+        "config_precedence",
+        "credential_storage",
+        "refresh",
+        "remote_effects",
+        "policy_tools",
+        "workers"
+      ],
+      "unresolved": [
+        "ordinary_credentials_untouched",
+        "persistent_credential_storage_untouched",
+        "windows_credential_store_untouched",
+        "refresh_ownership",
+        "refresh_persistence_destination",
+        "provider_side_session_device_effects",
+        "configuration_and_tool_isolation",
+        "worker_and_process_isolation",
+        "pinned_release_support"
+      ],
+      "eligible_for_future_proposal": false,
+      "decision": "NO-GO",
+      "director_approval": null
+    }
+  ]
+}
