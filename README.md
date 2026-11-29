@@ -35,6 +35,7 @@ The same `wpai.repo_health.v1` operation is available over MCP stdio as `2025-06
 | 1.8 | [Independent controller-failure witness](outputs/stage-1.8/handoff.md), [architecture](outputs/stage-1.8/architecture.md), [offline reproduction](work/benchmarks/stage-1.8/README.md) |
 | 1.9 | [Driver fallback after witness loss](outputs/stage-1.9/handoff.md), [architecture](outputs/stage-1.9/architecture.md), [offline reproduction](work/benchmarks/stage-1.9/README.md) |
 | 1.10 | [Independent witness recovery after driver loss](outputs/stage-1.10/handoff.md), [architecture](outputs/stage-1.10/architecture.md), [offline reproduction](work/benchmarks/stage-1.10/README.md) |
+| 1.11 | [Codex subscription handoff assessment](outputs/stage-1.11/handoff.md), [route matrix](outputs/stage-1.11/route-matrix.json), [offline reproduction](work/benchmarks/stage-1.11/README.md) |
 
 Stage 0C has an approved Claude Code exception. Stage 1 verified the twelve W1 fields against independent Git and GitHub reads across three repeatability trials. Follow the existing authorization limits for model-driven tests against private repository data.
 
