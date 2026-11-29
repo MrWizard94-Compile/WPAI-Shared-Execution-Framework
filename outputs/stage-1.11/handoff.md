@@ -18,7 +18,7 @@ The unresolved prerequisites are a supported source for already-held credentials
 | Governance | WPAI Constitution v6.24.0 at `0adf5ecee5f7f96ce3749944dc097a003731a6e9`. The frozen source and all 23 declared mirror files matched. |
 | Release provenance | The official `rust-v0.166.0` tag resolved to `6ff1e1ca3b30fc8b914720681fcf5fe62e95f856`. All pinned source locators were checked against the extracted public archive. [Pinned release](https://github.com/openai/codex/releases/tag/rust-v0.166.0) |
 | Offline verification | The claim checks, mutation tests and deterministic regeneration passed locally on Windows with Python 3.10 and 3.14. All 163 historical files matched byte-for-byte. [Reproduction](../../work/benchmarks/stage-1.11/README.md) · [Historical inventory](historical.sha256) · [Manifest](manifest.sha256) |
-| Hosted implementation workflow | Pending exact implementation SHA verification. |
+| Hosted implementation workflow | PASS. The `Windows tests` push to `main` at `ed4eba257633d69a8693b9024cb4ed55d0a51022` concluded `success`. Python 3.10.11 and 3.14.3 each passed all 13 verification steps, including Stage 1.11. [Run 46213380484](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46213380484) |
 | Hosted closeout workflow | The separate closeout commit requires its own exact-SHA verification. |
 
 `authorized_now`, `provider_processes_started`, `live_provider_sessions`, `provider_api_calls` and `account_or_config_changes` are all `0`. This was a static review of public material and frozen repository evidence.
