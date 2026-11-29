@@ -1,0 +1,815 @@
+{
+  "schema_version": 1,
+  "project_baseline": "114e36c956ba9218e425fb267b9681ecfaa89813",
+  "provider": "Google Antigravity CLI",
+  "version": "1.5.18",
+  "platform": "windows-x64",
+  "artifact": {
+    "installer_executable": "agy.exe",
+    "updater_manifest": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/windows_amd64.json",
+    "recorded_manifest_sha512": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6",
+    "official_release": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.18",
+    "release_revision": "81cbba094c9c075ec930a5e6ee2cd6c958d2f952",
+    "asset_metadata": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/794515569",
+    "zip_url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.18/agy_cli_windows_x64.zip",
+    "zip_sha256": "3f705965ba256add649a68be8834f73185034bdf206a457255b8a3d3c0497cac",
+    "zip_bytes": 85458447,
+    "member": "antigravity.exe",
+    "member_sha512": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6",
+    "member_bytes": 245461240,
+    "method": "Official ZIP SHA-256 checked before reading the single member into memory with Python zipfile. Member SHA-512 pinned before PE and bounded ASCII marker inspection. No executable was extracted to disk or run.",
+    "observed_manifest_version": "1.5.19",
+    "observed_manifest_sha512": "122ce5ed90a0f0ec8a87fd3383e167ba4ab39afeb40ed8a302393f5da74c62883d915efa9fe8071eb2f00b37a1384354225b230ff345fac8d9d5bf70983ce1b8"
+  },
+  "binary_observations": {
+    "machine": "0x8664",
+    "machine_file_offset": 124,
+    "marker_section": ".rdata",
+    "markers": {
+      "binary_wincred": [
+        {
+          "literal": "CredReadW",
+          "first_file_offset": 74575188,
+          "count_in_rdata": 1
+        },
+        {
+          "literal": "CredWriteW",
+          "first_file_offset": 74681962,
+          "count_in_rdata": 1
+        },
+        {
+          "literal": "CredDeleteW",
+          "first_file_offset": 74795441,
+          "count_in_rdata": 1
+        },
+        {
+          "literal": "CredEnumerateW",
+          "first_file_offset": 75114815,
+          "count_in_rdata": 1
+        },
+        {
+          "literal": "CredFree",
+          "first_file_offset": 74475094,
+          "count_in_rdata": 1
+        },
+        {
+          "literal": "CryptProtectData",
+          "first_file_offset": 75290602,
+          "count_in_rdata": 1
+        },
+        {
+          "literal": "CryptUnprotectData",
+          "first_file_offset": 75456317,
+          "count_in_rdata": 1
+        }
+      ],
+      "binary_cli": [
+        {
+          "literal": "app-data-dir",
+          "first_file_offset": 74898523,
+          "count_in_rdata": 1
+        },
+        {
+          "literal": "log-file",
+          "first_file_offset": 74466470,
+          "count_in_rdata": 3
+        },
+        {
+          "literal": "process-per-session",
+          "first_file_offset": 75526319,
+          "count_in_rdata": 1
+        },
+        {
+          "literal": "include-default-customizations",
+          "first_file_offset": 76221826,
+          "count_in_rdata": 3
+        }
+      ],
+      "binary_paths": [
+        {
+          "literal": "mcp_config.json",
+          "first_file_offset": 75194619,
+          "count_in_rdata": 35
+        },
+        {
+          "literal": "settings.json",
+          "first_file_offset": 75002917,
+          "count_in_rdata": 47
+        },
+        {
+          "literal": "antigravity-cli-auto-updater",
+          "first_file_offset": 77154822,
+          "count_in_rdata": 1
+        }
+      ],
+      "binary_auth_inputs": [
+        {
+          "literal": "AGY_ADC_AUTH",
+          "first_file_offset": 74898355,
+          "count_in_rdata": 14
+        },
+        {
+          "literal": "GEMINI_API_KEY",
+          "first_file_offset": 75102075,
+          "count_in_rdata": 26
+        },
+        {
+          "literal": "refresh_token",
+          "first_file_offset": 75003190,
+          "count_in_rdata": 31
+        }
+      ]
+    },
+    "named_normal_credential_imports": []
+  },
+  "claims": [
+    {
+      "id": "historic_identity",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "path": "outputs/stage-1.5/route-matrix.json",
+        "revision": "114e36c956ba9218e425fb267b9681ecfaa89813",
+        "line_start": 235,
+        "line_end": 247,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/114e36c956ba9218e425fb267b9681ecfaa89813/outputs/stage-1.5/route-matrix.json#L235-L247",
+        "file_sha256": "7be11e1c7aafcf3e89e1069e2598639fbacb6b3ffbb66db8c4a1607c1c5176a4",
+        "line_count": 675
+      },
+      "statement": "The frozen route matrix records the updater manifest-bound 1.5.18 Windows x64 executable digest and installed executable name.",
+      "limitation": "The digest identifies a payload and supplies no account or storage semantics."
+    },
+    {
+      "id": "historic_spawn",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "path": "work/benchmarks/stage-1.2/agent_trials.py",
+        "revision": "114e36c956ba9218e425fb267b9681ecfaa89813",
+        "line_start": 63,
+        "line_end": 74,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/114e36c956ba9218e425fb267b9681ecfaa89813/work/benchmarks/stage-1.2/agent_trials.py#L63-L74",
+        "file_sha256": "5ebece4a3a7c077936d0f86e5fd82483c3c7e8b676b9cb0a79ad5fff244a4bb8",
+        "line_count": 567
+      },
+      "statement": "Python directly launched and captured an ACP root using separate stdin, stdout and stderr handles.",
+      "limitation": "This code records the direct child only and supplies no descendant or Windows token observation."
+    },
+    {
+      "id": "historic_environment",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "path": "work/benchmarks/stage-1.2/agent_trials.py",
+        "revision": "114e36c956ba9218e425fb267b9681ecfaa89813",
+        "line_start": 34,
+        "line_end": 50,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/114e36c956ba9218e425fb267b9681ecfaa89813/work/benchmarks/stage-1.2/agent_trials.py#L34-L50",
+        "file_sha256": "5ebece4a3a7c077936d0f86e5fd82483c3c7e8b676b9cb0a79ad5fff244a4bb8",
+        "line_count": 567
+      },
+      "statement": "The historical driver allowed selected environment names including the Windows profile and application-data roots and redirected TEMP and TMP to the trial directory.",
+      "limitation": "Changing temporary paths and limiting the environment inherited by the ACP root did not change the Windows user identity. No actual environment values were reviewed now."
+    },
+    {
+      "id": "historic_selectors",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "path": "work/benchmarks/stage-1.2/agent_trials.py",
+        "revision": "114e36c956ba9218e425fb267b9681ecfaa89813",
+        "line_start": 242,
+        "line_end": 265,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/114e36c956ba9218e425fb267b9681ecfaa89813/work/benchmarks/stage-1.2/agent_trials.py#L242-L265",
+        "file_sha256": "5ebece4a3a7c077936d0f86e5fd82483c3c7e8b676b9cb0a79ad5fff244a4bb8",
+        "line_count": 567
+      },
+      "statement": "The archived invocation used one fresh relative data name under .gemini, one disposable ACP log destination, and a flag to exclude default customizations. It checked a bounded list of ordinary settings for pre-existing registrations and grants.",
+      "limitation": "The driver itself read those selected ordinary preferences in the historical run. It did not trace provider reads, all configuration sources or credential behavior."
+    },
+    {
+      "id": "historic_session",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "path": "work/benchmarks/stage-1.2/agent_trials.py",
+        "revision": "114e36c956ba9218e425fb267b9681ecfaa89813",
+        "line_start": 340,
+        "line_end": 371,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/114e36c956ba9218e425fb267b9681ecfaa89813/work/benchmarks/stage-1.2/agent_trials.py#L340-L371",
+        "file_sha256": "5ebece4a3a7c077936d0f86e5fd82483c3c7e8b676b9cb0a79ad5fff244a4bb8",
+        "line_count": 567
+      },
+      "statement": "One ACP initialize and session/new exchanged stdio records. The driver registered one session-scoped local Python MCP fixture with no explicit environment overrides and recorded existing Google sign-in.",
+      "limitation": "The archive identifies the benchmark route used. It does not attest runtime lookup source, worker identity, environment filtering, MCP parentage or a separate store."
+    },
+    {
+      "id": "historic_shutdown",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "path": "work/benchmarks/stage-1.2/agent_trials.py",
+        "revision": "114e36c956ba9218e425fb267b9681ecfaa89813",
+        "line_start": 110,
+        "line_end": 124,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/114e36c956ba9218e425fb267b9681ecfaa89813/work/benchmarks/stage-1.2/agent_trials.py#L110-L124",
+        "file_sha256": "5ebece4a3a7c077936d0f86e5fd82483c3c7e8b676b9cb0a79ad5fff244a4bb8",
+        "line_count": 567
+      },
+      "statement": "The driver closes the direct child's input, waits for exit and kills that child on timeout.",
+      "limitation": "It did not inventory children, Job membership, any leader or service, any process after exit, effective auth or transport ownership within the provider."
+    },
+    {
+      "id": "historic_decision",
+      "classification": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "path": "outputs/stage-1.7/future-preflight-decisions.md",
+        "revision": "114e36c956ba9218e425fb267b9681ecfaa89813",
+        "line_start": 16,
+        "line_end": 24,
+        "url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/blob/114e36c956ba9218e425fb267b9681ecfaa89813/outputs/stage-1.7/future-preflight-decisions.md#L16-L24",
+        "file_sha256": "9007402999f746d9222f625e25c7683e7e8daa306af0a8d081232b8d6adf71de",
+        "line_count": 38
+      },
+      "statement": "The accepted assessment held Antigravity at UNKNOWN with no live preflight.",
+      "limitation": "Static improvements to artifact provenance leave the account-isolation disposition in place."
+    },
+    {
+      "id": "pinned_release_notes",
+      "classification": "VERSION_MATCHED_OFFICIAL_DOC",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "url": "https://github.com/google-antigravity/antigravity-cli/blob/81cbba094c9c075ec930a5e6ee2cd6c958d2f952/CHANGELOG.md#L7-L14",
+        "path": "CHANGELOG.md",
+        "revision": "81cbba094c9c075ec930a5e6ee2cd6c958d2f952",
+        "line_start": 7,
+        "line_end": 14,
+        "file_sha256": "17df432719850ecdb057d77e0aa4ef665ae962f9cbc1733dd5e3bd805e281c7e",
+        "line_count": 1527
+      },
+      "statement": "The exact release notes describe fixes involving plugin loading across Windows drives and file URI permission checks.",
+      "limitation": "These are documented fixes in the release, not audited implementation or a guarantee of isolated policy, tool or auth state."
+    },
+    {
+      "id": "adjacent_refresh_notes",
+      "classification": "OFFICIAL_DOC_OTHER_RELEASE",
+      "applicable_version": "1.5.17",
+      "locator": {
+        "url": "https://github.com/google-antigravity/antigravity-cli/blob/81cbba094c9c075ec930a5e6ee2cd6c958d2f952/CHANGELOG.md#L16-L29",
+        "section": "1.5.17 release notes retained in the 1.5.18 public tag",
+        "path": "CHANGELOG.md",
+        "revision": "81cbba094c9c075ec930a5e6ee2cd6c958d2f952",
+        "line_start": 16,
+        "line_end": 29,
+        "file_sha256": "17df432719850ecdb057d77e0aa4ef665ae962f9cbc1733dd5e3bd805e281c7e",
+        "line_count": 1527
+      },
+      "statement": "The preceding release notes describe proactive Google OAuth access-token refresh and retry before streaming, and a distinct remote MCP OAuth change.",
+      "limitation": "The earlier note is context. It neither identifies the 1.5.18 auth owner, trigger for the archived route, persistence destination, nor provider-side effects."
+    },
+    {
+      "id": "official_tag_tree",
+      "classification": "VERSION_MATCHED_RELEASE_METADATA",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "url": "https://api.github.com/repos/google-antigravity/antigravity-cli/git/trees/81cbba094c9c075ec930a5e6ee2cd6c958d2f952?recursive=1",
+        "revision": "81cbba094c9c075ec930a5e6ee2cd6c958d2f952",
+        "section": "Complete public tag tree, 22 entries"
+      },
+      "statement": "The exact official public tag tree has release notes, README, templates and examples. The release provides an official ZIP with a reported archive digest.",
+      "limitation": "The public tag and its generated source archives do not contain the CLI implementation. No source-to-binary mapping or version-matched auth implementation was located."
+    },
+    {
+      "id": "rolling_manifest",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/windows_amd64.json",
+        "section": "Windows x64 manifest response on inspection",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "The current updater manifest pointed to 1.5.19 and a digest different from the archived executable.",
+      "limitation": "The current manifest is mutable. The official 1.5.18 ZIP and recorded member SHA-512 establish the frozen identity independently."
+    },
+    {
+      "id": "binary_identity",
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.18/agy_cli_windows_x64.zip",
+        "artifact_sha512": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6",
+        "member": "antigravity.exe",
+        "section": "ZIP member plus COFF Machine field at file offset 0x7c"
+      },
+      "statement": "The single archive member is a PE executable for AMD64. Its SHA-512 equals the archived manifest-derived digest byte-for-byte. The ZIP also matches the official release asset SHA-256.",
+      "limitation": "Version attribution uses the official asset and archived digest. Identity proves neither storage behavior nor correspondence to a public implementation."
+    },
+    {
+      "id": "binary_wincred",
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.18/agy_cli_windows_x64.zip",
+        "artifact_sha512": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6",
+        "member": "antigravity.exe",
+        "section": "ASCII marker locations in .rdata and normal PE import directory"
+      },
+      "statement": "Credential Manager and DPAPI API name bytes are present in the verified executable. The listed names are literal markers and were not found as named imports in the normal PE import table.",
+      "limitation": "These are not call sites. No wrapper dispatch, dynamic resolution, provider call coverage, target string, Type, Persist, logon token or writeback is established."
+    },
+    {
+      "id": "binary_cli",
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.18/agy_cli_windows_x64.zip",
+        "artifact_sha512": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6",
+        "member": "antigravity.exe",
+        "section": "ASCII markers for app-data-dir, log-file, process-per-session and include-default-customizations in .rdata"
+      },
+      "statement": "The verified executable contains relevant path, worker and customization flag spellings.",
+      "limitation": "Presence does not prove flag registration, default values, behavior, process topology or any auth-state relocation."
+    },
+    {
+      "id": "binary_paths",
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.18/agy_cli_windows_x64.zip",
+        "artifact_sha512": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6",
+        "member": "antigravity.exe",
+        "section": "ASCII markers for mcp_config.json, settings.json and updater service name in .rdata"
+      },
+      "statement": "The verified executable contains settings, MCP config and updater vocabulary.",
+      "limitation": "These literals prove neither absolute paths, precedence or file opening nor updater behavior."
+    },
+    {
+      "id": "binary_auth_inputs",
+      "classification": "VERSION_MATCHED_STATIC_BINARY",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.18/agy_cli_windows_x64.zip",
+        "artifact_sha512": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6",
+        "member": "antigravity.exe",
+        "section": "ASCII markers for AGY_ADC_AUTH, GEMINI_API_KEY and refresh_token in .rdata"
+      },
+      "statement": "The executable contains these authentication-related literals.",
+      "limitation": "No precedence, support, branch reachability, linked auth library version or token acquisition and writeback can be derived merely from literal presence."
+    },
+    {
+      "id": "unified_auth",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/install/",
+        "section": "Authenticate overview and unified sign-in across IDE extensions",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Google documents unified authentication and shared credentials across local App, CLI, IDE extensions and SDK.",
+      "limitation": "It does not identify the old release's storage target, cross-surface transport, or isolated reuse of a token already held in another process."
+    },
+    {
+      "id": "silent_keyring",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/install/",
+        "section": "Antigravity CLI / Local silent keyring sign-in",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current CLI tries the OS native keyring, including Windows Credential Manager, and can silently authenticate with a valid token profile.",
+      "limitation": "No 1.5.18 target, logging-in principal, fallback order, file or memory producer, migration or refresh destination is specified."
+    },
+    {
+      "id": "logout",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/install/",
+        "section": "Managing your session (logging out)",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "The current docs describe local credential/cache cleanup on session termination and purging saved OS keyring profiles when disconnecting explicitly.",
+      "limitation": "This describes current local behavior, not 1.5.18 cleanup coverage, affected entries, ordinary clients or provider-side revocation."
+    },
+    {
+      "id": "personal_login",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/install/",
+        "section": "Personal Google Account and Remote SSH OAuth flow",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Personal Google Account sign-in serves Google AI plans. Remote SSH uses a manual browser authorization and returned code instead of relying on GUI startup on the SSH machine.",
+      "limitation": "An existing browser session does not prove grant reuse. Issuance, consent reuse, registration, refresh and storage on 1.5.18 are unresolved."
+    },
+    {
+      "id": "api_key",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/install/",
+        "section": "Using a Gemini API key and auth.type",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "The current Gemini API-key mode targets the Gemini API independently of the signed-in Google account session and requires provider selection and a key.",
+      "limitation": "Different entitlement and possible usage billing. Current docs do not establish complete 1.5.18 startup or tool isolation."
+    },
+    {
+      "id": "adc",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/install/",
+        "section": "Antigravity CLI / Application Default Credentials and Programmatic authentication",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current ADC and SDK routes authenticate using Cloud credentials. SDK also documents separate Gemini API-key and local-model modes.",
+      "limitation": "None establishes a supported host-provided personal subscription handoff in the pinned CLI."
+    },
+    {
+      "id": "adc_precedence",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://docs.cloud.google.com/docs/authentication/application-default-credentials",
+        "section": "Search order",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Google Cloud documents ADC search through the configured credential file, the well-known local ADC file and attached service identity from metadata.",
+      "limitation": "This is the general Cloud contract, not proof of the pinned binary's chosen loader, refresh, persistence or policy."
+    },
+    {
+      "id": "enterprise",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/install/",
+        "section": "Gemini Enterprise and Google Cloud Account",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Business sign-in uses enterprise SSO or Cloud identity. A license tied to a Cloud project or Cloud pay-as-you-go is distinct from a personal Google AI plan.",
+      "limitation": "An organization or Cloud project may already exist. Its entitlements do not transfer the ordinary personal subscription authorization."
+    },
+    {
+      "id": "acp_cache",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/ide/extensions/acp/",
+        "section": "Before you begin and Authentication",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "The current editor ACP child reuses cached CLI credentials. The guide also describes explicit login if no credentials are available.",
+      "limitation": "Cache implementation, process identity, path and restart/refresh effects for the archived release remain unresolved."
+    },
+    {
+      "id": "acp_workers",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/ide/extensions/acp/",
+        "section": "Advanced options and Authentication",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current docs describe a process-per-session worker, required for HTTP MCP configured by an editor, a separate ACP log destination, and optional terminal-code sign-in.",
+      "limitation": "Neither process separation nor presence of flag strings proves a changed Windows account, independent lifecycle guarantees, or that the historical stdio session used a distinct worker."
+    },
+    {
+      "id": "settings",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/settings",
+        "section": "CLI preferences / Other configuration files / How the CLI reads and saves settings.json",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current CLI preferences and keybindings have CLI-specific locations. Global .gemini/config and workspace .agents provide MCP, hooks and plugins. Supported settings have startup and runtime precedence. Startup can rewrite preferences and a running duplicate MCP server can retain its name.",
+      "limitation": "The exact 1.5.18 merge order, workspace trust, sources read, backup or rewrite paths and scope of the historical selector are not established."
+    },
+    {
+      "id": "mcp",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/mcp?tab=cli",
+        "section": "Antigravity CLI, MCP configuration, tool loading and OAuth",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current CLI documents local stdio and streamable HTTP. Global and workspace config and enabled plugins can register servers. Local child overrides, remote headers, ADC and remote OAuth are distinct inputs. Tool schema caches can live under app-data.",
+      "limitation": "No proof of exact 1.5.18 MCP token store or refresh persistence, child environment filtering, resolved tool roster or independent descendant ownership."
+    },
+    {
+      "id": "hooks",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/hooks",
+        "section": "Common hook fields and lifecycle events",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current hooks expose an app-data-rooted transcript and artifact path. Hooks can run at session or tool boundaries. The stop payload distinguishes idle from unfinished background work.",
+      "limitation": "This is neither an inventory of all account and log writes nor a historical worker shutdown guarantee."
+    },
+    {
+      "id": "plugins",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/plugins?tab=cli",
+        "section": "Plugin scope, CLI management and imports",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current plugin docs describe global and workspace roots, shared customizations and import of supported extensions from other clients.",
+      "limitation": "This does not establish what the archived flags exclude, managed rules, implicit imports, tool origins or any pinned OAuth storage."
+    },
+    {
+      "id": "permission_policy",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/agent-permissions",
+        "section": "Permission rules and scope",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current permissions include global policy and controls for tool and workspace access. Administration is a separate requirement from the session's tool selection.",
+      "limitation": "The exact 1.5.18 policy sources, enforcement order, system or cloud merge, trust store and inherited approvals are unverified."
+    },
+    {
+      "id": "managed_changelog",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/changelog/",
+        "section": "Rolling CLI and editor release history",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "The release index documents admin-control, tool, MCP and worker changes across multiple releases and recognizes a separate editor ACP surface.",
+      "limitation": "Earlier and newer release entries and the distinct ACP program cannot establish the 1.5.18 Windows CLI's exact policy and process graph."
+    },
+    {
+      "id": "state_history",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/cli-reference?hl=en",
+        "section": "Conversations and settings",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Current docs describe conversation resume and settings for persisted prompt history.",
+      "limitation": "The exact archives, memories, DB paths, caches, ownership and selector coverage are unverified for 1.5.18."
+    },
+    {
+      "id": "release_index",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/releases",
+        "section": "Antigravity App, CLI and IDE release surfaces",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "The rolling vendor releases page separates distributions and documents current update considerations for previous releases.",
+      "limitation": "It does not document the pinned Windows updater's triggers, privileges, cache, file targets, helpers or lifecycle."
+    },
+    {
+      "id": "wincred_read",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credreadw",
+        "section": "Description and TargetName / Type",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Windows reads a named typed credential from the set associated with the logon session of the current token.",
+      "limitation": "This is the Windows API contract. It does not name an Antigravity credential or establish which token or API its code uses."
+    },
+    {
+      "id": "wincred_record",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/wincred/ns-wincred-credentialw",
+        "section": "TargetName, Type and Persist",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Windows uses target name and type within the selected set. Persistence choices include session, local machine and enterprise.",
+      "limitation": "Application, user/account identifier, installation and directory may affect an app's naming only if its implementation makes them inputs. The pinned target, Type and Persist remain unknown."
+    },
+    {
+      "id": "wincred_write",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credwritew",
+        "section": "Description",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "The Windows API can create or replace credentials in the current token's logon credential set.",
+      "limitation": "It gives no evidence that Antigravity writes, rotates or migrates a particular entry."
+    },
+    {
+      "id": "wincred_delete",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-creddeletew",
+        "section": "Description",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Windows can delete a named typed credential from the current token's logon credential set.",
+      "limitation": "It supplies no evidence of what Antigravity clears or whether it separately calls a provider to revoke a grant."
+    },
+    {
+      "id": "win_process",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw",
+        "section": "Description and environment block",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Ordinary process creation uses the caller's security context and supports a distinct environment block.",
+      "limitation": "A changed working directory, environment, PID or app-data value does not itself create a new Windows credential principal."
+    },
+    {
+      "id": "google_oauth",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://developers.google.com/identity/protocols/oauth2",
+        "section": "Refresh token expiration and basic steps",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "General Google OAuth guidance separates authorization from access-token renewal and describes refresh-token expiration and credential limits.",
+      "limitation": "It does not give a pinned Antigravity guarantee of unchanged sessions, account records, devices, refresh grants or other clients."
+    },
+    {
+      "id": "directory_boundary",
+      "classification": "INFERENCE",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "claim_ids": [
+          "historic_selectors",
+          "historic_spawn",
+          "wincred_read",
+          "win_process"
+        ],
+        "section": "Assessment of linked evidence"
+      },
+      "statement": "A new directory and standard child launch alone cannot establish a new Windows logon credential set. A distinct credential target, if used, would still be an entry in its selected set.",
+      "limitation": "The exact Windows path, target or explicit account boundary of a provider worker remains unknown."
+    },
+    {
+      "id": "different_billing",
+      "classification": "INFERENCE",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "claim_ids": [
+          "api_key",
+          "adc",
+          "adc_precedence",
+          "enterprise"
+        ],
+        "section": "Assessment of linked evidence"
+      },
+      "statement": "Gemini API, ADC, enterprise OAuth and Cloud project entitlements are separate authorizations from the already-signed-in personal Google AI subscription.",
+      "limitation": "No operation or billing relationship was created."
+    },
+    {
+      "id": "namespace",
+      "classification": "UNKNOWN",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "claim_ids": [
+          "binary_wincred",
+          "silent_keyring",
+          "wincred_record",
+          "official_tag_tree"
+        ],
+        "section": "Unresolved after static review"
+      },
+      "statement": "No exact target naming rule, account/installation/app-data scope, persistence type, lookup/writes/deletion order, migration or fallback was established.",
+      "limitation": "OS API references and current cross-surface documentation do not show how this release passes arguments to the keyring."
+    },
+    {
+      "id": "token_producer",
+      "classification": "UNKNOWN",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "claim_ids": [
+          "historic_session",
+          "binary_auth_inputs",
+          "unified_auth",
+          "acp_cache",
+          "official_tag_tree"
+        ],
+        "section": "Unresolved after static review"
+      },
+      "statement": "No supported memory-only producer or safe cross-process source for the existing grant was established. The startup token profile resolution, caches and valid saved-profile load are unverified on 1.5.18.",
+      "limitation": "Current shared credentials and cached ACP behavior have no proven version-matched mechanism or independently owned token."
+    },
+    {
+      "id": "refresh",
+      "classification": "UNKNOWN",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "claim_ids": [
+          "binary_auth_inputs",
+          "adjacent_refresh_notes",
+          "silent_keyring",
+          "namespace",
+          "token_producer"
+        ],
+        "section": "Unresolved after static review"
+      },
+      "statement": "Refresh trigger, authority, token rotation, lock or race behavior, caller process and exact persistence or writeback destination remain unverified for the pinned routes.",
+      "limitation": "Neither the prior release's notes nor current login guidance identifies writeback to an ordinary entry, fresh directory, file, alternate keyring entry or memory."
+    },
+    {
+      "id": "workers",
+      "classification": "UNKNOWN",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "claim_ids": [
+          "historic_spawn",
+          "historic_shutdown",
+          "binary_cli",
+          "acp_workers",
+          "win_process"
+        ],
+        "section": "Unresolved after static review"
+      },
+      "statement": "The historical ACP root is known. Worker spawning or reuse, shared leader or service, worker account and keyring, MCP process ownership and descendants after close or killed root are unknown.",
+      "limitation": "One logical ACP session and one MCP registration do not establish child identities, no retained tokens or tools, or independent job containment."
+    },
+    {
+      "id": "effective_tools",
+      "classification": "UNKNOWN",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "claim_ids": [
+          "historic_selectors",
+          "historic_environment",
+          "binary_paths",
+          "settings",
+          "mcp",
+          "plugins",
+          "permission_policy",
+          "managed_changelog",
+          "hooks"
+        ],
+        "section": "Unresolved after static review"
+      },
+      "statement": "The full pinned config and policy merge, workspace trust, imported and built-in tools, MCP credential handling and child environment are unverified.",
+      "limitation": "Four historical settings paths and one fixture do not independently attest ordinary reads or actual loaded sources."
+    },
+    {
+      "id": "state_and_updates",
+      "classification": "UNKNOWN",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "claim_ids": [
+          "historic_selectors",
+          "binary_paths",
+          "release_index",
+          "state_history",
+          "hooks"
+        ],
+        "section": "Unresolved after static review"
+      },
+      "statement": "Pinned history, memory, logs, cache, DB, artifact and updater state outside the selected roots or held by other processes was not established.",
+      "limitation": "A disposable ACP log and removed trial directory do not measure all writes or prove startup/shutdown account nonmutation."
+    },
+    {
+      "id": "vendor_effects",
+      "classification": "UNKNOWN",
+      "applicable_version": "1.5.18",
+      "locator": {
+        "claim_ids": [
+          "unified_auth",
+          "logout",
+          "personal_login",
+          "google_oauth",
+          "refresh"
+        ],
+        "section": "Unresolved after static review"
+      },
+      "statement": "No applicable vendor statement establishes unchanged provider-side account, device, session and ordinary-client states for 1.5.18 use, refresh, new login, logout, cross-surface or worker reuse.",
+      "limitation": "Local API, file and process boundaries cannot establish remote side effects."
+    },
+    {
+      "id": "remote_surfaces",
+      "classification": "OFFICIAL_DOC_CURRENT_ONLY",
+      "applicable_version": "rolling",
+      "locator": {
+        "url": "https://antigravity.google/docs/remote-agents/",
+        "section": "Remote Agents and Remote Control",
+        "accessed_on": "2026-11-29"
+      },
+      "statement": "Remote Control attaches to existing local instances. Remote Agents execute in a Google-managed environment and have personal-plan eligibility restrictions.",
+      "limitation": "The controlled instance and the cloud execution surface are not newly isolated local Windows CLI instances. This guide proves no pinned sign-in, registration or handoff guarantee."
+    }
+  ]
+}

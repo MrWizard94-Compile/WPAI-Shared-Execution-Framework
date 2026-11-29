@@ -1,0 +1,10 @@
+7149a4d603041724f555b6223d87679dfc40d06c69b9efcde1ff5df5a3cf13a6  outputs/stage-1.12/architecture.md
+f258d5240727dc526ecfa0526ee5ef3c7926cca501bc73a72e4f6eea5c61f8c6  outputs/stage-1.12/handoff.md
+9ad99077978f871db047213bc00e37eec85bf997b2dff7615cef8b9c315673ad  outputs/stage-1.12/historical.sha256
+35fd668a0645f581e3b96c17959856920ba25115aa146e0f749ce7d1db980831  outputs/stage-1.12/route-matrix.json
+f03c2c610d96686e788c60fb0d7bdd48a648a4b9cec0f0b08a9e41cf6d789976  outputs/stage-1.12/source-ledger.json
+ca77bd1833e87c990f0b2c5a27be31943f69e0d6ef3ada44cb2a66f335dced0e  work/benchmarks/stage-1.12/README.md
+61507b898b9dc3c5eb394ff72a940292eb8f565db0ad0cc21a7d23e397968480  work/benchmarks/stage-1.12/inspect_package.py
+8a0d56d4a48a8c85f4b65dc8281c0679c67b03eeea881713368c2da929d155ff  work/benchmarks/stage-1.12/public_evidence.py
+78bbd84ddd062a3a9875d4986d3d7eb042e27ca4a6207e9fda627f8c0dd225d2  work/benchmarks/stage-1.12/routes.py
+d02dec964055bc67a06807a59edf4cf9423c9618dfd09bf7a59ec8567f72107d  work/benchmarks/stage-1.12/tests/test_public_evidence.py

@@ -1,0 +1,16 @@
+# Stage 1.12 Antigravity Windows account-state isolation
+
+**NO-GO.** The official Antigravity CLI 1.5.18 Windows x64 executable matches the historical installer-manifest SHA-512. Exact implementation for credential targeting, acquisition, refresh writeback, policy and workers was not available in the public release tree. Static observations and current product guidance leave account-state isolation `UNKNOWN`. [Architecture](architecture.md) · [Source ledger](source-ledger.json) · [Route matrix](route-matrix.json)
+
+| Check | Result |
+|---|---|
+| Frozen baseline | Project `114e36c956ba9218e425fb267b9681ecfaa89813`. WPAI Constitution v6.24.0 at `0adf5ecee5f7f96ce3749944dc097a003731a6e9`. The earlier closeout passed both Windows jobs. [Stage 1.11.1 run](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46215843890) |
+| Exact release | Official tag `1.5.18` at `81cbba094c9c075ec930a5e6ee2cd6c958d2f952`. The Windows ZIP SHA-256 is `3f705965ba256add649a68be8834f73185034bdf206a457255b8a3d3c0497cac`. [Official assets](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.18) |
+| Archived executable identity | ZIP member `antigravity.exe`, historically installed as `agy.exe`, has SHA-512 `53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6`. The rolling manifest returned 1.5.19. [Installer manifest](https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/windows_amd64.json) |
+| Exact static evidence | Verified AMD64 PE and selected credential API, setting, updater and worker literals. These observations do not establish calls, credential namespace, policy, token movement or process lifetime. The package was read in memory and no contents were executed. |
+| Current-only evidence | Google describes shared local authentication, silent keyring sign-in, cleanup and cached ACP auth. The build's corresponding behavior, refresh and provider-side nonmutation remain unverified. [Authentication](https://antigravity.google/docs/install/) · [ACP](https://antigravity.google/docs/ide/extensions/acp/) |
+| Offline verification | 15 routes, 50 claims, 173 byte-identical protected paths and deterministic route and manifest reproduction. Includes all 163 originally protected files and the ten later Stage 1.11 files. [Verification instructions](../../work/benchmarks/stage-1.12/README.md) · [Historical inventory](historical.sha256) · [Manifest](manifest.sha256) |
+
+The archived ACP driver launched one direct child and registered one stdio MCP fixture using a disposable log and relative app-data name. Those selectors do not establish an independent Windows credential set or show the complete policy, tool and worker state. Browser, ACP or terminal-code sign-in requests new authorization. API keys, ADC and enterprise identity use other authorizations. Existing-subscription token acquisition, refresh ownership and persistence, and account/device/session effects remain unresolved.
+
+`authorized_now`, `provider_processes_started`, `live_provider_sessions`, `provider_api_calls` and `account_or_config_changes` are all `0`. No route is eligible for a future proposal. The accepted Stage 1.7 matrix and earlier evidence are preserved.
