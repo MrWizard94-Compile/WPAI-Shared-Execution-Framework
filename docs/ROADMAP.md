@@ -1,16 +1,24 @@
 # WPAI Shared Execution Framework — End-to-End Development Roadmap
 
 **Document status:** Active development roadmap  
-**Revision:** 1.0  
+**Revision:** 1.1  
 **Assessment date:** November 29, 2026  
 **Repository:** MrWizard94-Compile/WPAI-Shared-Execution-Framework  
-**Baseline branch and commit:** main / a4ed508a6303cded3973e3d9cc250d9bf6c8eaff  
-**Canonical WPAI Constitution:** v6.24.0 / 0adf5ecee5f7f96ce3749944dc097a003731a6e9  
+**Revision 1.1 source baseline:** main / 6e4593fd0517b1c6ed7711598f19f390dc2b3c59  
+**Original implementation baseline:** a4ed508a6303cded3973e3d9cc250d9bf6c8eaff  
+**Canonical WPAI Constitution at this assessment:** v6.25.0 / 8c5c2f48f0344f5e2dbbde265624704e4f891cc4  
 **CGP architecture reference:** main / 35e061114be9b45c0615c0597e56f90aeea8d925
 
 This document is the end-to-end plan for moving SEF from a bounded single-operation prototype to a reusable, provider-neutral, controlled execution framework. It records the verified starting point, target architecture, CGP-informed design principles, implementation order, prerequisites, deliverables, tests, exit gates, risks, and future capabilities that remain separately gated.
 
-This roadmap is a plan, not a claim that future features already exist. Each implementation stage still requires a bounded objective, a verified baseline, explicit acceptance criteria, appropriate authorization, and an evidence-backed closeout. This document does not authorize provider sessions, write operations, destructive actions, third-party code execution, purchases, credential changes, or remote deployment.
+This roadmap is a plan, not a claim that future features already exist. Each implementation stage still requires a bounded objective, a verified baseline, explicit acceptance criteria, appropriate authorization, and an evidence-backed closeout. The Constitution SHA above records the law used for this revision; each later implementation invocation must resolve and verify the then-current accepted Constitution `main` rather than assuming this revision remains current. This document does not authorize provider sessions, write operations, destructive actions, third-party code execution, purchases, credential changes, or remote deployment.
+
+---
+
+## Revision history
+
+- **Revision 1.1 — November 29, 2026:** incorporates the end-to-end roadmap audit. It makes W1 identity prerequisites and dependent acquisition explicit; establishes one concurrency owner; defines run/step lifecycle and cleanup truth; limits host ceilings to one execution-host process; pins exact initial operation versions and JSON-compatible contracts; adds subprocess environment/credential controls; separates offline benchmark qualification from live, route-qualified, explicitly authorized trials; and repairs six relative links to historical output evidence.
+- **Revision 1.0 — November 29, 2026:** established the original end-to-end plan from the Stage 1 implementation baseline. Its source-code baseline was `a4ed508a6303cded3973e3d9cc250d9bf6c8eaff`; its initial documentation publication was `6e4593fd0517b1c6ed7711598f19f390dc2b3c59`.
 
 ---
 
@@ -53,7 +61,7 @@ Efficiency must be measured across the complete agent task, not only the time sp
 9. Qualify execution trust boundaries before admitting untrusted code or consequential side effects.
 10. Run a fresh matched effectiveness and efficiency study.
 11. Harden, document, package, and qualify the resulting framework.
-12. Treat writes, persistent jobs, third-party packages, remote execution, and provider-specific qualification as separately gated future expansions.
+12. Treat provider-client route qualification, writes, persistent jobs, third-party packages, remote execution, and autonomous scheduling as separately gated work. A live benchmark may justify a specific route qualification, but neither this roadmap nor a successful SEF build authorizes provider activity.
 
 ---
 
@@ -61,17 +69,16 @@ Efficiency must be measured across the complete agent task, not only the time sp
 
 ### 2.1 Repository baseline
 
-At assessment time:
+Revision 1.1 was prepared against the verified pre-edit `main` head `6e4593fd0517b1c6ed7711598f19f390dc2b3c59`.
 
-- The default branch is main.
-- The main head is a4ed508a6303cded3973e3d9cc250d9bf6c8eaff.
-- The branch inventory contains only main.
-- No open pull requests were present.
-- The exact baseline's Windows Actions workflow passed on Python 3.10.11 and Python 3.14.3.
-- The current workflow includes production-operation tests and historical offline verification.
-- The canonical Constitution baseline is v6.24.0 at 0adf5ecee5f7f96ce3749944dc097a003731a6e9.
+- The default branch is `main`; its only branch at assessment was `main`.
+- No open pull requests were present. The branch was not protected by a required-status-check ruleset at assessment.
+- Revision 1.0's publication changed only `README.md` and `docs/ROADMAP.md`; it did not change the executable implementation. The original W1 implementation baseline therefore remains `a4ed508a6303cded3973e3d9cc250d9bf6c8eaff`.
+- The exact Revision 1.0 publication commit `6e4593fd0517b1c6ed7711598f19f390dc2b3c59` passed the Windows Actions matrix on Python 3.10.11 and Python 3.14.3 in [run 46293993520](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46293993520).
+- The workflow includes production-operation tests and the historical offline verifiers through Stage 1.15.
+- The canonical Constitution accepted `main` at this assessment was v6.25.0, commit `8c5c2f48f0344f5e2dbbde265624704e4f891cc4`.
 
-The assessment itself was read-only. No implementation files were changed during the assessment.
+The revision assessment was read-only. The only authorized repository change for this revision is this roadmap file; the root README and implementation are not changed.
 
 ### 2.2 What is implemented
 
@@ -104,7 +111,7 @@ The following do not yet exist as reusable framework capabilities:
 - A reusable workflow dependency graph.
 - Generalized step scheduling and output propagation.
 - A reusable authorization and capability policy engine.
-- Shared workflow and host-wide resource accounting.
+- Shared workflow and execution-host-instance resource accounting (not machine-wide cross-process quotas).
 - An agent-facing catalog of capabilities and workflows.
 - Agent-submitted declarative workflow plans.
 - A qualified execution backend for untrusted operation code.
@@ -125,11 +132,11 @@ Stage 1.15 records the Antigravity cached ACP route as NO-GO. Two proof dimensio
 
 **Planning decision:** freeze the Stage 1.7–1.15 provider-isolation line as historical evidence. Do not start Stage 1.16 as the next development stage. Reopen a provider route only when a concrete framework capability requires it, its exact proof gaps are identified, and the necessary authorization exists.
 
-### 2.5 Documentation discrepancy
+### 2.5 Documentation discrepancy — resolved in Revision 1.0
 
-The root README's historical index stops at Stage 1.13 even though Stage 1.14 and Stage 1.15 reports, handoffs, manifests, and CI verifiers exist. The README should be brought into agreement with the actual history.
+The original assessment found that the root README's historical index stopped at Stage 1.13 despite Stage 1.14 and Stage 1.15 evidence existing. Revision 1.0 corrected the index and linked the roadmap. The README at Revision 1.1's source baseline includes both Stage 1.14 and Stage 1.15; this is a completed historical discrepancy, not outstanding work.
 
-Key source records for this baseline include the [Stage 1.15 handoff](outputs/stage-1.15/handoff.md), [Stage 1.15 architecture](outputs/stage-1.15/architecture.md), [W1 workload definition](outputs/W1-objective.txt), [Stage 1.2 pilot comparison](outputs/stage-1.2/comparison.json), [Stage 1.3 measurement qualification handoff](outputs/stage-1.3/handoff.md), and [Stage 1.3.1 evidence correction](outputs/stage-1.3.1/handoff.md). The [exact-baseline Windows CI run](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46269543059) passed on the commit recorded above.
+Key source records for this baseline include the [Stage 1.15 handoff](../outputs/stage-1.15/handoff.md), [Stage 1.15 architecture](../outputs/stage-1.15/architecture.md), [W1 workload definition](../outputs/W1-objective.txt), [Stage 1.2 pilot comparison](../outputs/stage-1.2/comparison.json), [Stage 1.3 measurement qualification handoff](../outputs/stage-1.3/handoff.md), and [Stage 1.3.1 evidence correction](../outputs/stage-1.3.1/handoff.md). The original implementation baseline's [Windows CI run 46269543059](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46269543059) passed on `a4ed508a6303cded3973e3d9cc250d9bf6c8eaff`. The subsequent documentation-only Revision 1.0 commit passed on both Python versions in [run 46293993520](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46293993520).
 
 ---
 
@@ -142,13 +149,14 @@ SEF must be:
 - **Provider-neutral:** operations and workflows do not depend on the model vendor that requested them.
 - **Composable:** operations combine without workflows reaching into their implementations.
 - **Deterministic where possible:** the same validated workflow definition produces the same plan, dependency order, and result ordering. External observations may naturally change over time.
-- **Bounded:** inputs, outputs, execution time, concurrency, and resource consumption have explicit limits.
+- **Bounded:** inputs, outputs, execution time, concurrency, and resource consumption have explicit limits, enforced by one scheduler and one execution-host instance rather than nested, independently accounted pools.
 - **Evidence-preserving:** observed facts, derived values, partial observations, unavailable information, and failures remain distinct.
 - **Least-privilege by default:** authority is explicit, narrow, and attached to operations and targets.
 - **Inspectable:** the framework can explain what was planned, admitted, executed, skipped, refused, or left incomplete.
 - **Backward-compatible:** W1 and supported MCP behavior remain intact unless a deliberate versioned migration is approved.
 - **Caller-driven:** work starts because an authorized caller requested it; no hidden autonomous polling or scheduling.
 - **Maintainable:** shared abstractions remove real duplication and support real use cases rather than hypothetical extensions.
+- **Contract-safe:** operation inputs and outputs use bounded JSON-compatible values, closed schemas, and exact operation-version pins in the initial static workflows.
 
 ### 3.2 Initial non-goals
 
@@ -186,6 +194,14 @@ The framework must separately consider:
 
 An operation's read-only classification does not grant permission to share its result with every model or service.
 
+### 3.5 Process environment and credential flow
+
+Subprocesses are a security and data boundary. The current implementation resolves Git and GitHub CLI executables to absolute paths, uses a deliberately restricted Git environment, and constructs the GitHub CLI environment from the inherited process environment. That inherited environment is a material review item before the acquisition layer is generalized.
+
+The shared process service must use named, reviewed environment profiles per executable/service; it must not pass a blanket copy of `os.environ` by default. Before changing the current GitHub CLI profile, inventory which environment-variable names and platform profile paths are actually required for its existing authenticated read behavior and verify the resulting behavior with the real installed CLI in an authorized read-only test. Do not guess an allowlist that silently breaks authentication or expands account access.
+
+The Git profile must not receive GitHub authentication variables. Any GitHub credential environment variables, if required, are scoped to the specific approved GitHub child process and target; credentials must never be returned, logged, included in execution receipts, or propagated to unrelated operations. Tests inspect variable names and presence/absence without recording secret values. Executable paths, working directories, arguments, and environment profiles are selected by trusted host configuration, never caller input.
+
 ---
 
 ## 4. Target architecture
@@ -199,7 +215,9 @@ An operation is one registered, versioned unit of work.
 Its descriptor should identify:
 
 - Stable operation ID and version.
-- Input schema and output schema.
+- Closed input schema and output schema defined over the JSON data model.
+- A bounded serialization contract: finite numbers only; string object keys; no custom Python objects, executable objects, NaN, or infinity; explicit limits for serialized bytes, nesting depth, collection size, and string size.
+- Input and output values that can be validated and serialized without executing operation-provided code.
 - Declared required capabilities and target scopes.
 - Read/write and data-access classification.
 - Resource requirements and maximums.
@@ -207,7 +225,7 @@ Its descriptor should identify:
 - Error and cancellation semantics.
 - Evidence and measurement behavior.
 
-Inputs must be closed and validated. Unknown fields are rejected unless that version explicitly defines extension behavior. An operation cannot accept arbitrary paths, repository names, commands, executable paths, or API endpoints merely because the caller supplied them.
+Inputs and outputs must be closed and validated. Unknown fields are rejected. The first release uses an explicit, small JSON-compatible schema vocabulary, one documented validation strategy, and exact operation-version pins; it does not implement compatibility ranges or automatic version substitution. Avoid a new validation dependency unless the selected schema contract demonstrates a need the standard library cannot meet cleanly. Duplicate JSON keys and non-finite numbers are rejected at parse/serialization boundaries. An operation cannot accept arbitrary paths, repository names, commands, executable paths, or API endpoints merely because the caller supplied them.
 
 The first registry is built in and explicit. No runtime code discovery, dynamic imports, arbitrary Python modules, or remote operation installation is allowed.
 
@@ -235,9 +253,9 @@ A workflow definition describes:
 
 - Workflow ID and version.
 - Named steps.
-- Operation ID and required version/compatibility rule for each step.
+- Exact operation ID and version for each step. Initial workflows pin exact versions; compatibility ranges and implicit substitution are deferred until a concrete use case and compatibility test suite justify them.
 - Explicit dependencies.
-- Typed input mappings from initial arguments or prior outputs.
+- Typed input mappings from initial arguments or prior outputs, with values restricted to the bounded JSON-compatible contract.
 - Final result projection.
 - Required capability scope and budget envelope.
 
@@ -249,16 +267,16 @@ Where a declarative schema is later exposed to agents, it must be parsed as data
 
 Before any operation starts, the framework validates the complete workflow:
 
-1. Resolve workflow and operation versions.
-2. Validate initial input.
-3. Check step IDs and references.
-4. Validate declared input/output compatibility.
-5. Resolve dependencies.
+1. Resolve the exact workflow and operation IDs/versions; no range-based substitution in the initial release.
+2. Parse and validate initial input against a closed JSON-compatible schema.
+3. Check unique step IDs and every input/output reference.
+4. Validate declared input/output compatibility and JSON serialization constraints.
+5. Resolve dependencies and explicit prerequisite outcomes.
 6. Reject missing or ambiguous dependencies.
 7. Detect cycles.
 8. Validate requested capabilities and target scopes.
-9. Calculate effective workflow and host budgets.
-10. Produce a deterministic execution plan.
+9. Calculate effective operation, workflow, and execution-host-instance budgets.
+10. Produce a deterministic execution plan with stable ready-step ordering and explicit admission limits.
 
 Tie-breaking must not depend on dictionary insertion order, filesystem enumeration order, or asynchronous completion order. A stable step ID or an explicitly defined ordering rule decides otherwise equivalent ready steps.
 
@@ -269,28 +287,53 @@ An invalid graph or unacceptable authority is rejected before partial execution 
 Each workflow run receives one shared execution context containing:
 
 - Unique run ID.
-- Workflow identity and version.
+- Workflow identity and exact version.
 - Invocation identity and trusted caller context.
-- Monotonic start time and absolute deadline.
-- Cancellation signal.
-- Remaining workflow budget.
-- Host-mediated acquisition and process services.
-- Concurrency/resource reservations.
-- Structured execution events.
+- Monotonic start time and one absolute run deadline.
+- One cancellation signal and cancellation-request timestamp/reason.
+- Remaining operation and workflow budgets.
+- The execution-host instance identity and shared admission controller.
+- The sole step scheduler's active-work accounting and reservations.
+- Host-mediated acquisition and process services with named environment profiles.
+- Owned worker/process identities and observed termination state.
+- Structured lifecycle events.
 - Bounded evidence/provenance collection.
 - Run-scoped measurements.
 
-Operations must not create independent, unaccounted workflow budgets. Nested/dependent execution must not reset the deadline or host ceilings.
-
-The context exposes narrow methods and data, not broad process, filesystem, network, credential, or environment handles.
+Operations must not create independent, unaccounted workflow budgets. Nested/dependent execution must not reset the deadline or execution-host-instance ceilings. The context exposes narrow methods and data, not broad process, filesystem, network, credential, or environment handles.
 
 ### 4.6 Execution core and scheduler
 
 The execution core owns request validation, policy preflight, workflow compilation, dependency resolution, admission, resource reservation, step dispatch, output validation, dependency blocking, cancellation, deadline propagation, cleanup, and final result assembly.
 
-The initial scheduler may use bounded in-process concurrency for trusted operations. It must never create unbounded workers or permit workflows to multiply concurrency through nested calls.
+**There is exactly one authoritative concurrency scheduler per execution-host instance.** A production SEF process creates one live `ExecutionHost` admission controller shared by every CLI/MCP adapter; adapters do not create independent controllers. It owns all workflow-step admission and enforces the aggregate active-step limit. Operation handlers are leaves: they must not create their own `ThreadPoolExecutor`, nested scheduler, or unmanaged worker pool. Bounded helper threads required by the shared subprocess/pipe service remain inside that service, have explicit ownership, and are accounted for separately. The current W1 `batch()` thread pools must be decomposed into DAG steps or otherwise migrated under this single scheduler; they must not remain nested beneath a second workflow-level pool.
 
-A failed step blocks dependents. Independent completed steps retain valid results. The final result identifies failed, cancelled, skipped, blocked, and successful steps separately. Completion order does not reorder the public result.
+The initial scheduler may use bounded in-process concurrency for trusted operations. It must never create unbounded workers or permit workflows to multiply concurrency through nested calls. Tie-breaking and result projection remain deterministic even when independent steps finish in a different order.
+
+The initial lifecycle contract is explicit:
+
+| Run state | Meaning |
+|---|---|
+| `VALIDATING` | Request, contracts, caller context, and workflow are being checked. |
+| `REFUSED` | Validation or policy rejected the request before any operation was admitted. |
+| `PLANNED` | The complete deterministic graph and resource plan are valid. |
+| `ADMITTED` | Policy and budgets passed; execution may start. |
+| `RUNNING` | One or more steps are executing. |
+| `CANCELLING` | New admission has stopped and cancellation has been signalled to active work. |
+| `FINALIZING` | New admission has stopped; bounded cleanup/termination checks and result assembly are underway. |
+| `SUCCEEDED` | All required steps succeeded and cleanup was verified. |
+| `PARTIAL` | Useful valid outputs exist, but one or more steps failed, were blocked, or returned incomplete evidence. |
+| `FAILED` | Execution failed without a valid partial result suitable for use. |
+| `CANCELLED` | Cancellation completed and all owned work/cleanup was verified terminal. |
+| `INCOMPLETE` | A worker, process, pipe pump, or cleanup action could not be verified terminal/complete. |
+
+Each step uses `PENDING`, `READY`, `RUNNING`, `SUCCEEDED`, `FAILED`, `BLOCKED`, `SKIPPED`, `CANCELLED`, or `INCOMPLETE`. `SKIPPED` is limited to a statically optional step whose typed prerequisite proves it is not applicable; it is not a general expression or scripting feature. A failed prerequisite blocks descendants before they start. Source unavailability that is part of an operation's declared result contract is represented as `unavailable`/`partial` data, not automatically as an orchestration failure.
+
+The allowed progression is `VALIDATING` → `REFUSED` or `PLANNED` → `ADMITTED` → `RUNNING` → `FINALIZING`, with `RUNNING` able to enter `CANCELLING` before finalization. Terminal outcomes are selected only after cleanup checks: `SUCCEEDED`, `PARTIAL`, `FAILED`, `CANCELLED`, or `INCOMPLETE`. `INCOMPLETE` takes precedence whenever owned work termination or cleanup cannot be verified. `PARTIAL` is used when valid outputs remain usable despite failed/blocked steps; `FAILED` is used when no usable partial result remains. A refusal starts no operation.
+
+For the first W1 workflow, independent local and remote branches continue independently. An identity failure prevents only dependent acquisitions on that same branch; it does not suppress the other branch. A failed step blocks its dependents while already-running independent steps may finish and valid outputs are retained. The first runner does not add implicit retry or a hidden fail-fast policy.
+
+Explicit cancellation or deadline expiry stops new admission, signals all active work, and starts bounded cooperative cleanup. A run is not `CANCELLED` merely because its event was set or its MCP reply was suppressed. Reservations remain held until the associated operation and owned child processes are confirmed stopped. If arbitrary in-process work remains alive after the cleanup bound, the run is `INCOMPLETE`; the execution-host instance continues counting that work and must not re-admit capacity as though it had exited. The initial in-process backend cannot claim forced pre-emption.
 
 Retries are not automatic initially. A future retry policy must declare retryable failure classes, maximum attempts, backoff bounds, and idempotency. External side effects must not be retried merely because a timeout occurred; the remote outcome may be unknown.
 
@@ -298,7 +341,7 @@ Retries are not automatic initially. A future retry policy must declare retryabl
 
 All operations execute through the core and a declared execution path.
 
-Initial trusted built-ins may execute in-process but must be clearly identified as trusted. Any operation requiring an enforceable process timeout, process-tree cleanup, or OS-level boundary must use a backend capable of providing it.
+Initial trusted built-ins may execute in-process but must be clearly identified as trusted. Any operation requiring an enforceable process timeout, process-tree cleanup, or OS-level boundary must use a backend capable of providing it. The shared process service selects exact executables, working directories, argument arrays, and environment profiles from trusted host configuration; it never accepts those choices directly from a workflow input. Environment inheritance and credential propagation follow Section 3.5.
 
 A future backend may route trusted in-process operations and constrained subprocess operations differently while preserving operation/workflow contracts.
 
@@ -329,7 +372,7 @@ Distinguish:
 - **Refused:** policy, contract, or validation prevented the action.
 - **Failed:** execution was attempted but did not complete correctly.
 
-An empty collection is not proof of absence unless acquisition scope and completeness support that conclusion.
+An empty collection is not proof of absence unless acquisition scope and completeness support that conclusion. The execution result's overall state uses the run-state meanings in Section 4.6; legacy W1 `OK` and its twelve field-level statuses remain unchanged at the compatibility boundary. An adapter must not translate `INCOMPLETE` or unverified cleanup into successful cancellation.
 
 Repository, provider, file, and tool output remains untrusted data. It is evidence, not instruction. Preserve enough source metadata to let an agent assess the result without returning unnecessary raw content.
 
@@ -412,7 +455,9 @@ CGP ADR 0010 makes clear that in-process JavaScript is trusted and is not a sand
 
 CGP uses composition budgets and host ceilings, with reservations held during in-flight work and released exactly once.
 
-**SEF adaptation:** track operation limits, workflow budgets, and host-wide ceilings independently. Account for in-flight reservations so concurrent starts cannot over-admit the host. Cleanup and cancellation release each reservation exactly once, including when failure and shutdown race.
+**SEF adaptation:** track operation limits, workflow budgets, and execution-host-instance ceilings independently. An execution-host instance is the single `ExecutionHost` admission controller shared by all adapters in one SEF process. Its ceilings cover all runs and operations admitted through that instance. They are not machine-wide Windows limits and do not aggregate across separately launched SEF processes. Cross-process machine-wide coordination is outside this roadmap and would require a separate, justified host service and tests.
+
+Account for in-flight reservations so concurrent starts cannot over-admit that instance. A reservation remains held until the associated operation and owned process/worker cleanup is observed terminal. Cleanup and cancellation release each reservation exactly once, including when failure and shutdown race. A stuck in-process operation cannot release its slot early merely because its caller stopped waiting.
 
 The roadmap borrows the invariant, not an assumption that CGP's exact code is portable to Python.
 
@@ -459,8 +504,10 @@ flowchart TD
     S22 --> S23[Stage 2.3: Second real workflow]
     S23 --> S24[Stage 2.4: Agent-authored declarative plans]
     S24 --> S25[Stage 2.5: Execution trust boundaries]
-    S25 --> S26[Stage 2.6: Matched effectiveness benchmark]
-    S26 --> S27[Stage 2.7: Operational maturity and release]
+    S24 --> S26A[Stage 2.6A: Offline benchmark]
+    S25 --> S26B[Stage 2.6B: Live route-qualified benchmark]
+    S26A --> S26B
+    S26A --> S27[Stage 2.7: Operational maturity and release]
     S27 --> S3[Phase 3: Separately gated expansions]
 ~~~
 
@@ -488,7 +535,7 @@ Establish the verified starting point, distinguish production capability from hi
 - Historical stages and provider qualification gates reviewed.
 - CGP architecture inspected against accepted ADRs.
 - Current implementation gaps and target stages documented.
-- Stage 1.14/1.15 README index discrepancy identified.
+- Stage 1.14/1.15 README index discrepancy identified and corrected in the Revision 1.0 publication.
 
 ### Exit condition
 
@@ -539,17 +586,19 @@ The first operations should come from meaningful separations in W1 acquisition, 
 
 ### 2.0.4 Introduce a shared execution context
 
-Create the run-scoped context described in Section 4.5. It must use one monotonic deadline and one cancellation signal for the complete workflow. Existing process deadlines remain sub-limits of that shared deadline.
+Create the run-scoped context described in Section 4.5. It must use one monotonic deadline and one cancellation signal for the complete workflow. Existing command deadlines remain sub-limits of that shared deadline; the current W1 total acquisition deadline and per-command deadline are compatibility constraints until an evidence-backed revision is approved.
 
-Reuse the existing Reader's proven subprocess behavior where practical. Refactor only where needed to make ownership, budgets, cancellation, and evidence explicit. Do not create competing process-runner abstractions.
+Reuse the existing `Reader`'s proven subprocess behavior where practical. Refactor only where needed to make ownership, budgets, cancellation, environment profiles, and evidence explicit. Do not create competing process-runner abstractions. Inventory the inherited environment used by Git and GitHub CLI before changing it; preserve authenticated read behavior while excluding GitHub credentials from unrelated children and operations.
 
 Use injected clocks and deterministic test controls for deadline/cancellation tests.
 
 ### 2.0.5 Implement a minimal deterministic workflow runner
 
-The first runner supports trusted, statically declared workflow definitions.
+The first runner supports trusted, statically declared workflow definitions with exact operation-version pins and bounded JSON-compatible mappings.
 
-It must validate the full graph before starting steps; validate input/output mappings; detect missing references, invalid versions, incompatible types, cycles, and ambiguous dependencies; produce deterministic topological ordering; bound ready-step concurrency; propagate shared deadline and cancellation; validate operation outputs; block dependent work after a failed prerequisite; preserve completed independent results; distinguish skipped, blocked, failed, cancelled, and completed steps; and assemble a bounded stable final result.
+It must validate the full graph before starting steps; validate input/output mappings and JSON serialization constraints; detect missing references, invalid versions, incompatible types, cycles, and ambiguous dependencies; produce deterministic topological ordering; enforce one scheduler-owned concurrency limit; propagate the shared deadline and cancellation; validate operation outputs; block dependent work after a failed prerequisite; preserve completed and independently running results; apply the run/step lifecycle contract in Section 4.6; and assemble a bounded stable final result.
+
+The runner is the sole owner of workflow-step scheduling. Operations do not create nested work pools. The scheduler tracks actual running work until it terminates; it does not release capacity because a caller timed out or stopped awaiting a result. Cleanup failure or unverified worker termination produces `INCOMPLETE`, not clean cancellation.
 
 Avoid a general expression language, user-supplied scripts, YAML execution, dynamic imports, remote scheduling, queues, and distributed workers.
 
@@ -564,7 +613,9 @@ Candidate boundaries to evaluate:
 3. Dependent reads for commits, refs, pull requests, and CI/check state.
 4. Cross-source reconciliation and final W1 result projection.
 
-Final boundaries must follow actual dependencies and avoid duplicated Git/GitHub reads. Local and remote identity must be checked before their dependent collection paths are admitted.
+Final boundaries must follow actual dependencies and avoid duplicated Git/GitHub reads. Local and remote identity are independent prerequisites and must be checked before their respective dependent collection paths are admitted. If local identity is unavailable or mismatched, local-dependent steps are not admitted and their W1 field states record the correct unavailable reason; the remote branch remains eligible when remote identity passes. The inverse applies when remote identity fails. Dependent steps must consume the exact identity/commit outputs that were validated, not re-read mutable identifiers or accept caller-provided targets.
+
+The current W1 implementation fans acquisition work through `batch()` and a six-worker `ThreadPoolExecutor`. The composed graph must represent the existing fan-out and prerequisite edges under the single scheduler described in Section 4.6. Do not place the existing `batch()` pools inside workflow steps. Keep subprocess pipe-drain/write helper threads confined to the shared process service.
 
 The W1 twelve-field result remains the compatibility oracle. Preserve field meanings, status semantics, provenance, target identity, and bounded output behavior.
 
@@ -578,15 +629,19 @@ Preserve repo_health_v1, wpai.repo_health.v1, trackforge, all twelve W1 fields a
 
 Required tests include:
 
-- Registry success, duplicate IDs, invalid descriptors, version mismatch, and unknown operation.
-- Closed input/output schema validation.
+- Registry success, duplicate IDs, invalid descriptors, exact-version mismatch, and unknown operation.
+- Closed JSON-compatible input/output validation, finite-number enforcement, duplicate-key rejection, serialization depth/size limits, and rejection of non-serializable operation outputs.
 - Deterministic dependency order independent of declaration order.
 - Missing dependency, ambiguity, duplicate step, type mismatch, and cycle refusal.
 - Shared deadline and cancellation propagation.
-- Bounded concurrency and reservation release.
+- Single-scheduler concurrency under concurrent W1 fan-out; regression proving operations cannot create nested/unmanaged work pools.
+- Reservation retention until worker/process termination and exactly-once release after cleanup.
 - Dependency failure while independent work completes.
 - Output/result-size caps.
 - Exception containment and cleanup failure reporting.
+- Every run/step lifecycle transition, including preflight `REFUSED` with zero step starts, statically justified `SKIPPED`, and a deliberately unresponsive in-process step that must remain `INCOMPLETE` and continue consuming its actual admission slot.
+- Independent local/remote identity outcomes, proving one branch's identity failure does not admit its descendants or suppress the other valid branch.
+- Git/GitHub child environment profiles, proving Git does not receive GitHub credentials and no secret values enter logs/receipts.
 - Existing W1 exact field contract and legacy projections.
 - Existing CLI and all three MCP protocol revisions.
 - Security checks proving requests cannot expand repository, path, executable, or API scope.
@@ -666,15 +721,15 @@ Each operation declares needed capabilities. Each workflow declares the combined
 
 A workflow cannot gain extra authority because it chains operations or because a step returns a path, URL, token-like value, or other untrusted string.
 
-### 2.2.3 Three budget levels
+### 2.2.3 Operation, workflow, and execution-host-instance budgets
 
-**Operation limits:** maximum duration/sub-deadline, input/output size, process launch/command limits, per-operation concurrency, and acquisition limits.
+**Operation limits:** maximum duration/sub-deadline, input/output size, process launch/command limits, and acquisition limits. Per-operation quotas are enforced by the single scheduler; an operation does not own a separate concurrency pool.
 
-**Workflow limits:** absolute wall-clock deadline, maximum active steps, aggregate process/acquisition attempts, aggregate result/evidence size, and aggregate work/resource budget.
+**Workflow limits:** one absolute monotonic wall-clock deadline, maximum active steps, aggregate process/acquisition attempts, aggregate result/evidence size, and aggregate work/resource budget.
 
-**Host ceilings:** maximum simultaneous workflow runs, total active operation work, aggregate process count, aggregate memory where genuinely measurable/enforceable, and queued/admitted work if a bounded queue is later justified.
+**Execution-host-instance ceilings:** maximum simultaneous workflow runs and total active operation work admitted through one process-local `ExecutionHost`; aggregate child-process count for processes it owns; and memory limits only where the selected backend can genuinely measure/enforce them. These ceilings do not aggregate across separately launched SEF processes and must never be described as machine-wide Windows limits.
 
-Do not add persistent queues simply to model admission.
+Do not add persistent queues simply to model admission. A bounded in-memory admission wait is sufficient initially; a cross-process broker is not.
 
 ### 2.2.4 Enforced versus cooperative controls
 
@@ -690,16 +745,16 @@ An in-process Python deadline is not proof arbitrary Python can be stopped. A re
 
 ### 2.2.5 Reservations and cleanup
 
-Reserve resources before starting work. Account for in-flight operations. Release every reservation exactly once across normal completion, startup failure, timeout, cancellation, and host shutdown.
+Reserve resources before starting work. Account for in-flight operations. Release every reservation exactly once across normal completion, startup failure, timeout, cancellation, and host shutdown—but only after the associated operation and owned child processes are verified terminal. A caller timeout, cancellation request, or suppressed response is not proof of worker termination.
 
-The same concurrency budget applies to nested execution. Operations may not create unmanaged workers to evade it.
+The same concurrency budget applies to all workflow-step work admitted by the execution-host instance. The initial design has one scheduler and no nested operation-owned worker pools. Bounded process-I/O helper threads remain within the shared process service and have separately visible ownership/lifecycle.
 
 ### Tests
 
 - Missing capability, denied target, widened target, invalid scope, and policy conflict.
 - Workflow capability union and refusal before any step starts.
-- Nested operations cannot reset workflow/host budgets.
-- Concurrent admissions cannot exceed host ceilings.
+- Nested/dependent steps cannot reset workflow or execution-host-instance budgets.
+- Concurrent admissions across all CLI/MCP adapters in one SEF process cannot exceed that instance's ceilings; separately launched SEF processes are distinct instances and are not aggregated.
 - Reservation race, double release, startup failure, and shutdown cleanup.
 - Unsupported hard-limit request is refused.
 - Read-only operation cannot acquire write authority through undeclared fields or returned values.
@@ -840,31 +895,45 @@ SEF can state precisely which trust class an operation uses and which controls a
 
 # Stage 2.6 — Fresh end-to-end effectiveness and efficiency qualification
 
-**Dependency:** Stages 2.0–2.4 accepted; workload definitions and measurement schema stable.
+**Dependency for the complete stage:** Stages 2.0–2.5 accepted; workload definitions and measurement schema stable. Stage 2.6A may be conducted after Stages 2.0–2.4. Stage 2.6B additionally requires a separately qualified agent-client/provider route and explicit Human Director authorization for the exact live sessions, targets, and budget.
 
 ### Objective
 
-Determine whether the new framework makes agent-driven work materially more efficient without reducing accuracy or verification quality.
+Determine whether the new framework makes agent-driven work materially more efficient without reducing accuracy or verification quality. Separate offline framework qualification from live agent/provider evaluation; one must not be reported as the other.
+
+### 2.6A — Offline and controlled benchmark qualification
+
+This gate may begin after Stages 2.0–2.4 are accepted. Use deterministic synthetic fixtures or immutable, content-addressed source snapshots to test W1 and the independently selected second workflow. Compare the framework execution path with an equivalent control path using identical source bytes, expected outputs, permissions, and validation oracles.
+
+This phase can establish correctness, operation counts, process/API attempts visible to SEF, framework overhead, bounded output, lifecycle behavior, and reproducibility. Without a live agent-client route, it cannot establish model-token savings, provider cost, agent-turn reductions, or live agent productivity. Do not market offline fixture results as live agent-efficiency results.
+
+### 2.6B — Live matched agent benchmark
+
+This gate requires Stage 2.5 acceptance, completion of the 2.6A offline benchmark, and independent qualification of the exact agent-client/provider route selected for the benchmark. Route qualification is separate from SEF's execution-backend qualification. It must establish the exact client/version and route; effective account/principal and credential access/persistence boundaries; loaded tools, permissions, and configuration; process/descendant and pipe ownership; cancellation, shutdown, and cleanup; actual data disclosed to the provider; observable tool/model events; and the provenance and limits of usage/cost telemetry.
+
+Stage 1.15's Antigravity cached ACP route remains NO-GO. No route is qualified by the presence of a provider name, successful reply, synthetic fixture, or green SEF CI. Route-specific qualification sessions and live benchmark sessions require separate explicit authorization. Do not reuse Stage 1.3's historical five-pair schedule or any previous session count as current authorization. The exact routes, model/client versions, session count, target data, and total budget must be approved before live inference begins. If no route qualifies or is authorized, 2.6B remains OPEN and no live/generalized savings claim is made.
 
 ### Benchmark design
 
-Use at least two workloads: W1 with its exact twelve-field definition, and the independently selected second workflow.
+Use at least two workloads: W1 with its exact twelve-field definition, and the independently selected second workflow. Define the control and treatment procedures, correctness oracle, primary efficiency outcome, secondary measures, inclusion/exclusion rules, and stopping rule before collecting confirmatory results.
 
-Compare a conventional/manual agent workflow against the equivalent SEF workflow.
+For offline trials, use identical fixture bytes or a pinned source snapshot and record its digest. For live trials against changing repositories or services, capture the exact observed source identities and state within each pair. A pair is not matched when the relevant inputs or scope differ; report it as unmatched/excluded with the reason, not as a completed comparison.
 
-Use matched conditions: same model/provider within each pair; same model/version and exposed reasoning settings; same task definition and expected result; same source-state snapshot or demonstrably equivalent input; same authorization/access scope; balanced run order; repeated independent trials; fresh baseline/treatment executions; independent answer verification; lifecycle evidence for client, adapter, framework, and owned child processes.
+Use matched conditions: same model/provider and exact client route within each live pair; same model/version and exposed reasoning settings; same task definition and expected result; same source-state snapshot or demonstrably equivalent input; same authorization/access scope; balanced run order; repeated independent trials; fresh baseline/treatment executions; independent answer verification; and lifecycle evidence for client, adapter, framework, and owned child processes.
+
+Before trials, state why the sample size is adequate for the intended claim. Distinguish exploratory/descriptive trials from confirmatory comparisons. Five pairs or another small convenience sample may describe observed outcomes, but cannot establish statistical significance or generalizable savings by itself. Select uncertainty intervals or other statistical summaries appropriate to the design; do not invent a numeric sample-size threshold after seeing the results.
 
 Provider comparisons do not substitute for matched within-provider comparisons.
 
 ### Measurements
 
-Where exposed, collect agent-visible tool calls; workflow invocations; operation executions; process/API attempts; retries/failures; agent turns/supervision cycles; model-call count; input, cached input, cache creation, output, and reasoning tokens; provider-reported cost/usage; whole-task and phase elapsed time; framework acquisition/processing/round-trip time; result/evidence bytes; verification coverage, accuracy, completeness, discrepancy rate; and failure/timeout/cancellation/cleanup outcomes.
+Where exposed, collect agent-visible tool calls; workflow invocations; operation executions; process/API attempts; retries/failures; agent turns/supervision cycles; model-call count; input, cached input, cache creation, output, and reasoning tokens; provider-reported cost/usage; whole-task and phase elapsed time; framework acquisition/processing/round-trip time; result/evidence bytes; verification coverage, accuracy, completeness, discrepancy rate; and failure/timeout/cancellation/cleanup outcomes. Identify the observation source, collection boundary, units, and classification for every metric. An operation's server-side result bytes are not a proxy for model tokens or provider billing.
 
 Every measurement is labeled directly measured, derived, estimated, or unavailable. Provider-specific token partitions are not blended without a documented normalization rule. Missing telemetry remains unavailable, not zero.
 
 ### Safeguards
 
-Do not inspect hidden model state, private session files, or credentials to manufacture telemetry. Do not claim model-token savings from server-side result bytes. Do not compare dissimilar tasks or scopes. Do not omit failed/cancelled attempts without accounting for them. Do not treat a fixture as proof of a live provider route. Do not make provider calls without explicit route/session-budget authorization. Keep sensitive transcripts and private data out of broadly readable evidence.
+Do not inspect hidden model state, private session files, or credentials to manufacture telemetry. Do not claim model-token savings from server-side result bytes. Do not compare dissimilar tasks or scopes. Do not omit failed/cancelled attempts without accounting for them. Do not treat a fixture as proof of a live provider route. Do not make provider calls without explicit route/session-budget authorization. Do not infer provider qualification from Stage 2.5 or from a successful SEF workflow. Keep sensitive transcripts and private data out of broadly readable evidence.
 
 ### Analysis
 
@@ -874,13 +943,13 @@ Separate framework cost from model planning/interpretation cost. Include setup, 
 
 ### Exit gate
 
-A reproducible, independently checked benchmark explains which costs SEF reduces, which it does not, and what measurement gaps remain. No generalized savings claim is accepted without matched evidence.
+2.6A is complete only when the controlled comparison is reproducible, the independent W1 and second-workflow oracles pass, framework-side measurements have documented sources/limits, and observed overhead and failure modes are reported. 2.6B is complete only when a separately qualified route is explicitly authorized for the exact live study, matched trials are valid under the predeclared design, lifecycle and correctness evidence pass, and the analysis reports uncertainty and telemetry gaps. If 2.6B cannot be run safely or lawfully, it remains OPEN; 2.6A must not be promoted as a substitute. No generalized savings claim is accepted without adequate matched live evidence.
 
 ---
 
 # Stage 2.7 — Reliability, packaging, documentation, and operational maturity
 
-**Dependency:** Core workflows, policies, trust declarations, and benchmark contract are stable.
+**Dependency:** Core workflows, policies, trust declarations, and Stage 2.6A offline benchmark qualification are stable. Stage 2.6B live provider benchmarking is a separately gated evidence activity; it does not block packaging/release of the framework when no route is qualified or authorized, but no live agent-efficiency or generalized savings claim may be made while 2.6B remains open.
 
 ### Objective
 
@@ -985,7 +1054,7 @@ Provider-specific adapters may eventually improve integration, lifecycle observa
 
 A native route must be qualified independently for exact client/version identity, actual execution route, process/resource ownership, cancellation/shutdown, credential/account-state boundaries, data access/provider-side effects, tool-result observability, usage/token telemetry, and required authorization.
 
-Stage 1.15's NO-GO findings remain in force until exact gaps are closed. A provider's name or successful response is not evidence of safe isolation.
+Stage 1.15's NO-GO findings remain in force until exact gaps are closed. A provider's name or successful response is not evidence of safe isolation. Stage 2.5 qualifies SEF's own operation execution boundaries only; it does not qualify Codex, Grok, Gemini, Antigravity, ACP, or any other agent-client route. A selected agent-client route requires its own version-, account-, lifecycle-, permissions-, data-flow-, and telemetry-specific qualification before live benchmark use.
 
 ### 8.5 Remote and distributed execution
 
@@ -1082,7 +1151,11 @@ A green CI run applies only to the exact commit and test surface that ran.
 | W1 regression | Historical correctness and compatibility can be lost | Preserve twelve-field oracle, protocol tests, and legacy facade |
 | Duplicated execution paths | Old/new process handling diverges | Reuse and generalize the existing acquisition boundary |
 | False sandbox claims | In-process Python can bypass cooperative controls | Explicit trust classes and enforced/cooperative labels |
-| Budget reset through composition | Nested steps exceed total host limits | Shared context, reservations, and host ceilings |
+| Nested schedulers | W1 pools combine with a workflow scheduler and exceed intended concurrency | One execution-host-instance scheduler owns all step admission; migrate W1 fan-out beneath it |
+| False cancellation success | The caller stops waiting while an in-process worker remains alive | Explicit lifecycle states; hold reservations until termination; report `INCOMPLETE` when termination is unverified |
+| Budget scope overstatement | Process-local counters are described as machine-wide limits | Define ceilings per `ExecutionHost` process; add cross-process coordination only as a separate justified design |
+| Environment credential leakage | Broad inherited environment exposes credentials to unrelated subprocesses | Named process environment profiles; scope authentication to the approved child; test variable visibility without logging values |
+| Budget reset through composition | Nested steps exceed total host limits | Shared context, reservations, and execution-host-instance ceilings |
 | Nondeterministic workflows | Plans/results become hard to reproduce | Static definitions, stable topological order, deterministic result order |
 | Misrepresented partial results | Agents act on incomplete evidence | Explicit status, completeness, and provenance |
 | Untrusted text influences agent | Repository/provider output contains prompt injection | Treat output as data; preserve source labels |
@@ -1108,17 +1181,20 @@ The current roadmap's end state is reached when all of the following are demonst
 - The execution core controls every admitted step.
 
 ### Control
-- Operations and workflows have versioned contracts.
+- Operations and workflows have closed, bounded JSON-compatible contracts and exact initial version pins.
 - Dependency graphs are validated deterministically before work starts.
 - Capability and target scopes are centrally checked.
-- Workflow budgets and host ceilings are shared and bounded.
+- One scheduler owns step concurrency per execution-host instance; operations cannot create unaccounted work pools.
+- Workflow budgets and execution-host-instance ceilings are shared and bounded; no machine-wide guarantee is implied across multiple processes.
 - Unsupported security/resource guarantees cause refusal.
+- Subprocess environment profiles and credential boundaries are explicit and tested.
 - Read-only remains the default.
 
 ### Reliability
-- Cancellation and deadlines propagate across a run.
+- Run and step lifecycle transitions are explicit and tested.
+- Cancellation and deadlines propagate across a run; `CANCELLED` requires verified termination, and unresolved workers/cleanup produce `INCOMPLETE`.
 - Step failure blocks dependents while preserving valid independent results.
-- Resource reservations are released exactly once.
+- Resource reservations remain held until owned work is terminal and are released exactly once.
 - Cleanup is reported accurately.
 - Results are bounded and preserve provenance.
 - CLI and MCP adapters share one execution path.
@@ -1127,7 +1203,8 @@ The current roadmap's end state is reached when all of the following are demonst
 - W1 retains its established contract or has an approved migration.
 - Supported Python and MCP compatibility tests pass.
 - Historical offline verifiers remain valid or receive documented evidence-backed corrections.
-- A fresh matched benchmark measures effectiveness and efficiency.
+- A controlled offline benchmark (2.6A) measures correctness and framework-side cost on immutable inputs.
+- The framework delivery definition of done does not require live provider activity: 2.6B remains a separately gated live-evidence qualification, and no live agent-efficiency or generalized savings claim is permitted until its route and study gates pass.
 - Claims are traceable to evidence and known limits.
 
 ### Operational maturity
@@ -1159,17 +1236,19 @@ Provider qualification, write authority, third-party execution, persistent jobs,
 
 The next implementation objective is **Stage 2.0 — Reusable execution core and first composable workflow**.
 
-Before implementation begins, derive a revised Stage 2.0 goal from this roadmap. It must:
+Before implementation begins, derive a Stage 2.0 goal from this Revision 1.1 roadmap. It must:
 
 1. Verify the post-roadmap main SHA.
-2. Verify the canonical Constitution revision at invocation start.
+2. Resolve the accepted canonical Constitution `main` at invocation start; record its full SHA and validate its source/version/manifest. The Revision 1.1 assessment reference was v6.25.0 at `8c5c2f48f0344f5e2dbbde265624704e4f891cc4`, but later invocations must follow the then-current accepted revision.
 3. Preserve W1 and MCP contracts.
 4. Introduce only the minimum registry, shared context, and deterministic workflow runner needed to compose W1.
 5. Apply the CGP-inspired principles in Section 5 without copying CGP package/runtime infrastructure.
-6. Preserve security boundaries and provider authorization counters.
-7. Test old and new execution paths on both pinned Python versions.
-8. Produce a source-linked architecture note, handoff, and exact verification evidence.
-9. Stop if the actual baseline or code materially differs from the reviewed design; reconcile before editing.
+6. Use one scheduler for W1 DAG concurrency; preserve identity prerequisites, independent local/remote continuation, and all twelve W1 field semantics.
+7. Define JSON-compatible closed contracts with exact operation-version pins; review subprocess environment/credential profiles.
+8. Preserve security boundaries and provider authorization counters; make no live provider calls.
+9. Test lifecycle, cancellation, stuck workers, reservations, failure isolation, and concurrency on both pinned Python versions.
+10. Produce a source-linked architecture note, handoff, and exact verification evidence.
+11. Stop if the actual baseline or code materially differs from the reviewed design; reconcile before editing.
 
 **The agent decides what work is needed. SEF validates the request and provides the controlled machinery to execute it. The result must be bounded, observable, and verifiable.**
 
