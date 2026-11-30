@@ -55,7 +55,8 @@ Executed from repository root with `-B -W error`:
 
 - `.github/workflows/tests.yml` verifies all 34 steps (`wpai-exec` 58 tests, Stages 1.2–1.15 including Low-Integrity witness Stages 1.6/1.8/1.9/1.10 on `windows-2025`, and Stage 2.6A offline benchmark qualification) with `-B -W error` across Python `3.10.11` and `3.14.3`.
 - Implementation commit and run ID are recorded below upon hosted `Windows tests` completion:
-  - **Stage 2.1–2.7 implementation commit:** `PENDING_HOSTED_CI_VERIFICATION`
+  - **Stage 2.1–2.7 implementation commit:** `5f6975cd76f78fe32d036cd6f5dd6e4e3aac86c4` — passed GitHub Actions `Windows tests` run [`46391028150`](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46391028150) across all 24 job steps on `windows-2025` for both Python `3.10.11` (job `141753234150`) and Python `3.14.3` (job `141753234558`).
+  - **Closeout documentation commit:** triggers its own exact-SHA `Windows tests` verification run on `main`.
 
 ---
 
