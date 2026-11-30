@@ -446,6 +446,16 @@ class Stage23SecondWorkflowAndReuseTests(unittest.TestCase):
             self.assertEqual(facts["02_git_posture"]["value"]["head_sha"], oracle_clean["git_head_sha"])
             self.assertTrue(facts["02_git_posture"]["value"]["clean_all"])
 
+            # Verify CLI --require-clean exits 0 on clean release snapshot
+            cat_clean = app.build_default_catalog(host)
+            with patch("sys.stdout", StringIO()):
+                rc_clean_gate = app.main(
+                    [W2_TOOL_NAME, "--target", "sef_repository", "--profile", "sef_local_offline_v1", "--require-clean"],
+                    host=host,
+                    catalog=cat_clean,
+                )
+            self.assertEqual(rc_clean_gate, 0)
+
         # Case B: Planted defects (unpinned CI action, missing persist-credentials, tampered manifest file, ZipSlip member, broken doc link)
         with tempfile.TemporaryDirectory() as td_bad:
             bad_root = Path(td_bad)
@@ -492,6 +502,16 @@ class Stage23SecondWorkflowAndReuseTests(unittest.TestCase):
                 "zip_unsafe_member",
                 "doc_broken_link",
             }.issubset(categories))
+
+            # Verify CLI --require-clean exits 2 when findings are present even though report status is OK
+            cat_bad = app.build_default_catalog(host_bad)
+            with patch("sys.stdout", StringIO()):
+                rc_bad_gate = app.main(
+                    [W2_TOOL_NAME, "--target", "sef_repository", "--profile", "sef_local_offline_v1", "--require-clean"],
+                    host=host_bad,
+                    catalog=cat_bad,
+                )
+            self.assertEqual(rc_bad_gate, 2)
 
 
 class Stage27ReliabilityReceiptsAndShutdownTests(unittest.TestCase):

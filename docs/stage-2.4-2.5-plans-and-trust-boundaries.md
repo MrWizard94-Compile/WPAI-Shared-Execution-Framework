@@ -2,7 +2,7 @@
 
 - **Stages:** 2.4 (Agent-authored declarative workflow plans) and 2.5 (Execution trust boundaries and backend qualification)
 - **Modules:** [declarative_plans.py](../work/wpai-exec/declarative_plans.py), [execution_backends.py](../work/wpai-exec/execution_backends.py), [execution_contracts.py](../work/wpai-exec/execution_contracts.py), [execution_core.py](../work/wpai-exec/execution_core.py)
-- **Related Documents:** [Roadmap Revision 1.1](ROADMAP.md) · [Stages 2.1 & 2.2 Catalog and Policy](stage-2.1-2.2-catalog-and-policy.md) · [Stage 2.3 Second Workflow](stage-2.3-second-workflow.md)
+- **Related Documents:** [Roadmap Revision 1.2](ROADMAP.md) · [Stages 2.1 & 2.2 Catalog and Policy](stage-2.1-2.2-catalog-and-policy.md) · [Stage 2.3 Second Workflow](stage-2.3-second-workflow.md)
 
 ---
 

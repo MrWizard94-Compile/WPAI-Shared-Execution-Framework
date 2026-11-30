@@ -3,7 +3,7 @@
 - **Stages Completed:** 2.1, 2.2, 2.3, 2.4, 2.5, 2.6A, and 2.7 (building on accepted Stage 2.0 baseline `267a2610aa05ae352c8fd75e077c6191c0d519ac`)
 - **Package Version:** `wpai-exec` `1.0.0` ([outputs/wpai-exec-stage-2.7.zip](../outputs/wpai-exec-stage-2.7.zip))
 - **Governing WPAI Constitution:** `v6.25.0` / `8c5c2f48f0344f5e2dbbde265624704e4f891cc4` (verified byte-exact at invocation start)
-- **Related Documents:** [Roadmap Revision 1.1](ROADMAP.md) · [Stage 2.0 Architecture](stage-2.0-architecture.md) · [Stages 2.1 & 2.2 Catalog and Policy](stage-2.1-2.2-catalog-and-policy.md) · [Stage 2.3 Second Workflow](stage-2.3-second-workflow.md) · [Stages 2.4 & 2.5 Plans and Backends](stage-2.4-2.5-plans-and-trust-boundaries.md) · [Stage 2.6A Benchmark Design](../outputs/stage-2.6a/design.md)
+- **Related Documents:** [Roadmap Revision 1.2](ROADMAP.md) · [Stage 2.0 Architecture](stage-2.0-architecture.md) · [Stages 2.1 & 2.2 Catalog and Policy](stage-2.1-2.2-catalog-and-policy.md) · [Stage 2.3 Second Workflow](stage-2.3-second-workflow.md) · [Stages 2.4 & 2.5 Plans and Backends](stage-2.4-2.5-plans-and-trust-boundaries.md) · [Stage 2.6A Benchmark Design](../outputs/stage-2.6a/design.md)
 
 ---
 
@@ -48,15 +48,16 @@ Executed from repository root with `-B -W error`:
 
 ### 3. Deterministic Stage 2.7 package reproduction and clean-install verification
 
-- `build_package.py` built [outputs/wpai-exec-stage-2.7.zip](../outputs/wpai-exec-stage-2.7.zip) (`20` archive members; `19` verified `MANIFEST.sha256` entries) byte-identically across Python `3.10.11` and Python `3.14.3` with SHA-256 `455b757f35b8c4e214683548e9297f3c9e4753c496d298719ba17debfe26feaa`.
+- `build_package.py` built [outputs/wpai-exec-stage-2.7.zip](../outputs/wpai-exec-stage-2.7.zip) (`20` archive members; `19` verified `MANIFEST.sha256` entries) byte-identically across Python `3.10.11` and Python `3.14.3` with SHA-256 `1f60785af846286511219ad50df32340161efd09617a81844bcd27bd96e2a1a7`.
 - Extracted into an isolated clean directory outside the repository, verified every `MANIFEST.sha256` digest, passed all **58 tests** on both Python `3.10.11` and `3.14.3`, and executed CLI `catalog list`, `catalog inspect`, `plan --validate-only`, and live `release_integrity_v1 --target sef_repository --profile sef_local_offline_v1 --receipt` (`status == "OK"`, `verdict == "clean"`, `total_findings == 0`).
 
 ### 4. Hosted GitHub Actions exact-SHA CI verification
 
-- `.github/workflows/tests.yml` verifies all 34 steps (`wpai-exec` 58 tests, Stages 1.2–1.15 including Low-Integrity witness Stages 1.6/1.8/1.9/1.10 on `windows-2025`, and Stage 2.6A offline benchmark qualification) with `-B -W error` across Python `3.10.11` and `3.14.3`.
-- Implementation commit and run ID are recorded below upon hosted `Windows tests` completion:
+- `.github/workflows/tests.yml` executes `20` workflow YAML steps (`25` GitHub Actions job steps on `windows-2025`, covering `wpai-exec` 58 tests, Stages 1.2–1.15 including Low-Integrity witness Stages 1.6/1.8/1.9/1.10, Stage 2.6A offline benchmark qualification, and Stage 2.7 `build_package.py --verify` + `release_integrity_v1 --require-clean` checks) with `-B -W error` across Python `3.10.11` and `3.14.3`.
+- Verified `main` commits and hosted `Windows tests` runs:
   - **Stage 2.1–2.7 implementation commit:** `5f6975cd76f78fe32d036cd6f5dd6e4e3aac86c4` — passed GitHub Actions `Windows tests` run [`46391028150`](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46391028150) across all 24 job steps on `windows-2025` for both Python `3.10.11` (job `141753234150`) and Python `3.14.3` (job `141753234558`).
-  - **Closeout documentation commit:** triggers its own exact-SHA `Windows tests` verification run on `main`.
+  - **Initial closeout commit:** `fdf54ff1b814b76c2d61d4c7b2461d1ce8b5a199` — passed GitHub Actions `Windows tests` run [`46435290697`](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46435290697) across Python `3.10.11` and `3.14.3`.
+  - **Roadmap Revision 1.2 & CI package-verification synchronization commit:** triggers its own exact-SHA `Windows tests` verification run on `main` including the Stage 2.7 package-reproduction and `release_integrity_v1 --require-clean` CI gate.
 
 ---
 

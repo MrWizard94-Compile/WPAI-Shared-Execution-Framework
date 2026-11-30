@@ -2,7 +2,7 @@
 
 - **Stage:** 2.3 (Second real workflow and reuse proof)
 - **Modules:** [release_integrity.py](../work/wpai-exec/release_integrity.py), [shared_primitives.py](../work/wpai-exec/shared_primitives.py), [repo_health.py](../work/wpai-exec/repo_health.py)
-- **Related Documents:** [Roadmap Revision 1.1](ROADMAP.md) · [Stages 2.1 & 2.2 Catalog and Policy](stage-2.1-2.2-catalog-and-policy.md) · [Stages 2.4 & 2.5 Plans and Backends](stage-2.4-2.5-plans-and-trust-boundaries.md)
+- **Related Documents:** [Roadmap Revision 1.2](ROADMAP.md) · [Stages 2.1 & 2.2 Catalog and Policy](stage-2.1-2.2-catalog-and-policy.md) · [Stages 2.4 & 2.5 Plans and Backends](stage-2.4-2.5-plans-and-trust-boundaries.md)
 
 ---
 

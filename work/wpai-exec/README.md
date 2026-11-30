@@ -77,8 +77,8 @@ py -3.10 -B .\wpai_exec.py catalog inspect release_integrity_v1 --profile sef_lo
 # Execute W1 TrackForge repository health check (compatibility command)
 py -3.10 -B .\wpai_exec.py repo_health_v1 --project trackforge
 
-# Execute W2 offline release integrity audit with redacted execution receipt
-py -3.10 -B .\wpai_exec.py release_integrity_v1 --target sef_repository --profile sef_local_offline_v1 --receipt
+# Execute W2 offline release integrity audit with redacted execution receipt (and optional --require-clean gate)
+py -3.10 -B .\wpai_exec.py release_integrity_v1 --target sef_repository --profile sef_local_offline_v1 --receipt --require-clean
 
 # Validate or execute a data-only declarative workflow plan (wpai.declarative_plan.v1)
 py -3.10 -B .\wpai_exec.py plan --validate-only --plan-json @my_plan.json --profile sef_local_offline_v1
@@ -135,8 +135,9 @@ Supports MCP protocol versions `2025-06-18`, `2025-11-25`, and `2026-07-28` (`in
 py -3.10 -B -W error -m unittest discover -s tests -v
 py -3.14 -B -W error -m unittest discover -s tests -v
 
-# Build deterministic Stage 2.7 package (do NOT overwrite frozen stage-1*.zip archives)
+# Build and verify deterministic Stage 2.7 package (do NOT overwrite frozen stage-1*.zip archives)
 py -3.10 -B -W error build_package.py --output ..\..\outputs\wpai-exec-stage-2.7.zip
+py -3.10 -B -W error build_package.py --verify ..\..\outputs\wpai-exec-stage-2.7.zip
 ```
 
 ### Known limitations and deferred Phase 3 gates

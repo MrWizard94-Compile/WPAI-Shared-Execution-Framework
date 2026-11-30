@@ -1,13 +1,14 @@
 # WPAI Shared Execution Framework — End-to-End Development Roadmap
 
-**Document status:** Active development roadmap  
-**Revision:** 1.1  
-**Assessment date:** November 29, 2026  
-**Repository:** MrWizard94-Compile/WPAI-Shared-Execution-Framework  
-**Revision 1.1 source baseline:** main / 6e4593fd0517b1c6ed7711598f19f390dc2b3c59  
-**Original implementation baseline:** a4ed508a6303cded3973e3d9cc250d9bf6c8eaff  
-**Canonical WPAI Constitution at this assessment:** v6.25.0 / 8c5c2f48f0344f5e2dbbde265624704e4f891cc4  
-**CGP architecture reference:** main / 35e061114be9b45c0615c0597e56f90aeea8d925
+- **Document status:** Stage 2.0–2.7 framework complete (`wpai-exec` `1.0.0`); Stage 2.6B live benchmark `OPEN`; Phase 3 separately gated
+- **Revision:** 1.2
+- **Revision date:** November 30, 2026 (initial assessment: November 29, 2026)
+- **Repository:** `MrWizard94-Compile/WPAI-Shared-Execution-Framework`
+- **Stage 2.7 implementation baseline:** `main` / `5f6975cd76f78fe32d036cd6f5dd6e4e3aac86c4` (`wpai-exec` `1.0.0`)
+- **Revision 1.1 source baseline:** `main` / `6e4593fd0517b1c6ed7711598f19f390dc2b3c59`
+- **Original implementation baseline:** `a4ed508a6303cded3973e3d9cc250d9bf6c8eaff`
+- **Canonical WPAI Constitution verified across Stages 2.0–2.7:** `v6.25.0` / `8c5c2f48f0344f5e2dbbde265624704e4f891cc4`
+- **CGP architecture reference:** `main` / `35e061114be9b45c0615c0597e56f90aeea8d925`
 
 This document is the end-to-end plan for moving SEF from a bounded single-operation prototype to a reusable, provider-neutral, controlled execution framework. It records the verified starting point, target architecture, CGP-informed design principles, implementation order, prerequisites, deliverables, tests, exit gates, risks, and future capabilities that remain separately gated.
 
@@ -17,6 +18,7 @@ This roadmap is a plan, not a claim that future features already exist. Each imp
 
 ## Revision history
 
+- **Revision 1.2 — November 30, 2026:** Director-approved closeout synchronization after Stage 2.0–2.7 execution. Records completion of Stages 2.0, 2.1, 2.2, 2.3 (`wpai.w2.release_integrity` `1.0.0`), 2.4, 2.5, 2.6A, and 2.7 (`wpai-exec` `1.0.0`); preserves Sections 2.1–2.3 as the historical November 29 pre-Stage-2.0 baseline while adding Section 2.6 (`Current implementation posture`); adds explicit `Status:` lines on every Stage 2 section (`Completed` vs `OPEN` on Stage 2.6B); adds the `S25 --> S27` dependency edge in the Section 6 Mermaid diagram to match Stage 2.7's prose dependency on trust declarations; and updates Section 13 (`Immediate next action`) from Stage 2.0 to the separately gated Stage 2.6B / Phase 3 posture. Compatibility, read-only defaults, process-local host ceilings, Class C `NO-GO`, Stage 2.6B `OPEN` (`live_provider_sessions = 0`, `authorized_now = 0`), and Phase 3 authorization boundaries are unchanged; only Revision 1.1's pre-implementation snapshot assumptions are superseded.
 - **Revision 1.1 — November 29, 2026:** incorporates the end-to-end roadmap audit. It makes W1 identity prerequisites and dependent acquisition explicit; establishes one concurrency owner; defines run/step lifecycle and cleanup truth; limits host ceilings to one execution-host process; pins exact initial operation versions and JSON-compatible contracts; adds subprocess environment/credential controls; separates offline benchmark qualification from live, route-qualified, explicitly authorized trials; and repairs six relative links to historical output evidence.
 - **Revision 1.0 — November 29, 2026:** established the original end-to-end plan from the Stage 1 implementation baseline. Its source-code baseline was `a4ed508a6303cded3973e3d9cc250d9bf6c8eaff`; its initial documentation publication was `6e4593fd0517b1c6ed7711598f19f390dc2b3c59`.
 
@@ -80,11 +82,9 @@ Revision 1.1 was prepared against the verified pre-edit `main` head `6e4593fd051
 
 The revision assessment was read-only. The only authorized repository change for this revision is this roadmap file; the root README and implementation are not changed.
 
-### 2.2 What is implemented
+### 2.2 What was implemented at the Revision 1.0/1.1 baseline
 
-The executable implementation is under work/wpai-exec/.
-
-It currently provides:
+At the pre-Stage-2.0 baseline (`a4ed508a6303cded3973e3d9cc250d9bf6c8eaff`), the executable implementation under `work/wpai-exec/` provided:
 
 - A local Python CLI.
 - An MCP stdio server supporting protocol revisions 2025-06-18, 2025-11-25, and 2026-07-28.
@@ -100,9 +100,9 @@ It currently provides:
 
 The existing Reader in repo_health.py coordinates Git and GitHub CLI process execution. Its process, deadline, output, cancellation, and measurement behavior is valuable and should be generalized carefully rather than replaced with a competing process framework.
 
-### 2.3 What is not implemented
+### 2.3 What was not yet implemented at the Revision 1.0/1.1 baseline
 
-The following do not yet exist as reusable framework capabilities:
+At that November 29, 2026 assessment baseline, the following did not yet exist as reusable framework capabilities (see Section 2.6 for current post-Stage-2.7 implementation status):
 
 - A static operation registry.
 - A general operation contract system.
@@ -118,7 +118,7 @@ The following do not yet exist as reusable framework capabilities:
 - A second real production workflow.
 - A fresh, fully qualified end-to-end comparison of the new framework against equivalent manual agent work.
 
-SEF is therefore a useful bounded single-operation prototype, not yet a multi-operation execution platform.
+At the Revision 1.0/1.1 baseline, SEF was therefore a bounded single-operation prototype rather than a multi-operation execution platform.
 
 ### 2.4 Historical research: preserve, do not mistake for runtime capability
 
@@ -137,6 +137,16 @@ Stage 1.15 records the Antigravity cached ACP route as NO-GO. Two proof dimensio
 The original assessment found that the root README's historical index stopped at Stage 1.13 despite Stage 1.14 and Stage 1.15 evidence existing. Revision 1.0 corrected the index and linked the roadmap. The README at Revision 1.1's source baseline includes both Stage 1.14 and Stage 1.15; this is a completed historical discrepancy, not outstanding work.
 
 Key source records for this baseline include the [Stage 1.15 handoff](../outputs/stage-1.15/handoff.md), [Stage 1.15 architecture](../outputs/stage-1.15/architecture.md), [W1 workload definition](../outputs/W1-objective.txt), [Stage 1.2 pilot comparison](../outputs/stage-1.2/comparison.json), [Stage 1.3 measurement qualification handoff](../outputs/stage-1.3/handoff.md), and [Stage 1.3.1 evidence correction](../outputs/stage-1.3.1/handoff.md). The original implementation baseline's [Windows CI run 46269543059](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46269543059) passed on `a4ed508a6303cded3973e3d9cc250d9bf6c8eaff`. The subsequent documentation-only Revision 1.0 commit passed on both Python versions in [run 46293993520](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/actions/runs/46293993520).
+
+### 2.6 Current implementation posture (Revision 1.2 — Stage 2.7 complete)
+
+As of November 30, 2026, Stages 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6A, and 2.7 are implemented and verified in `work/wpai-exec` (`1.0.0`):
+
+- **27 statically registered built-in `1.0.0` operations** with closed JSON-compatible schemas in [execution_contracts.py](../work/wpai-exec/execution_contracts.py).
+- **Two production workflows** sharing one process-local `ExecutionHost` scheduler ([execution_core.py](../work/wpai-exec/execution_core.py)) and [shared_primitives.py](../work/wpai-exec/shared_primitives.py) with zero workflow-specific core branches: `wpai.w1.repo_health` (`1.0.0`, 12-field `repo_health_v1`) and `wpai.w2.release_integrity` (`1.0.0`, 8-field offline `release_integrity_v1` in [release_integrity.py](../work/wpai-exec/release_integrity.py)).
+- **Shared catalog and provider-neutral adapters** ([execution_catalog.py](../work/wpai-exec/execution_catalog.py), [wpai_exec.py](../work/wpai-exec/wpai_exec.py)) across CLI and MCP stdio (`2025-06-18`, `2025-11-25`, `2026-07-28`), centralized `PolicyEngine` ([execution_policy.py](../work/wpai-exec/execution_policy.py)), closed `wpai.declarative_plan.v1` admission ([declarative_plans.py](../work/wpai-exec/declarative_plans.py)), and mandatory Class A / Win32 Job Object Class B backend dispatch ([execution_backends.py](../work/wpai-exec/execution_backends.py)) with Class C untrusted code kept `NO-GO`.
+- **Stage 2.6A offline controlled benchmark** ([design.md](../outputs/stage-2.6a/design.md), [evidence.json](../outputs/stage-2.6a/evidence.json)) and **Stage 2.7 operational release** ([wpai-exec-stage-2.7.zip](../outputs/wpai-exec-stage-2.7.zip), [stage-2.7-operational-maturity-handoff.md](stage-2.7-operational-maturity-handoff.md)).
+- **Remaining open / separately gated items:** Stage 2.6B live matched agent benchmarking remains **`OPEN`** (`live_provider_sessions = 0`, `authorized_now = 0`), and all Phase 3 capabilities (Section 8) remain unimplemented behind separate future gates.
 
 ---
 
@@ -507,7 +517,8 @@ flowchart TD
     S24 --> S26A[Stage 2.6A: Offline benchmark]
     S25 --> S26B[Stage 2.6B: Live route-qualified benchmark]
     S26A --> S26B
-    S26A --> S27[Stage 2.7: Operational maturity and release]
+    S25 --> S27[Stage 2.7: Operational maturity and release]
+    S26A --> S27
     S27 --> S3[Phase 3: Separately gated expansions]
 ~~~
 
@@ -545,8 +556,9 @@ This roadmap is published to SEF main and linked from the root README. Stage 2.0
 
 # Stage 2.0 — Reusable execution core and first composable workflow
 
-**Priority:** First implementation stage  
-**Primary outcome:** W1 runs through the new reusable execution architecture without breaking existing public behavior.
+- **Status:** Completed on November 30, 2026 ([architecture](stage-2.0-architecture.md), [handoff](stage-2.0-handoff.md)).
+- **Priority:** First implementation stage
+- **Primary outcome:** W1 runs through the new reusable execution architecture without breaking existing public behavior.
 
 ### Objective
 
@@ -659,7 +671,8 @@ Complete only when a real W1 run passes through the registry, shared context, an
 
 # Stage 2.1 — Capability catalog and provider-neutral adapters
 
-**Dependency:** Stage 2.0 accepted.
+- **Status:** Completed on November 30, 2026 ([catalog and policy](stage-2.1-2.2-catalog-and-policy.md)).
+- **Dependency:** Stage 2.0 accepted.
 
 ### Objective
 
@@ -703,7 +716,8 @@ A caller can discover and invoke the first workflow through the shared catalog a
 
 # Stage 2.2 — Authorization policy, capability scopes, and resource governance
 
-**Dependency:** Stage 2.1 accepted.
+- **Status:** Completed on November 30, 2026 ([catalog and policy](stage-2.1-2.2-catalog-and-policy.md)).
+- **Dependency:** Stage 2.1 accepted.
 
 ### Objective
 
@@ -768,7 +782,8 @@ Policy and resource controls are enforced at the core boundary; composition cann
 
 # Stage 2.3 — Second real workflow and reuse proof
 
-**Dependency:** Stage 2.2 accepted.
+- **Status:** Completed on November 30, 2026 — selected `wpai.w2.release_integrity` `1.0.0` ([second workflow](stage-2.3-second-workflow.md)).
+- **Dependency:** Stage 2.2 accepted.
 
 ### Objective
 
@@ -806,7 +821,8 @@ A second useful workflow is complete without requiring a redesign or special-cas
 
 # Stage 2.4 — Agent-authored declarative workflow plans
 
-**Dependency:** Stages 2.1, 2.2, and 2.3 accepted.
+- **Status:** Completed on November 30, 2026 ([plans and trust boundaries](stage-2.4-2.5-plans-and-trust-boundaries.md)).
+- **Dependency:** Stages 2.1, 2.2, and 2.3 accepted.
 
 ### Objective
 
@@ -848,8 +864,9 @@ An agent can submit a data-only plan from approved capabilities. The core indepe
 
 # Stage 2.5 — Execution trust boundaries and backend qualification
 
-**Dependency:** Core, policy, and declarative-plan behavior are stable.  
-**Mandatory before:** Untrusted third-party operation code or capabilities whose safety depends on OS-enforced isolation.
+- **Status:** Completed on November 30, 2026 — Class A (`TrustedInProcessBackend`) and Win32 Job Object Class B (`ManagedSubprocessBackend`) qualified; Class C remains `NO-GO` ([plans and trust boundaries](stage-2.4-2.5-plans-and-trust-boundaries.md)).
+- **Dependency:** Core, policy, and declarative-plan behavior are stable.
+- **Mandatory before:** Untrusted third-party operation code or capabilities whose safety depends on OS-enforced isolation.
 
 ### Objective
 
@@ -895,7 +912,8 @@ SEF can state precisely which trust class an operation uses and which controls a
 
 # Stage 2.6 — Fresh end-to-end effectiveness and efficiency qualification
 
-**Dependency for the complete stage:** Stages 2.0–2.5 accepted; workload definitions and measurement schema stable. Stage 2.6A may be conducted after Stages 2.0–2.4. Stage 2.6B additionally requires a separately qualified agent-client/provider route and explicit Human Director authorization for the exact live sessions, targets, and budget.
+- **Status:** Stage 2.6A (offline controlled benchmark) completed on November 30, 2026 ([design](../outputs/stage-2.6a/design.md), [evidence](../outputs/stage-2.6a/evidence.json)); Stage 2.6B (live matched agent benchmark) remains **`OPEN`** (`live_provider_sessions = 0`, `authorized_now = 0`).
+- **Dependency for the complete stage:** Stages 2.0–2.5 accepted; workload definitions and measurement schema stable. Stage 2.6A may be conducted after Stages 2.0–2.4. Stage 2.6B additionally requires a separately qualified agent-client/provider route and explicit Human Director authorization for the exact live sessions, targets, and budget.
 
 ### Objective
 
@@ -949,7 +967,8 @@ Separate framework cost from model planning/interpretation cost. Include setup, 
 
 # Stage 2.7 — Reliability, packaging, documentation, and operational maturity
 
-**Dependency:** Core workflows, policies, trust declarations, and Stage 2.6A offline benchmark qualification are stable. Stage 2.6B live provider benchmarking is a separately gated evidence activity; it does not block packaging/release of the framework when no route is qualified or authorized, but no live agent-efficiency or generalized savings claim may be made while 2.6B remains open.
+- **Status:** Completed on November 30, 2026 — `wpai-exec` `1.0.0` packaged, clean-install verified, and published ([handoff](stage-2.7-operational-maturity-handoff.md), [package](../outputs/wpai-exec-stage-2.7.zip)).
+- **Dependency:** Core workflows, policies, trust declarations, and Stage 2.6A offline benchmark qualification are stable. Stage 2.6B live provider benchmarking is a separately gated evidence activity; it does not block packaging/release of the framework when no route is qualified or authorized, but no live agent-efficiency or generalized savings claim may be made while 2.6B remains open.
 
 ### Objective
 
@@ -1234,22 +1253,15 @@ Provider qualification, write authority, third-party execution, persistent jobs,
 
 ## 13. Immediate next action
 
-The next implementation objective is **Stage 2.0 — Reusable execution core and first composable workflow**.
+Stages **2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6A, and 2.7** (`wpai-exec` `1.0.0`) are complete and verified on `main` (see [stage-2.7-operational-maturity-handoff.md](stage-2.7-operational-maturity-handoff.md)).
 
-Before implementation begins, derive a Stage 2.0 goal from this Revision 1.1 roadmap. It must:
+No further unapproved implementation or live provider activity is scheduled automatically. Any subsequent objective must be explicitly scoped and authorized behind one of two separate gates:
 
-1. Verify the post-roadmap main SHA.
-2. Resolve the accepted canonical Constitution `main` at invocation start; record its full SHA and validate its source/version/manifest. The Revision 1.1 assessment reference was v6.25.0 at `8c5c2f48f0344f5e2dbbde265624704e4f891cc4`, but later invocations must follow the then-current accepted revision.
-3. Preserve W1 and MCP contracts.
-4. Introduce only the minimum registry, shared context, and deterministic workflow runner needed to compose W1.
-5. Apply the CGP-inspired principles in Section 5 without copying CGP package/runtime infrastructure.
-6. Use one scheduler for W1 DAG concurrency; preserve identity prerequisites, independent local/remote continuation, and all twelve W1 field semantics.
-7. Define JSON-compatible closed contracts with exact operation-version pins; review subprocess environment/credential profiles.
-8. Preserve security boundaries and provider authorization counters; make no live provider calls.
-9. Test lifecycle, cancellation, stuck workers, reservations, failure isolation, and concurrency on both pinned Python versions.
-10. Produce a source-linked architecture note, handoff, and exact verification evidence.
-11. Stop if the actual baseline or code materially differs from the reviewed design; reconcile before editing.
+1. **Stage 2.6B — Live matched agent benchmark (`OPEN`):** Requires (a) independent qualification of a concrete agent-client/provider route for exact client/version identity, account/credential boundaries, process/pipe lifecycle, data disclosure, and usage telemetry (Stage 1.15's cached Antigravity ACP route remains `NO-GO`), and (b) explicit Human Director authorization for exact routes, model versions, session count, target data, and total budget before any live inference runs. Until 2.6B passes, no live agent-efficiency or generalized savings claim may be made.
+2. **Phase 3 expansions (Section 8.1–8.6):** Write-capable operations, long-running/resumable workflows, third-party Class C operation packages, provider-specific native routes, remote/distributed execution, and autonomous scheduling each require their own dedicated design, threat model, and Human Director approval before implementation begins.
+
+Every future invocation must resolve and verify the then-current accepted canonical WPAI Constitution `main` SHA at invocation start, preserve all frozen historical artifacts (`outputs/stage-1.15/historical.sha256`), and maintain `repo_health_v1`, `release_integrity_v1`, and MCP (`2025-06-18`, `2025-11-25`, `2026-07-28`) compatibility unless a deliberate migration is approved.
 
 **The agent decides what work is needed. SEF validates the request and provides the controlled machinery to execute it. The result must be bounded, observable, and verifiable.**
 
-That is the system this roadmap is intended to build.
+That is the system this roadmap builds and governs.

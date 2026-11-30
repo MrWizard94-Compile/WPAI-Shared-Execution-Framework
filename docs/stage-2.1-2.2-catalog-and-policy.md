@@ -2,7 +2,7 @@
 
 - **Stages:** 2.1 (Capability catalog and provider-neutral adapters) and 2.2 (Authorization policy, capability scopes, and resource governance)
 - **Modules:** [execution_catalog.py](../work/wpai-exec/execution_catalog.py), [execution_policy.py](../work/wpai-exec/execution_policy.py), [execution_core.py](../work/wpai-exec/execution_core.py), [wpai_exec.py](../work/wpai-exec/wpai_exec.py)
-- **Related Documents:** [Roadmap Revision 1.1](ROADMAP.md) · [Stage 2.0 Architecture](stage-2.0-architecture.md) · [Stage 2.7 Operational Handoff](stage-2.7-operational-maturity-handoff.md)
+- **Related Documents:** [Roadmap Revision 1.2](ROADMAP.md) · [Stage 2.0 Architecture](stage-2.0-architecture.md) · [Stage 2.7 Operational Handoff](stage-2.7-operational-maturity-handoff.md)
 
 ---
 

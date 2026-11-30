@@ -581,6 +581,7 @@ def main(argv=None, *, host: ExecutionHost | None = None, catalog: WorkflowCatal
     cli_w2.add_argument("--target", default=W2_DEFAULT_TARGET)
     cli_w2.add_argument("--profile", default="sef_readonly_v1")
     cli_w2.add_argument("--receipt", action="store_true", help="include redacted execution receipt")
+    cli_w2.add_argument("--require-clean", action="store_true", help="exit 2 unless verdict is clean with zero findings")
 
     cli_cat = commands.add_parser("catalog", help="discover authorized workflows and contracts")
     cat_sub = cli_cat.add_subparsers(dest="catalog_action", required=True)
@@ -667,7 +668,13 @@ def main(argv=None, *, host: ExecutionHost | None = None, catalog: WorkflowCatal
             payload = {"contract": W2_CONTRACT, "status": "REFUSED", "reason": exc.code, "message": exc.message}
             raw = compact(payload)
         print(raw)
-        return 0 if payload["status"] == "OK" else 2
+        if payload["status"] != "OK":
+            return 2
+        if args.require_clean:
+            verdict_obj = ((payload.get("facts") or {}).get("08_release_verdict") or {}).get("value") or {}
+            if verdict_obj.get("verdict") != "clean" or verdict_obj.get("finding_count") != 0:
+                return 2
+        return 0
 
     if args.command == "catalog":
         try:
