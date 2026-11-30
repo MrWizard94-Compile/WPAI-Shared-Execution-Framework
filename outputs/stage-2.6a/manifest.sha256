@@ -1,0 +1,5 @@
+0e927dc8ff49f21f89ac8c7e1f1ffe01b767d1a1628f642df1fe1e6737f59d01  outputs/stage-2.6a/design.md
+0cc26baa8fe83f6041e8e7bfcf57b4e6883b2370782782907e4e0dd2ddd93e39  outputs/stage-2.6a/evidence.json
+8e757bcc26767f193c8be0a110fe6af70ee5397ba8a7a24c39a7f7713e258d07  work/benchmarks/stage-2.6a/benchmark.py
+6df93736f60436600ecbf1d488b6b42b04e85ae286329e93ddcc5ffd78dfd94b  work/benchmarks/stage-2.6a/public_evidence.py
+d8a6300b26af780e818a98729d7c83dca7648f2b59083daa7e207951bc587971  work/benchmarks/stage-2.6a/tests/test_stage_2_6a.py

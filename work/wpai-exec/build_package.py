@@ -11,9 +11,15 @@ SOURCE = Path(__file__).resolve().parent
 REPOSITORY = SOURCE.parents[1]
 PACKAGE_FILES = (
     "README.md",
+    "declarative_plans.py",
+    "execution_backends.py",
+    "execution_catalog.py",
     "execution_contracts.py",
     "execution_core.py",
+    "execution_policy.py",
+    "release_integrity.py",
     "repo_health.py",
+    "shared_primitives.py",
     "wpai_exec.py",
 )
 
@@ -23,7 +29,9 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     members = {name: (SOURCE / name).read_bytes() for name in PACKAGE_FILES}
-    members["W1-objective.txt"] = (REPOSITORY / "outputs" / "W1-objective.txt").read_bytes()
+    w1_obj_repo = REPOSITORY / "outputs" / "W1-objective.txt"
+    w1_obj_local = SOURCE / "W1-objective.txt"
+    members["W1-objective.txt"] = (w1_obj_repo if w1_obj_repo.is_file() else w1_obj_local).read_bytes()
     for path in sorted((SOURCE / "tests").glob("test_*.py")):
         members[f"tests/{path.name}"] = path.read_bytes()
     members["MANIFEST.sha256"] = "".join(

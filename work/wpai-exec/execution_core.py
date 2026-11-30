@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from copy import deepcopy
 from dataclasses import dataclass, field
+import hashlib
 import heapq
+import json
 import math
 import threading
 import time
@@ -12,6 +14,7 @@ from types import MappingProxyType
 from typing import Any, Callable
 from uuid import uuid4
 
+from execution_backends import BackendRefusalError, BackendRegistry
 from execution_contracts import (
     CAPABILITY_RE,
     ContractValidationError,
@@ -27,6 +30,13 @@ from execution_contracts import (
     validate_against_schema,
     validate_json_value,
     validate_schema_definition,
+)
+from execution_policy import (
+    HostResourceCeilings,
+    PolicyEngine,
+    PolicyProfile,
+    PolicyViolationError,
+    TargetDescriptor,
 )
 
 
@@ -227,10 +237,12 @@ class WorkflowBudget:
             val = getattr(self, name)
             if type(val) not in (int, float) or type(val) is bool or not math.isfinite(val) or val <= 0:
                 raise WorkflowPreflightError("invalid_budget", f"{name} must be positive and finite")
-        for name in ("max_active_steps", "max_subprocesses", "max_capture_bytes", "max_result_bytes"):
+        for name in ("max_active_steps", "max_capture_bytes", "max_result_bytes"):
             val = getattr(self, name)
             if type(val) is not int or val <= 0:
                 raise WorkflowPreflightError("invalid_budget", f"{name} must be a positive integer")
+        if type(self.max_subprocesses) is not int or self.max_subprocesses < 0:
+            raise WorkflowPreflightError("invalid_budget", "max_subprocesses must be a non-negative integer")
         if self.max_result_bytes > 512 * 1024:
             raise WorkflowPreflightError("invalid_budget", "max_result_bytes exceeds host limit")
 
@@ -263,6 +275,7 @@ class CompiledWorkflowPlan:
     dependencies: MappingProxyType[str, tuple[DependencySpec, ...]]
     dependents: MappingProxyType[str, tuple[str, ...]]
     descriptors: MappingProxyType[str, OperationDescriptor]
+    plan_digest: str = ""
 
 
 class ProcessLifecycleTracker:
@@ -357,6 +370,9 @@ class ExecutionContext:
         wall_clock: Callable[[], str],
         external_cancellation: threading.Event | None,
         process_factory: Callable[["ExecutionContext"], Any],
+        target_resolver: Callable[[str], TargetDescriptor] | None = None,
+        host_reserve_subprocess: Callable[[], None] | None = None,
+        host_release_subprocess: Callable[[], None] | None = None,
     ):
         self.run_id = run_id
         self.workflow_id = workflow_id
@@ -378,8 +394,16 @@ class ExecutionContext:
         self._evidence: list[dict[str, Any]] = []
         self._cleanup_callbacks: list[Callable[[], None]] = []
         self._owned_workers: dict[str, threading.Thread] = {}
+        self._target_resolver = target_resolver
+        self.host_reserve_subprocess = host_reserve_subprocess
+        self.host_release_subprocess = host_release_subprocess
         self.process_tracker = ProcessLifecycleTracker()
         self.process = process_factory(self)
+
+    def resolve_target(self, target_id: str) -> TargetDescriptor:
+        if self._target_resolver is None:
+            raise PolicyViolationError("denied_target", f"No target resolver available for {target_id!r}")
+        return self._target_resolver(target_id)
 
     @property
     def clock(self) -> Callable[[], float]:
@@ -535,6 +559,42 @@ class WorkflowRunResult:
     topological_order: tuple[str, ...]
     measurements: MappingProxyType[str, Any]
     events: tuple[dict[str, Any], ...]
+    plan_digest: str = ""
+    host_id: str = ""
+
+    def to_execution_receipt(self) -> dict[str, Any]:
+        """Return a redacted, bounded, JSON-compatible machine-readable execution receipt (Stage 2.7)."""
+        step_summaries = {}
+        for sid in self.topological_order:
+            rec = self.steps.get(sid, {})
+            step_summaries[sid] = {
+                "operation_id": rec.get("operation_id"),
+                "operation_version": rec.get("operation_version"),
+                "state": rec.get("state"),
+                "state_history": list(rec.get("state_history", ())),
+                "failure_kind": rec.get("failure_kind"),
+                "failure_reason": rec.get("failure_reason"),
+                "incomplete_evidence": bool(rec.get("incomplete_evidence", False)),
+            }
+        return {
+            "schema": "wpai.execution_receipt.v1",
+            "run_id": self.run_id,
+            "workflow_id": self.workflow_id,
+            "workflow_version": self.workflow_version,
+            "plan_digest": self.plan_digest,
+            "host_id": self.host_id,
+            "host_ceiling_scope": "process_local_execution_host_instance",
+            "state": self.state,
+            "state_history": list(self.state_history),
+            "refusal_code": self.refusal_code,
+            "refusal_message": self.refusal_message,
+            "cancel_reason": self.cancel_reason,
+            "opened_at": self.opened_at,
+            "closed_at": self.closed_at,
+            "topological_order": list(self.topological_order),
+            "steps": step_summaries,
+            "measurements": dict(self.measurements),
+        }
 
 
 def _narrowed_fields_from_condition(condition: StepCondition | None) -> set[tuple[str, str]]:
@@ -863,15 +923,119 @@ def compile_workflow_plan(
     ranks = MappingProxyType({sid: idx for idx, sid in enumerate(topo_tuple)})
     frozen_dependents = MappingProxyType({sid: tuple(sorted(dependents_acc[sid])) for sid in sorted(dependents_acc)})
 
+    # Deep-copy mutable structures inside WorkflowDefinition and WorkflowSteps so post-compile caller mutation cannot alter plan identity.
+    frozen_steps_by_id: dict[str, WorkflowStep] = {}
+    for sid in topo_tuple:
+        orig_step = step_map[sid]
+        copied_inputs: dict[str, InputBinding] = {}
+        for k in sorted(orig_step.inputs):
+            b = orig_step.inputs[k]
+            copied_inputs[k] = LiteralInput(deepcopy(b.value)) if isinstance(b, LiteralInput) else b
+        frozen_steps_by_id[sid] = WorkflowStep(
+            step_id=orig_step.step_id,
+            operation_id=orig_step.operation_id,
+            operation_version=orig_step.operation_version,
+            depends_on=normalized_deps[sid],
+            inputs=copied_inputs,
+            when=deepcopy(orig_step.when),
+        )
+
+    frozen_workflow = WorkflowDefinition(
+        workflow_id=workflow.workflow_id,
+        version=workflow.version,
+        description=workflow.description,
+        input_schema=deepcopy(workflow.input_schema),
+        output_schema=deepcopy(workflow.output_schema),
+        allowed_targets=tuple(workflow.allowed_targets),
+        target_input_field=workflow.target_input_field,
+        allowed_capabilities=tuple(workflow.allowed_capabilities),
+        budget=workflow.budget,
+        steps=tuple(frozen_steps_by_id[sid] for sid in topo_tuple),
+        output_step_id=workflow.output_step_id,
+    )
+    digest = _compute_plan_digest(frozen_workflow, topo_tuple, normalized_deps)
+
     return CompiledWorkflowPlan(
-        workflow=workflow,
+        workflow=frozen_workflow,
         topological_order=topo_tuple,
         topological_ranks=ranks,
-        step_map=MappingProxyType(dict(step_map)),
+        step_map=MappingProxyType(frozen_steps_by_id),
         dependencies=MappingProxyType(normalized_deps),
         dependents=frozen_dependents,
         descriptors=MappingProxyType(descriptors),
+        plan_digest=digest,
     )
+
+
+def _binding_to_canonical(binding: InputBinding) -> dict[str, Any]:
+    if isinstance(binding, LiteralInput):
+        return {"kind": "literal", "value": binding.value}
+    if isinstance(binding, WorkflowInputRef):
+        return {"kind": "workflow_input", "field": binding.field}
+    if isinstance(binding, StepOutputRef):
+        return {"kind": "step_output", "step_id": binding.step_id, "field": binding.field, "optional": binding.optional}
+    if isinstance(binding, StepDispositionRef):
+        return {"kind": "step_disposition", "step_id": binding.step_id}
+    raise TypeError(f"Unsupported binding: {binding!r}")
+
+
+def _condition_to_canonical(cond: StepCondition | None) -> dict[str, Any] | None:
+    if cond is None:
+        return None
+    if isinstance(cond, FieldPresent):
+        return {"op": "field_present", "step_id": cond.step_id, "field": cond.field}
+    if isinstance(cond, FieldAbsent):
+        return {"op": "field_absent", "step_id": cond.step_id, "field": cond.field}
+    if isinstance(cond, FieldEquals):
+        return {"op": "field_equals", "left": _binding_to_canonical(cond.left), "right": _binding_to_canonical(cond.right)}
+    if isinstance(cond, FieldNotEquals):
+        return {"op": "field_not_equals", "left": _binding_to_canonical(cond.left), "right": _binding_to_canonical(cond.right)}
+    if isinstance(cond, AllOf):
+        return {"op": "all_of", "conditions": [_condition_to_canonical(c) for c in cond.conditions]}
+    if isinstance(cond, AnyOf):
+        return {"op": "any_of", "conditions": [_condition_to_canonical(c) for c in cond.conditions]}
+    raise TypeError(f"Unsupported condition: {cond!r}")
+
+
+def _compute_plan_digest(
+    workflow: WorkflowDefinition,
+    topo_order: tuple[str, ...],
+    normalized_deps: dict[str, tuple[DependencySpec, ...]],
+) -> str:
+    step_lookup = {s.step_id: s for s in workflow.steps}
+    canonical_doc = {
+        "workflow_id": workflow.workflow_id,
+        "version": workflow.version,
+        "input_schema": workflow.input_schema,
+        "output_schema": workflow.output_schema,
+        "allowed_targets": sorted(workflow.allowed_targets),
+        "target_input_field": workflow.target_input_field,
+        "allowed_capabilities": sorted(workflow.allowed_capabilities),
+        "budget": {
+            "deadline_seconds": workflow.budget.deadline_seconds,
+            "command_deadline_seconds": workflow.budget.command_deadline_seconds,
+            "cleanup_grace_seconds": workflow.budget.cleanup_grace_seconds,
+            "max_active_steps": workflow.budget.max_active_steps,
+            "max_subprocesses": workflow.budget.max_subprocesses,
+            "max_capture_bytes": workflow.budget.max_capture_bytes,
+            "max_result_bytes": workflow.budget.max_result_bytes,
+        },
+        "output_step_id": workflow.output_step_id,
+        "topological_order": list(topo_order),
+        "steps": [
+            {
+                "step_id": sid,
+                "operation_id": step_lookup[sid].operation_id,
+                "operation_version": step_lookup[sid].operation_version,
+                "depends_on": [{"step_id": d.step_id, "mode": d.mode} for d in normalized_deps[sid]],
+                "inputs": {k: _binding_to_canonical(step_lookup[sid].inputs[k]) for k in sorted(step_lookup[sid].inputs)},
+                "when": _condition_to_canonical(step_lookup[sid].when),
+            }
+            for sid in topo_order
+        ],
+    }
+    raw = json.dumps(canonical_doc, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False).encode("ascii")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def _contains_incomplete_fact(value: Any) -> bool:
@@ -894,6 +1058,9 @@ class ExecutionHost:
         workflows: tuple[WorkflowDefinition, ...] = (),
         max_active_steps: int = 6,
         max_active_runs: int = 1,
+        max_owned_subprocesses: int = 64,
+        policy_engine: PolicyEngine | None = None,
+        backend_registry: BackendRegistry | None = None,
         process_factory: Callable[[ExecutionContext], Any] | None = None,
         clock: Callable[[], float] = time.monotonic,
         wall_clock: Callable[[], str] | None = None,
@@ -912,13 +1079,24 @@ class ExecutionHost:
             self.registry.seal()
         self.max_active_steps = max_active_steps
         self.max_active_runs = max_active_runs
+        self.ceilings = HostResourceCeilings(
+            max_active_runs=max_active_runs,
+            max_active_steps=max_active_steps,
+            max_owned_subprocesses=max_owned_subprocesses,
+        )
+        self.policy_engine = policy_engine or PolicyEngine()
+        self.backend_registry = backend_registry or BackendRegistry()
         self._default_clock = clock
         self._default_wall_clock = wall_clock or (lambda: time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime()))
         self._default_process_factory = process_factory or (lambda _ctx: None)
 
         self._lock = threading.Condition()
+        self._shut_down = False
+        self._live_contexts: dict[str, ExecutionContext] = {}
         self._active_runs: dict[str, RunReservation] = {}
         self._active_steps: dict[str, StepReservation] = {}
+        self._active_owned_subprocesses = 0
+        self._peak_owned_subprocesses = 0
         self._retained_incomplete_runs: dict[str, set[str]] = {}
         self._total_step_acquisitions = 0
         self._total_step_releases = 0
@@ -928,6 +1106,53 @@ class ExecutionHost:
         for wf in workflows:
             self.register_workflow(wf)
 
+    @property
+    def is_shut_down(self) -> bool:
+        with self._lock:
+            return self._shut_down
+
+    def shutdown(self, grace_seconds: float = 2.0) -> dict[str, Any]:
+        """Signal all active runs to cancel, block future admissions, and wait bounded grace for terminal cleanup."""
+        with self._lock:
+            self._shut_down = True
+            contexts = list(self._live_contexts.values())
+        for live_ctx in contexts:
+            live_ctx.signal_cancel("host_shutdown")
+        deadline = time.monotonic() + max(0.0, grace_seconds)
+        with self._lock:
+            self._lock.notify_all()
+            while (self._active_runs or self._active_steps or self._active_owned_subprocesses > 0):
+                rem = deadline - time.monotonic()
+                if rem <= 0:
+                    break
+                self._lock.wait(timeout=min(rem, 0.02))
+            return {
+                "host_id": self.host_id,
+                "shut_down": True,
+                "active_runs": len(self._active_runs),
+                "active_steps": len(self._active_steps),
+                "active_owned_subprocesses": self._active_owned_subprocesses,
+                "clean": (
+                    len(self._active_runs) == 0
+                    and len(self._active_steps) == 0
+                    and self._active_owned_subprocesses == 0
+                ),
+            }
+
+    def _reserve_host_subprocess(self) -> None:
+        with self._lock:
+            if self._active_owned_subprocesses >= self.ceilings.max_owned_subprocesses:
+                raise RuntimeError("host_subprocess_ceiling_exceeded")
+            self._active_owned_subprocesses += 1
+            if self._active_owned_subprocesses > self._peak_owned_subprocesses:
+                self._peak_owned_subprocesses = self._active_owned_subprocesses
+
+    def _release_host_subprocess(self) -> None:
+        with self._lock:
+            if self._active_owned_subprocesses > 0:
+                self._active_owned_subprocesses -= 1
+            self._lock.notify_all()
+
     def register_workflow(self, workflow: WorkflowDefinition) -> CompiledWorkflowPlan:
         if workflow.workflow_id in self._workflows:
             raise WorkflowPreflightError("duplicate_workflow_id", f"Duplicate workflow: {workflow.workflow_id!r}")
@@ -935,11 +1160,19 @@ class ExecutionHost:
         self._workflows[workflow.workflow_id] = plan
         return plan
 
+    def get_compiled_workflow(self, workflow_id: str) -> CompiledWorkflowPlan | None:
+        return self._workflows.get(workflow_id)
+
+    def list_compiled_workflows(self) -> tuple[CompiledWorkflowPlan, ...]:
+        return tuple(self._workflows[wid] for wid in sorted(self._workflows))
+
     def accounting_snapshot(self) -> dict[str, int]:
         with self._lock:
             return {
                 "active_runs": len(self._active_runs),
                 "active_steps": len(self._active_steps),
+                "active_owned_subprocesses": self._active_owned_subprocesses,
+                "peak_owned_subprocesses": self._peak_owned_subprocesses,
                 "total_step_acquisitions": self._total_step_acquisitions,
                 "total_step_releases": self._total_step_releases,
                 "peak_active_steps": self._peak_active_steps,
@@ -976,6 +1209,8 @@ class ExecutionHost:
         *,
         cancellation: threading.Event | None = None,
         caller_context: dict[str, Any] | None = None,
+        policy: str | PolicyProfile | None = None,
+        requested_hard_controls: tuple[str, ...] = (),
         clock: Callable[[], float] | None = None,
         wall_clock: Callable[[], str] | None = None,
         process_factory: Callable[[ExecutionContext], Any] | None = None,
@@ -989,6 +1224,11 @@ class ExecutionHost:
         run_id = f"run-{uuid4().hex}"
         state_history = ["VALIDATING"]
 
+        if self.is_shut_down:
+            return self._refused_result(
+                run_id, str(workflow_id), str(version), state_history,
+                "host_shut_down", "ExecutionHost has been shut down", opened_at, effective_wall(),
+            )
         if type(workflow_id) is not str or not OPERATION_ID_RE.fullmatch(workflow_id):
             return self._refused_result(
                 run_id, str(workflow_id), str(version), state_history,
@@ -1020,6 +1260,9 @@ class ExecutionHost:
             opened_at=opened_at,
             cancellation=cancellation,
             caller_context=caller_context or {"adapter": "internal"},
+            policy=policy,
+            is_declarative_plan=False,
+            requested_hard_controls=requested_hard_controls,
             clock=effective_clock,
             wall_clock=effective_wall,
             process_factory=process_factory or self._default_process_factory,
@@ -1032,6 +1275,10 @@ class ExecutionHost:
         *,
         cancellation: threading.Event | None = None,
         caller_context: dict[str, Any] | None = None,
+        policy: str | PolicyProfile | None = None,
+        is_declarative_plan: bool = False,
+        requested_hard_controls: tuple[str, ...] = (),
+        expected_plan_digest: str | None = None,
         clock: Callable[[], float] | None = None,
         wall_clock: Callable[[], str] | None = None,
         process_factory: Callable[[ExecutionContext], Any] | None = None,
@@ -1046,12 +1293,25 @@ class ExecutionHost:
         state_history = ["VALIDATING"]
         wf_id = getattr(workflow, "workflow_id", "<invalid>")
         wf_ver = getattr(workflow, "version", "<invalid>")
+        if self.is_shut_down:
+            return self._refused_result(
+                run_id, str(wf_id), str(wf_ver), state_history,
+                "host_shut_down", "ExecutionHost has been shut down", opened_at, effective_wall(),
+            )
         try:
             plan = compile_workflow_plan(workflow, self.registry, host_max_active_steps=self.max_active_steps)
         except WorkflowPreflightError as exc:
             return self._refused_result(
                 run_id, str(wf_id), str(wf_ver), state_history,
                 exc.code, exc.message, opened_at, effective_wall(),
+            )
+        if expected_plan_digest is not None and plan.plan_digest != expected_plan_digest:
+            return self._refused_result(
+                run_id, plan.workflow.workflow_id, plan.workflow.version, state_history,
+                "plan_digest_mismatch",
+                "Submitted plan mutated after validation; digest mismatch refused",
+                opened_at, effective_wall(),
+                plan_digest=plan.plan_digest,
             )
         return self._execute_compiled_plan(
             plan,
@@ -1061,6 +1321,9 @@ class ExecutionHost:
             opened_at=opened_at,
             cancellation=cancellation,
             caller_context=caller_context or {"adapter": "internal"},
+            policy=policy,
+            is_declarative_plan=is_declarative_plan,
+            requested_hard_controls=requested_hard_controls,
             clock=effective_clock,
             wall_clock=effective_wall,
             process_factory=process_factory or self._default_process_factory,
@@ -1076,6 +1339,8 @@ class ExecutionHost:
         message: str,
         opened_at: str,
         closed_at: str,
+        *,
+        plan_digest: str = "",
     ) -> WorkflowRunResult:
         state_history.append("REFUSED")
         return WorkflowRunResult(
@@ -1100,6 +1365,8 @@ class ExecutionHost:
                 "provider_usage": "unavailable",
             }),
             events=(),
+            plan_digest=plan_digest,
+            host_id=self.host_id,
         )
 
     def _execute_compiled_plan(
@@ -1112,11 +1379,36 @@ class ExecutionHost:
         opened_at: str,
         cancellation: threading.Event | None,
         caller_context: dict[str, Any],
+        policy: str | PolicyProfile | None = None,
+        is_declarative_plan: bool = False,
+        requested_hard_controls: tuple[str, ...] = (),
         clock: Callable[[], float],
         wall_clock: Callable[[], str],
         process_factory: Callable[[ExecutionContext], Any],
     ) -> WorkflowRunResult:
         workflow = plan.workflow
+
+        # Verify every step maps to a qualified backend and enforce PolicyEngine preflight before any step starts.
+        try:
+            for desc in plan.descriptors.values():
+                self.backend_registry.resolve(desc.resources.trust_class)
+            if policy is not None or is_declarative_plan or requested_hard_controls:
+                resolved_policy = self.policy_engine.resolve_profile(policy)
+                self.policy_engine.authorize_compiled_plan(
+                    plan,
+                    policy=resolved_policy,
+                    host_ceilings=self.ceilings,
+                    backend_registry=self.backend_registry,
+                    is_declarative_plan=is_declarative_plan,
+                    requested_hard_controls=requested_hard_controls,
+                )
+        except (PolicyViolationError, BackendRefusalError) as exc:
+            return self._refused_result(
+                run_id, workflow.workflow_id, workflow.version, state_history,
+                exc.code, exc.message, opened_at, wall_clock(),
+                plan_digest=plan.plan_digest,
+            )
+
         input_bounds = SerializationBounds(max_bytes=min(16 * 1024, workflow.budget.max_result_bytes))
         try:
             validate_against_schema(initial_inputs, workflow.input_schema, bounds=input_bounds)
@@ -1124,6 +1416,7 @@ class ExecutionHost:
             return self._refused_result(
                 run_id, workflow.workflow_id, workflow.version, state_history,
                 "invalid_arguments", exc.message, opened_at, wall_clock(),
+                plan_digest=plan.plan_digest,
             )
 
         if workflow.target_input_field is not None:
@@ -1132,17 +1425,27 @@ class ExecutionHost:
                 return self._refused_result(
                     run_id, workflow.workflow_id, workflow.version, state_history,
                     "denied_target", f"Target {requested_target!r} is not authorized", opened_at, wall_clock(),
+                    plan_digest=plan.plan_digest,
                 )
 
         state_history.append("PLANNED")
 
         with self._lock:
+            if self._shut_down:
+                return self._refused_result(
+                    run_id, workflow.workflow_id, workflow.version, state_history,
+                    "host_shut_down",
+                    "ExecutionHost has been shut down",
+                    opened_at, wall_clock(),
+                    plan_digest=plan.plan_digest,
+                )
             if len(self._active_runs) >= self.max_active_runs:
                 return self._refused_result(
                     run_id, workflow.workflow_id, workflow.version, state_history,
                     "host_run_capacity_exhausted",
                     "ExecutionHost active-run ceiling reached",
                     opened_at, wall_clock(),
+                    plan_digest=plan.plan_digest,
                 )
             if len(self._active_steps) >= self.max_active_steps:
                 return self._refused_result(
@@ -1150,6 +1453,7 @@ class ExecutionHost:
                     "host_step_capacity_exhausted",
                     "ExecutionHost active-step ceiling reached",
                     opened_at, wall_clock(),
+                    plan_digest=plan.plan_digest,
                 )
             run_res = RunReservation(reservation_id=f"runres-{uuid4().hex}", run_id=run_id)
             self._active_runs[run_res.reservation_id] = run_res
@@ -1169,11 +1473,17 @@ class ExecutionHost:
                 wall_clock=wall_clock,
                 external_cancellation=cancellation,
                 process_factory=process_factory,
+                target_resolver=self.policy_engine.target_registry.resolve,
+                host_reserve_subprocess=self._reserve_host_subprocess,
+                host_release_subprocess=self._release_host_subprocess,
             )
         except Exception:
             with self._lock:
                 self._release_run_reservation_locked(run_res)
             raise
+
+        with self._lock:
+            self._live_contexts[run_id] = ctx
 
         records: dict[str, StepExecutionRecord] = {
             sid: StepExecutionRecord(
@@ -1312,7 +1622,8 @@ class ExecutionHost:
                     in_bounds = SerializationBounds(max_bytes=descriptor.resources.max_input_bytes)
                     validate_against_schema(step_inputs, descriptor.input_schema, bounds=in_bounds, path=f"{sid}.input")
 
-                    raw_output = descriptor.handler(ctx, step_inputs)
+                    backend = self.backend_registry.resolve(descriptor.resources.trust_class)
+                    raw_output = backend.execute(ctx, descriptor, step_inputs)
 
                     if ctx.is_cancelled() and records[sid].state == "RUNNING":
                         with self._lock:
@@ -1539,6 +1850,7 @@ class ExecutionHost:
                     terminal_state = "CANCELLED"
                 else:
                     terminal_state = self._classify_non_cancelled_outcome(plan, records)
+            self._live_contexts.pop(run_id, None)
 
             state_history.append(terminal_state)
             ctx.record_event("run_finished", state=terminal_state)
@@ -1602,6 +1914,8 @@ class ExecutionHost:
             topological_order=plan.topological_order,
             measurements=measurements,
             events=ctx.snapshot_events(),
+            plan_digest=plan.plan_digest,
+            host_id=self.host_id,
         )
 
     @staticmethod

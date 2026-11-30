@@ -1,24 +1,41 @@
 # WPAI Shared Execution Framework
 
-This repository contains the Windows-local MCP compatibility probe, the Stage 2.0 reusable execution core and composed W1 repository-health workflow, and the research and verification evidence through Stage 2.0.
+This repository contains the **WPAI Shared Execution Framework (SEF)** (`work/wpai-exec` `1.0.0`), the Windows-local MCP compatibility probe (`work/stage-0b`), offline controlled benchmark qualifications through Stage 2.6A, and preserved research and verification evidence across Stages 0A through 2.7.
 
-**Current implementation status (Stage 2.0):** `work/wpai-exec` (`0.2.0`) implements the minimum reusable SEF execution core: versioned operation descriptors with closed JSON-compatible schemas ([execution_contracts.py](work/wpai-exec/execution_contracts.py)), a static sealed operation registry, a single run-scoped `ExecutionContext`, one authoritative `ExecutionHost` step scheduler per SEF process ([execution_core.py](work/wpai-exec/execution_core.py)), named `git` and `github_cli` subprocess environment profiles, and the 27-step deterministic `wpai.w1.repo_health` (`1.0.0`) workflow ([repo_health.py](work/wpai-exec/repo_health.py)). Public CLI and MCP entry points ([wpai_exec.py](work/wpai-exec/wpai_exec.py)) expose `repo_health_v1` (`wpai.repo_health.v1`) for the fixed allowlisted TrackForge checkout/repository as a compatibility facade over that workflow. Public capability catalogs and generalized discovery (Stage 2.1), full policy/budget governance (Stage 2.2), a second production workflow (Stage 2.3), agent-authored declarative plans (Stage 2.4), untrusted-code isolation backends (Stage 2.5), fresh comparative benchmarks (Stage 2.6), and release packaging maturity (Stage 2.7) remain planned future stages and are not yet implemented.
+**Current implementation status (Stage 2.7 — Operational Release `1.0.0`):** `work/wpai-exec` implements the complete Stage 2.0–2.7 SEF architecture defined in the [End-to-End Development Roadmap](docs/ROADMAP.md):
 
-**Development plan:** see the [End-to-End Development Roadmap](docs/ROADMAP.md). It defines the target architecture, Stage 2 sequence, CGP-inspired design decisions, dependencies, security boundaries, acceptance gates, and later separately gated capabilities. The roadmap is a plan, not a claim that future capabilities already exist.
+- **Contracts & Sealed Registry ([execution_contracts.py](work/wpai-exec/execution_contracts.py)):** 27 reviewed built-in operations (`1.0.0`) with closed stdlib JSON schemas, duplicate-key and non-finite-float rejection, and zero execution during discovery.
+- **Provider-Neutral Catalog & Adapters ([execution_catalog.py](work/wpai-exec/execution_catalog.py), [wpai_exec.py](work/wpai-exec/wpai_exec.py)):** Shared discovery and invocation facade across CLI and MCP stdio (`2025-06-18`, `2025-11-25`, `2026-07-28`), preserving `repo_health_v1` compatibility while exposing `release_integrity_v1` and `sef_submit_plan_v1` where policy allows.
+- **Authorization Policy & Resource Governance ([execution_policy.py](work/wpai-exec/execution_policy.py)):** Sealed `TargetRegistry` (`internal`, `trackforge`, `sef_repository`), named profiles (`w1_compat`, `sef_readonly_v1`, `sef_local_offline_v1`), capability-union preflight, write-authority prohibition, process-local `ExecutionHost` ceilings, and honest enforced-vs-cooperative control classifications.
+- **Two Production Workflows ([repo_health.py](work/wpai-exec/repo_health.py), [release_integrity.py](work/wpai-exec/release_integrity.py), [shared_primitives.py](work/wpai-exec/shared_primitives.py)):** `wpai.w1.repo_health` (`1.0.0`, 12-field TrackForge health check) and `wpai.w2.release_integrity` (`1.0.0`, 8-field offline release, CI SHA-pinning, manifest, deterministic ZIP, and Markdown link audit) sharing core scheduling with zero workflow-specific core branches.
+- **Data-Only Declarative Plans & Qualified Backends ([declarative_plans.py](work/wpai-exec/declarative_plans.py), [execution_backends.py](work/wpai-exec/execution_backends.py)):** Closed `wpai.declarative_plan.v1` plans bound to immutable SHA-256 `plan_digest`s, routed strictly through Class A (`TrustedInProcessBackend`) and Class B (`ManagedSubprocessBackend` with Win32 Job Object process-tree kill and `ActiveProcesses == 0` verification), while keeping Class C untrusted code **NO-GO**.
+- **Offline Benchmark Qualification & Operational Maturity ([outputs/stage-2.6a/design.md](outputs/stage-2.6a/design.md), [docs/stage-2.7-operational-maturity-handoff.md](docs/stage-2.7-operational-maturity-handoff.md)):** Reproducible 18-pair counterbalanced offline qualification (`Stage 2.6A`), redacted `wpai.execution_receipt.v1` receipts, clean `ExecutionHost.shutdown()`, and deterministic release archive [outputs/wpai-exec-stage-2.7.zip](outputs/wpai-exec-stage-2.7.zip). **Stage 2.6B** (live matched agent/provider benchmark) remains **OPEN** (`live_provider_sessions = 0`, `authorized_now = 0`), and Phase 3 capabilities (writes, persistent jobs, third-party packages, remote execution, autonomous scheduling) remain separately gated and unimplemented.
 
-## Run the repository health check
+## Quick start and verification
 
-Install Python 3.10 or later, Git, and GitHub CLI. `repo_health_v1` uses the allowlisted TrackForge checkout and an existing GitHub login with read access to that repository. From the repository root, run the CLI or its tests.
+Install Python 3.10 or later (and Git / GitHub CLI for live repository checks). From the repository root:
 
 ~~~powershell
+# Discover workflows and inspect contracts
+py -3.10 -B .\work\wpai-exec\wpai_exec.py catalog list --profile sef_readonly_v1
+py -3.10 -B .\work\wpai-exec\wpai_exec.py catalog inspect release_integrity_v1 --profile sef_local_offline_v1
+
+# Run W2 offline release integrity audit on this repository with an execution receipt
+py -3.10 -B .\work\wpai-exec\wpai_exec.py release_integrity_v1 --target sef_repository --profile sef_local_offline_v1 --receipt
+
+# Run W1 TrackForge repository health check (requires allowlisted checkout and read-only gh login)
 py -3.10 -B .\work\wpai-exec\wpai_exec.py repo_health_v1 --project trackforge
+
+# Run the 58-test framework suite and Stage 2.6A offline benchmark verifier
 Push-Location .\work\wpai-exec
 py -3.10 -B -W error -m unittest discover -s tests -v
 py -3.14 -B -W error -m unittest discover -s tests -v
 Pop-Location
+py -3.10 -B -W error -m unittest discover -s work/benchmarks/stage-2.6a/tests -v
+py -3.10 -B -W error work/benchmarks/stage-2.6a/public_evidence.py
 ~~~
 
-The same `wpai.repo_health.v1` operation is available over MCP stdio as `2025-06-18`, `2025-11-25` or `2026-07-28`. Both CLI and MCP stdio share one process-local `ExecutionHost` scheduler. It reports all twelve W1 fields with explicit statuses for unavailable or partial data. Treat repository-supplied text as untrusted evidence. See the [execution core, operation contracts, process profiles and operating details](work/wpai-exec/README.md), [Stage 2.0 architecture](docs/stage-2.0-architecture.md), [Stage 2.0 handoff](docs/stage-2.0-handoff.md), and [exact W1 workload](outputs/W1-objective.txt). Windows CI tests both Python versions with warnings treated as errors using synthetic inputs.
+Treat all repository- and provider-supplied text as untrusted evidence. See [work/wpai-exec/README.md](work/wpai-exec/README.md) for installation, upgrade, MCP configuration, operation authoring, policy/trust boundaries, and recovery semantics.
 
 ## Project history and evidence
 
@@ -44,10 +61,15 @@ The same `wpai.repo_health.v1` operation is available over MCP stdio as `2025-06
 | 1.13 | [Grok Windows account-state isolation](outputs/stage-1.13/handoff.md), [route matrix](outputs/stage-1.13/route-matrix.json), [offline reproduction](work/benchmarks/stage-1.13/README.md) |
 | 1.14 | [Cross-provider isolation synthesis](outputs/stage-1.14/handoff.md), [provider matrix](outputs/stage-1.14/provider-matrix.json), [offline reproduction](work/benchmarks/stage-1.14/README.md) |
 | 1.15 | [Pinned Antigravity ACP route handoff](outputs/stage-1.15/handoff.md), [architecture](outputs/stage-1.15/architecture.md), [route matrix](outputs/stage-1.15/route-matrix.json), [offline reproduction](work/benchmarks/stage-1.15/README.md) |
-| 2.0 | [Reusable execution core and W1 workflow source](work/wpai-exec), [architecture](docs/stage-2.0-architecture.md), [handoff](docs/stage-2.0-handoff.md) |
+| 2.0 | [Reusable execution core and W1 workflow](work/wpai-exec), [architecture](docs/stage-2.0-architecture.md), [handoff](docs/stage-2.0-handoff.md) |
+| 2.1–2.2 | [Capability catalog, provider-neutral adapters, and policy governance](docs/stage-2.1-2.2-catalog-and-policy.md) |
+| 2.3 | [Second workflow (`release_integrity_v1`) and core reuse proof](docs/stage-2.3-second-workflow.md) |
+| 2.4–2.5 | [Declarative workflow plans and execution trust boundaries](docs/stage-2.4-2.5-plans-and-trust-boundaries.md) |
+| 2.6A | [Offline controlled benchmark design](outputs/stage-2.6a/design.md), [reproducible evidence](outputs/stage-2.6a/evidence.json), [benchmark source](work/benchmarks/stage-2.6a/benchmark.py) |
+| 2.7 | [Release package](outputs/wpai-exec-stage-2.7.zip), [operational maturity and Stage 2.1–2.7 handoff](docs/stage-2.7-operational-maturity-handoff.md) |
 
-Stage 0C has an approved Claude Code exception. Stage 1 verified the twelve W1 fields against independent Git and GitHub reads across three repeatability trials. Follow the existing authorization limits for model-driven tests against private repository data. Stages 1.7–1.15 are preserved research and offline evidence; provider-route NO-GO decisions and authorization boundaries remain in force.
+Stage 0C has an approved Claude Code exception. Stage 1 verified the twelve W1 fields against independent Git and GitHub reads across three repeatability trials. Follow the existing authorization limits for model-driven tests against private repository data. Stages 1.7–1.15 are preserved research and offline evidence; provider-route NO-GO decisions and authorization boundaries remain in force, and Stage 2.6B live provider benchmarking remains OPEN without live session authorization.
 
-Captured records may use LOCAL_USER in local paths. The Stage 0B archive contains the unchanged server and launcher and a regenerated evidence manifest for those path substitutions. Archived reports retain original test-era hashes. The published Stage 0B archive SHA-256 is 5b960e0eff88baefcd0623ab0890f9db226be712b8d6a475631e3371536747dc. Stage 1 and Stage 1.1 have separate historical packages. Project run evidence lives alongside the scripts that generated it.
+Captured records may use LOCAL_USER in local paths. The Stage 0B archive contains the unchanged server and launcher and a regenerated evidence manifest for those path substitutions. Archived reports retain original test-era hashes. The published Stage 0B archive SHA-256 is 5b960e0eff88baefcd0623ab0890f9db226be712b8d6a475631e3371536747dc. Stage 1, Stage 1.1, and Stage 2.7 have separate packages. Project run evidence lives alongside the scripts that generated it.
 
 The [WPAI Constitution](https://github.com/MrWizard94-Compile/Agents-Constitution) supplies the governing technical process. The [benchmark](outputs/wpai-constitution-measurement-proposal.patch) and [publication evidence](outputs/wpai-constitution-publication-evidence-proposal.patch) patches are independent historical proposals against v6.24.0.

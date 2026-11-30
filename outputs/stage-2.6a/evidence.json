@@ -1,0 +1,641 @@
+{
+  "generalized_savings_claimed": false,
+  "live_agent_efficiency_claimed": false,
+  "qualification_scope": "offline_controlled_framework_only",
+  "sample_size_rationale": "Six counterbalanced ABBAAB paired replications per scenario verify deterministic call-boundary consolidation, exact 12-field W1 and 8-field W2 oracle parity, byte bounds, and cleanup invariants. Offline replications cannot estimate live LLM token variance or provider turn counts.",
+  "schema": "wpai.benchmark.stage-2.6a-offline-qualification.v1",
+  "stage_2_6b_live_benchmark": {
+    "authorized_now": 0,
+    "live_provider_sessions": 0,
+    "qualified_routes": [],
+    "reason": "Requires independent agent-client route qualification and explicit Human Director session/budget approval.",
+    "stage_1_15_acp_route_status": "NO-GO",
+    "status": "OPEN"
+  },
+  "workloads": {
+    "w1_repo_health": {
+      "metrics": {
+        "agent_turns": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "turns",
+          "value": null
+        },
+        "cleanup_verified_rate": {
+          "classification": "directly_measured",
+          "source": "ExecutionHost.accounting_snapshot",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        "completeness_ratio": {
+          "classification": "directly_measured",
+          "source": "12/12 W1 fields verified",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        "control_caller_tool_calls": {
+          "classification": "directly_measured",
+          "source": "WorkflowCatalog.invoke_public counter",
+          "unit": "calls",
+          "value": 24
+        },
+        "control_serialized_bytes": {
+          "classification": "directly_measured",
+          "source": "UTF-8 wire output (not a proxy for model tokens)",
+          "unit": "bytes",
+          "value": 19868
+        },
+        "model_cache_creation_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "model_cached_input_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "model_call_count": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "calls",
+          "value": null
+        },
+        "model_input_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "model_output_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "operation_executions_per_run": {
+          "classification": "directly_measured",
+          "source": "ExecutionReceipt.measurements",
+          "unit": "operations",
+          "value": 24
+        },
+        "oracle_accuracy": {
+          "classification": "directly_measured",
+          "source": "12-field W1 snapshot oracle",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        "process_or_api_attempts_per_run": {
+          "classification": "directly_measured",
+          "source": "ProcessLifecycleTracker",
+          "unit": "attempts",
+          "value": 24
+        },
+        "provider_cost_usd": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "usd",
+          "value": null
+        },
+        "reasoning_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "treatment_caller_tool_calls": {
+          "classification": "directly_measured",
+          "source": "WorkflowCatalog.invoke_public counter",
+          "unit": "calls",
+          "value": 1
+        },
+        "treatment_serialized_bytes": {
+          "classification": "directly_measured",
+          "source": "UTF-8 wire output (not a proxy for model tokens)",
+          "unit": "bytes",
+          "value": 7412
+        }
+      },
+      "pairs": [
+        {
+          "control_calls": 24,
+          "control_result_bytes": 19868,
+          "matched": true,
+          "operation_executions": 24,
+          "oracle_exact": true,
+          "order": "control_first",
+          "pair_index": 1,
+          "process_or_api_attempts": 24,
+          "treatment_calls": 1,
+          "treatment_result_bytes": 7412,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 24,
+          "control_result_bytes": 19868,
+          "matched": true,
+          "operation_executions": 24,
+          "oracle_exact": true,
+          "order": "treatment_first",
+          "pair_index": 2,
+          "process_or_api_attempts": 24,
+          "treatment_calls": 1,
+          "treatment_result_bytes": 7412,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 24,
+          "control_result_bytes": 19868,
+          "matched": true,
+          "operation_executions": 24,
+          "oracle_exact": true,
+          "order": "treatment_first",
+          "pair_index": 3,
+          "process_or_api_attempts": 24,
+          "treatment_calls": 1,
+          "treatment_result_bytes": 7412,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 24,
+          "control_result_bytes": 19868,
+          "matched": true,
+          "operation_executions": 24,
+          "oracle_exact": true,
+          "order": "control_first",
+          "pair_index": 4,
+          "process_or_api_attempts": 24,
+          "treatment_calls": 1,
+          "treatment_result_bytes": 7412,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 24,
+          "control_result_bytes": 19868,
+          "matched": true,
+          "operation_executions": 24,
+          "oracle_exact": true,
+          "order": "control_first",
+          "pair_index": 5,
+          "process_or_api_attempts": 24,
+          "treatment_calls": 1,
+          "treatment_result_bytes": 7412,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 24,
+          "control_result_bytes": 19868,
+          "matched": true,
+          "operation_executions": 24,
+          "oracle_exact": true,
+          "order": "treatment_first",
+          "pair_index": 6,
+          "process_or_api_attempts": 24,
+          "treatment_calls": 1,
+          "treatment_result_bytes": 7412,
+          "verified_cleanup": true
+        }
+      ],
+      "pairs_completed": 6,
+      "policy_profile": "sef_readonly_v1",
+      "snapshot_sha256": "c1c25dacbbb7bdeaaef3319d5e40faf14b81ee16335d95ae313c3e29324250e8",
+      "unmatched_excluded_pairs": 0,
+      "workflow_id": "wpai.w1.repo_health",
+      "workflow_version": "1.0.0"
+    },
+    "w2_clean_release": {
+      "metrics": {
+        "agent_turns": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "turns",
+          "value": null
+        },
+        "cleanup_verified_rate": {
+          "classification": "directly_measured",
+          "source": "ExecutionHost.accounting_snapshot",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        "completeness_ratio": {
+          "classification": "directly_measured",
+          "source": "8/8 W2 fields verified",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        "control_caller_tool_calls": {
+          "classification": "directly_measured",
+          "source": "WorkflowCatalog.invoke_public counter",
+          "unit": "calls",
+          "value": 7
+        },
+        "control_serialized_bytes": {
+          "classification": "directly_measured",
+          "source": "UTF-8 wire output (not a proxy for model tokens)",
+          "unit": "bytes",
+          "value": 5818
+        },
+        "declarative_plan_caller_tool_calls": {
+          "classification": "directly_measured",
+          "source": "WorkflowCatalog.invoke_public counter",
+          "unit": "calls",
+          "value": 1
+        },
+        "declarative_plan_serialized_bytes": {
+          "classification": "directly_measured",
+          "source": "UTF-8 wire output (not a proxy for model tokens)",
+          "unit": "bytes",
+          "value": 2463
+        },
+        "model_cache_creation_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "model_cached_input_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "model_call_count": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "calls",
+          "value": null
+        },
+        "model_input_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "model_output_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "operation_executions_per_run": {
+          "classification": "directly_measured",
+          "source": "ExecutionReceipt.measurements",
+          "unit": "operations",
+          "value": 7
+        },
+        "oracle_accuracy": {
+          "classification": "directly_measured",
+          "source": "compute_independent_w2_oracle",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        "provider_cost_usd": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "usd",
+          "value": null
+        },
+        "reasoning_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "static_workflow_caller_tool_calls": {
+          "classification": "directly_measured",
+          "source": "WorkflowCatalog.invoke_public counter",
+          "unit": "calls",
+          "value": 1
+        },
+        "static_workflow_serialized_bytes": {
+          "classification": "directly_measured",
+          "source": "UTF-8 wire output (not a proxy for model tokens)",
+          "unit": "bytes",
+          "value": 2319
+        }
+      },
+      "oracle": {
+        "git_head_sha": null,
+        "has_git_metadata": false,
+        "manifest_entries_verified": 4,
+        "total_findings": 0,
+        "verdict": "clean",
+        "zip_archives_checked": 1
+      },
+      "pairs": [
+        {
+          "control_calls": 7,
+          "control_result_bytes": 5818,
+          "declarative_plan_calls": 1,
+          "declarative_plan_result_bytes": 2463,
+          "matched": true,
+          "oracle_exact": true,
+          "oracle_total_findings": 0,
+          "oracle_verdict": "clean",
+          "order": "control_first",
+          "pair_index": 1,
+          "static_workflow_calls": 1,
+          "static_workflow_result_bytes": 2319,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 7,
+          "control_result_bytes": 5818,
+          "declarative_plan_calls": 1,
+          "declarative_plan_result_bytes": 2463,
+          "matched": true,
+          "oracle_exact": true,
+          "oracle_total_findings": 0,
+          "oracle_verdict": "clean",
+          "order": "treatment_first",
+          "pair_index": 2,
+          "static_workflow_calls": 1,
+          "static_workflow_result_bytes": 2319,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 7,
+          "control_result_bytes": 5818,
+          "declarative_plan_calls": 1,
+          "declarative_plan_result_bytes": 2463,
+          "matched": true,
+          "oracle_exact": true,
+          "oracle_total_findings": 0,
+          "oracle_verdict": "clean",
+          "order": "treatment_first",
+          "pair_index": 3,
+          "static_workflow_calls": 1,
+          "static_workflow_result_bytes": 2319,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 7,
+          "control_result_bytes": 5818,
+          "declarative_plan_calls": 1,
+          "declarative_plan_result_bytes": 2463,
+          "matched": true,
+          "oracle_exact": true,
+          "oracle_total_findings": 0,
+          "oracle_verdict": "clean",
+          "order": "control_first",
+          "pair_index": 4,
+          "static_workflow_calls": 1,
+          "static_workflow_result_bytes": 2319,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 7,
+          "control_result_bytes": 5818,
+          "declarative_plan_calls": 1,
+          "declarative_plan_result_bytes": 2463,
+          "matched": true,
+          "oracle_exact": true,
+          "oracle_total_findings": 0,
+          "oracle_verdict": "clean",
+          "order": "control_first",
+          "pair_index": 5,
+          "static_workflow_calls": 1,
+          "static_workflow_result_bytes": 2319,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 7,
+          "control_result_bytes": 5818,
+          "declarative_plan_calls": 1,
+          "declarative_plan_result_bytes": 2463,
+          "matched": true,
+          "oracle_exact": true,
+          "oracle_total_findings": 0,
+          "oracle_verdict": "clean",
+          "order": "treatment_first",
+          "pair_index": 6,
+          "static_workflow_calls": 1,
+          "static_workflow_result_bytes": 2319,
+          "verified_cleanup": true
+        }
+      ],
+      "pairs_completed": 6,
+      "policy_profile": "sef_local_offline_v1",
+      "snapshot_sha256": "b50db3d40e2aaab749430727b4b2fea6f60bd87e32af7a60aad0289ddeb3125f",
+      "unmatched_excluded_pairs": 0
+    },
+    "w2_planted_findings": {
+      "metrics": {
+        "agent_turns": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "turns",
+          "value": null
+        },
+        "cleanup_verified_rate": {
+          "classification": "directly_measured",
+          "source": "ExecutionHost.accounting_snapshot",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        "completeness_ratio": {
+          "classification": "directly_measured",
+          "source": "8/8 W2 fields verified",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        "control_caller_tool_calls": {
+          "classification": "directly_measured",
+          "source": "WorkflowCatalog.invoke_public counter",
+          "unit": "calls",
+          "value": 7
+        },
+        "control_serialized_bytes": {
+          "classification": "directly_measured",
+          "source": "UTF-8 wire output (not a proxy for model tokens)",
+          "unit": "bytes",
+          "value": 7527
+        },
+        "declarative_plan_caller_tool_calls": {
+          "classification": "directly_measured",
+          "source": "WorkflowCatalog.invoke_public counter",
+          "unit": "calls",
+          "value": 1
+        },
+        "declarative_plan_serialized_bytes": {
+          "classification": "directly_measured",
+          "source": "UTF-8 wire output (not a proxy for model tokens)",
+          "unit": "bytes",
+          "value": 3701
+        },
+        "model_cache_creation_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "model_cached_input_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "model_call_count": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "calls",
+          "value": null
+        },
+        "model_input_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "model_output_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "operation_executions_per_run": {
+          "classification": "directly_measured",
+          "source": "ExecutionReceipt.measurements",
+          "unit": "operations",
+          "value": 7
+        },
+        "oracle_accuracy": {
+          "classification": "directly_measured",
+          "source": "compute_independent_w2_oracle",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        "provider_cost_usd": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "usd",
+          "value": null
+        },
+        "reasoning_tokens": {
+          "classification": "unavailable",
+          "source": "Offline Stage 2.6A qualification executes zero model/provider sessions; Stage 2.6B remains OPEN.",
+          "unit": "tokens",
+          "value": null
+        },
+        "static_workflow_caller_tool_calls": {
+          "classification": "directly_measured",
+          "source": "WorkflowCatalog.invoke_public counter",
+          "unit": "calls",
+          "value": 1
+        },
+        "static_workflow_serialized_bytes": {
+          "classification": "directly_measured",
+          "source": "UTF-8 wire output (not a proxy for model tokens)",
+          "unit": "bytes",
+          "value": 3557
+        }
+      },
+      "oracle": {
+        "git_head_sha": null,
+        "has_git_metadata": false,
+        "manifest_entries_verified": 3,
+        "total_findings": 6,
+        "verdict": "findings_present",
+        "zip_archives_checked": 1
+      },
+      "pairs": [
+        {
+          "control_calls": 7,
+          "control_result_bytes": 7527,
+          "declarative_plan_calls": 1,
+          "declarative_plan_result_bytes": 3701,
+          "matched": true,
+          "oracle_exact": true,
+          "oracle_total_findings": 6,
+          "oracle_verdict": "findings_present",
+          "order": "control_first",
+          "pair_index": 1,
+          "static_workflow_calls": 1,
+          "static_workflow_result_bytes": 3557,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 7,
+          "control_result_bytes": 7527,
+          "declarative_plan_calls": 1,
+          "declarative_plan_result_bytes": 3701,
+          "matched": true,
+          "oracle_exact": true,
+          "oracle_total_findings": 6,
+          "oracle_verdict": "findings_present",
+          "order": "treatment_first",
+          "pair_index": 2,
+          "static_workflow_calls": 1,
+          "static_workflow_result_bytes": 3557,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 7,
+          "control_result_bytes": 7527,
+          "declarative_plan_calls": 1,
+          "declarative_plan_result_bytes": 3701,
+          "matched": true,
+          "oracle_exact": true,
+          "oracle_total_findings": 6,
+          "oracle_verdict": "findings_present",
+          "order": "treatment_first",
+          "pair_index": 3,
+          "static_workflow_calls": 1,
+          "static_workflow_result_bytes": 3557,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 7,
+          "control_result_bytes": 7527,
+          "declarative_plan_calls": 1,
+          "declarative_plan_result_bytes": 3701,
+          "matched": true,
+          "oracle_exact": true,
+          "oracle_total_findings": 6,
+          "oracle_verdict": "findings_present",
+          "order": "control_first",
+          "pair_index": 4,
+          "static_workflow_calls": 1,
+          "static_workflow_result_bytes": 3557,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 7,
+          "control_result_bytes": 7527,
+          "declarative_plan_calls": 1,
+          "declarative_plan_result_bytes": 3701,
+          "matched": true,
+          "oracle_exact": true,
+          "oracle_total_findings": 6,
+          "oracle_verdict": "findings_present",
+          "order": "control_first",
+          "pair_index": 5,
+          "static_workflow_calls": 1,
+          "static_workflow_result_bytes": 3557,
+          "verified_cleanup": true
+        },
+        {
+          "control_calls": 7,
+          "control_result_bytes": 7527,
+          "declarative_plan_calls": 1,
+          "declarative_plan_result_bytes": 3701,
+          "matched": true,
+          "oracle_exact": true,
+          "oracle_total_findings": 6,
+          "oracle_verdict": "findings_present",
+          "order": "treatment_first",
+          "pair_index": 6,
+          "static_workflow_calls": 1,
+          "static_workflow_result_bytes": 3557,
+          "verified_cleanup": true
+        }
+      ],
+      "pairs_completed": 6,
+      "policy_profile": "sef_local_offline_v1",
+      "snapshot_sha256": "daa2d8944e9e35c524f4df716c8b1e7d16b07c14536cd6b3406f7594e8cd1df9",
+      "unmatched_excluded_pairs": 0
+    }
+  }
+}

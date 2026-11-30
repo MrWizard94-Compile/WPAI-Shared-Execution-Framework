@@ -21,10 +21,31 @@ ACCESS_CLASSES = frozenset({
     "read_only_remote",
     "read_only_hybrid",
 })
-TRUST_CLASSES = frozenset({"trusted_builtin_in_process"})
+TRUST_CLASSES = frozenset({
+    "trusted_builtin_in_process",
+    "class_a_trusted_in_process",
+    "class_b_constrained_subprocess",
+})
+EXCLUDED_TRUST_CLASSES = frozenset({
+    "class_c_untrusted_third_party",
+    "untrusted_third_party",
+})
 ENFORCEMENT_MODES = frozenset({
     "cooperative_in_process",
     "cooperative_in_process_with_os_bounded_subprocess",
+    "hard_enforced_os_subprocess",
+})
+CONTROL_CLASSIFICATIONS = frozenset({
+    "hard_enforced_os_or_backend",
+    "enforced_host_mediated",
+    "cooperative_operation",
+    "observed_not_enforced",
+    "unavailable",
+})
+DATA_CLASSES = frozenset({
+    "public_metadata",
+    "private_repo_metadata",
+    "derived_summary",
 })
 ERROR_BEHAVIORS = frozenset({
     "prerequisite_gate",
@@ -34,6 +55,7 @@ ERROR_BEHAVIORS = frozenset({
 CANCELLATION_BEHAVIORS = frozenset({
     "cooperative_check",
     "cooperative_context_and_subprocess_kill",
+    "os_job_tree_kill",
 })
 EVIDENCE_BEHAVIORS = frozenset({
     "emits_provenance_fact",
@@ -142,10 +164,20 @@ class ResourceBounds:
             raise ContractValidationError("unsupported_trust_class", f"Unsupported trust class: {self.trust_class!r}")
         if self.enforcement_mode not in ENFORCEMENT_MODES:
             raise ContractValidationError("invalid_enforcement_mode", f"Invalid enforcement mode: {self.enforcement_mode!r}")
-        if self.max_subprocesses > 0 and self.enforcement_mode != "cooperative_in_process_with_os_bounded_subprocess":
+        if self.max_subprocesses > 0 and self.enforcement_mode not in (
+            "cooperative_in_process_with_os_bounded_subprocess",
+            "hard_enforced_os_subprocess",
+        ):
             raise ContractValidationError(
                 "invalid_enforcement_mode",
-                "Subprocess-capable operations must declare cooperative_in_process_with_os_bounded_subprocess",
+                "Subprocess-capable operations must declare an OS-bounded subprocess enforcement mode",
+            )
+        if self.trust_class == "class_b_constrained_subprocess" and (
+            self.max_subprocesses <= 0 or self.enforcement_mode != "hard_enforced_os_subprocess"
+        ):
+            raise ContractValidationError(
+                "invalid_enforcement_mode",
+                "Class B constrained subprocess operations must declare max_subprocesses>=1 and hard_enforced_os_subprocess",
             )
 
 
@@ -538,6 +570,7 @@ class OperationDescriptor:
     error_behavior: str
     cancellation_behavior: str
     evidence_behavior: str
+    data_class: str = "private_repo_metadata"
 
     def __post_init__(self) -> None:
         if type(self.operation_id) is not str or len(self.operation_id) > 128 or not OPERATION_ID_RE.fullmatch(self.operation_id):
@@ -550,6 +583,8 @@ class OperationDescriptor:
         validate_schema_definition(self.output_schema, require_closed_root_object=True)
         if self.access_class not in ACCESS_CLASSES:
             raise ContractValidationError("invalid_access_class", f"Invalid access_class: {self.access_class!r}")
+        if self.data_class not in DATA_CLASSES:
+            raise ContractValidationError("invalid_data_class", f"Invalid data_class: {self.data_class!r}")
         if (
             type(self.capabilities) is not tuple
             or not self.capabilities
@@ -581,6 +616,7 @@ class OperationDescriptor:
             "input_schema": deepcopy(self.input_schema),
             "output_schema": deepcopy(self.output_schema),
             "access_class": self.access_class,
+            "data_class": self.data_class,
             "capabilities": list(self.capabilities),
             "target_scope": self.target_scope,
             "resources": {

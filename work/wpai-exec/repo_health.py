@@ -38,6 +38,30 @@ from execution_core import (
     WorkflowRunResult,
     WorkflowStep,
 )
+from execution_policy import PolicyEngine
+from release_integrity import build_w2_operations, build_w2_workflow_definition
+from shared_primitives import (
+    COUNTS_SCHEMA,
+    ENV_PROFILES,
+    FACT_ENVELOPE_SCHEMA,
+    FACT_SCHEMA,
+    GITHUB_CLI_ALLOWED_ENV_KEYS,
+    GIT_ALLOWED_ENV_KEYS,
+    LINE_SPACING,
+    SHA,
+    SHA_PATTERN,
+    TERMINAL_SEQUENCE,
+    Unavailable,
+    compact,
+    display_facts,
+    display_text,
+    fact,
+    git_environment,
+    github_environment,
+    minimal_process_environment,
+    parse_git_porcelain_v2_counts,
+    utc_now,
+)
 
 
 CONTRACT = "wpai.repo_health.v1"
@@ -57,61 +81,6 @@ OPERATION_SECONDS = 24
 MAX_ACTIVE_STEPS = 6
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required", "cancelled", "stale"}
 DIRECT_CAUSES = {"timed_out", "startup_failure", "action_required", "cancelled", "stale"}
-SHA = re.compile(r"[a-f0-9]{40}\Z")
-SHA_PATTERN = r"[a-f0-9]{40}\Z"
-TERMINAL_SEQUENCE = re.compile(
-    r"(?:\x1b\[|\x9b)[0-?]*[ -/]*[@-~]|"
-    r"(?:\x1b\]|\x9d)[^\x07\x1b\x9c]*(?:\x07|\x1b\\|\x9c|$)"
-)
-LINE_SPACING = str.maketrans({char: " " for char in "\t\r\n\u2028\u2029"})
-
-# Reviewed minimal environment allowlists per child executable class (Section 7 / Roadmap 3.5).
-GIT_ALLOWED_ENV_KEYS = frozenset({
-    "SYSTEMROOT",
-    "SYSTEMDRIVE",
-    "WINDIR",
-    "COMSPEC",
-    "OS",
-    "PATH",
-    "PATHEXT",
-    "TEMP",
-    "TMP",
-    "TMPDIR",
-})
-
-GITHUB_CLI_ALLOWED_ENV_KEYS = frozenset({
-    "SYSTEMROOT",
-    "SYSTEMDRIVE",
-    "WINDIR",
-    "COMSPEC",
-    "OS",
-    "PATH",
-    "PATHEXT",
-    "TEMP",
-    "TMP",
-    "TMPDIR",
-    "APPDATA",
-    "LOCALAPPDATA",
-    "USERPROFILE",
-    "HOMEDRIVE",
-    "HOMEPATH",
-    "HOME",
-    "USER",
-    "LOGNAME",
-    "USERNAME",
-    "USERDOMAIN",
-    "XDG_CONFIG_HOME",
-    "XDG_DATA_HOME",
-    "XDG_STATE_HOME",
-    "SSL_CERT_FILE",
-    "SSL_CERT_DIR",
-    "HTTP_PROXY",
-    "HTTPS_PROXY",
-    "NO_PROXY",
-    "GH_CONFIG_DIR",
-    "GH_TOKEN",
-    "GITHUB_TOKEN",
-})
 
 W1_FIELD_NAMES = (
     "01_identity",
@@ -129,91 +98,10 @@ W1_FIELD_NAMES = (
 )
 
 
-class Unavailable(Exception):
-    """A bounded acquisition failed with a shareable reason."""
-
-
-def utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
-
-
-def compact(value: Any) -> str:
-    return json.dumps(value, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
-
-
-def display_text(value: str) -> str:
-    value = TERMINAL_SEQUENCE.sub("", value).translate(LINE_SPACING)
-    return "".join(char for char in value if char.isprintable())
-
-
-def display_facts(value: Any) -> Any:
-    # Keep real identifiers for comparisons and GitHub lookups. Normalize only the report projection.
-    if isinstance(value, dict):
-        return {key: display_facts(item) for key, item in value.items()}
-    if isinstance(value, list):
-        return [display_facts(item) for item in value]
-    if isinstance(value, str):
-        return display_text(value)
-    return value
-
-
 def checked_sha(value: Any) -> str:
     if not isinstance(value, str) or not SHA.fullmatch(value):
         raise Unavailable("invalid_sha")
     return value
-
-
-def _select_allowed_env(allowed_upper: frozenset[str], base_env: dict[str, str] | None = None) -> dict[str, str]:
-    source = os.environ if base_env is None else base_env
-    selected: dict[str, str] = {}
-    for key, value in source.items():
-        if isinstance(key, str) and isinstance(value, str) and key.upper() in allowed_upper:
-            selected[key] = value
-    return selected
-
-
-def minimal_process_environment(base_env: dict[str, str] | None = None) -> dict[str, str]:
-    """Minimal OS-only child environment without Git or GitHub credentials."""
-    return _select_allowed_env(GIT_ALLOWED_ENV_KEYS, base_env)
-
-
-def git_environment(base_env: dict[str, str] | None = None) -> dict[str, str]:
-    """Named environment profile for read-only local Git child processes."""
-    env = _select_allowed_env(GIT_ALLOWED_ENV_KEYS, base_env)
-    env.update(
-        GIT_OPTIONAL_LOCKS="0",
-        GIT_TERMINAL_PROMPT="0",
-        GIT_NO_LAZY_FETCH="1",
-        GIT_NO_REPLACE_OBJECTS="1",
-        GIT_CONFIG_NOSYSTEM="1",
-        GIT_CONFIG_GLOBAL=os.devnull,
-        LC_ALL="C",
-    )
-    return env
-
-
-def github_environment(base_env: dict[str, str] | None = None) -> dict[str, str]:
-    """Named environment profile for read-only GitHub CLI child processes."""
-    env = _select_allowed_env(GITHUB_CLI_ALLOWED_ENV_KEYS, base_env)
-    env.pop("GH_DEBUG", None)
-    for key in list(env):
-        if key.upper() == "GH_DEBUG":
-            del env[key]
-    env.update(
-        GH_PROMPT_DISABLED="1",
-        GH_NO_UPDATE_NOTIFIER="1",
-        GH_NO_EXTENSION_UPDATE_NOTIFIER="1",
-        GH_PAGER="",
-        NO_COLOR="1",
-    )
-    return env
-
-
-ENV_PROFILES = {
-    "minimal": minimal_process_environment,
-    "git": git_environment,
-    "github_cli": github_environment,
-}
 
 
 class Reader:
@@ -401,17 +289,6 @@ class Reader:
         return json.loads(data)
 
 
-def fact(source, target, value=None, *, reason=None, status=None, now_fn=utc_now):
-    if status is None:
-        status = "unavailable" if reason else "observed"
-    result = {"status": status, "source": source, "target": target, "observed_at": now_fn()}
-    if status != "unavailable":
-        result["value"] = value
-    if reason:
-        result["reason"] = reason
-    return result
-
-
 def observe(source, target, collect, *, now_fn=utc_now):
     try:
         value = collect()
@@ -479,24 +356,7 @@ def local_head(reader):
     return {"branch": branch or None, "sha": sha}
 
 
-def count_status(raw):
-    counts = {"staged": 0, "unstaged": 0, "untracked": 0, "conflicted": 0}
-    records = iter(raw.split(b"\0"))
-    for record in records:
-        if not record:
-            continue
-        tag = record[:2]
-        if tag in (b"1 ", b"2 ", b"u ") and len(record) > 4:
-            counts["staged"] += record[2:3] != b"."
-            counts["unstaged"] += record[3:4] != b"."
-            counts["conflicted"] += tag == b"u "
-            if tag == b"2 " and not next(records, b""):
-                raise Unavailable("unexpected_status_record")
-        elif tag == b"? ":
-            counts["untracked"] += 1
-        else:
-            raise Unavailable("unexpected_status_record")
-    return counts
+count_status = parse_git_porcelain_v2_counts
 
 
 def worktree(reader):
@@ -855,49 +715,6 @@ def discrepancies(head, main, local_refs, live_refs, working, *, now_fn=utc_now)
 # ---------------------------------------------------------------------------
 # Closed JSON Schemas for W1 Built-In Operations and Workflow
 # ---------------------------------------------------------------------------
-
-FACT_SCHEMA: dict[str, Any] = {
-    "type": "object",
-    "additionalProperties": False,
-    "required": ["status", "source", "target", "observed_at"],
-    "properties": {
-        "status": {"type": "string", "enum": ["observed", "partial", "unavailable"]},
-        "source": {"type": "string", "minLength": 1, "maxLength": 128},
-        "target": {
-            "anyOf": [
-                {"type": "string", "minLength": 1, "maxLength": 256},
-                {"type": "integer"},
-                {
-                    "type": "array",
-                    "items": {"type": "string", "minLength": 1, "maxLength": 256},
-                    "maxItems": 16,
-                },
-            ]
-        },
-        "observed_at": {"type": "string", "minLength": 1, "maxLength": 64},
-        "value": {"type": "json_value"},
-        "reason": {"type": "string", "minLength": 1, "maxLength": 128},
-    },
-}
-
-FACT_ENVELOPE_SCHEMA: dict[str, Any] = {
-    "type": "object",
-    "additionalProperties": False,
-    "required": ["fact"],
-    "properties": {"fact": FACT_SCHEMA},
-}
-
-COUNTS_SCHEMA: dict[str, Any] = {
-    "type": "object",
-    "additionalProperties": False,
-    "required": ["staged", "unstaged", "untracked", "conflicted"],
-    "properties": {
-        "staged": {"type": "integer", "minimum": 0},
-        "unstaged": {"type": "integer", "minimum": 0},
-        "untracked": {"type": "integer", "minimum": 0},
-        "conflicted": {"type": "integer", "minimum": 0},
-    },
-}
 
 W1_FACTS_SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -2260,17 +2077,24 @@ def create_execution_host(
     *,
     max_active_steps: int = MAX_ACTIVE_STEPS,
     max_active_runs: int = 1,
+    max_owned_subprocesses: int = 64,
+    policy_engine: PolicyEngine | None = None,
+    include_w2: bool = True,
     clock=time.monotonic,
     wall_clock=utc_now,
     process_factory=_default_process_factory,
 ) -> ExecutionHost:
-    """Construct a sealed ExecutionHost populated with built-in W1 operations and workflow."""
-    registry = OperationRegistry(build_builtin_operations(), seal=True)
+    """Construct a sealed ExecutionHost populated with built-in SEF operations and workflows."""
+    ops = build_builtin_operations() + (build_w2_operations() if include_w2 else ())
+    workflows = (build_w1_workflow_definition(),) + ((build_w2_workflow_definition(),) if include_w2 else ())
+    registry = OperationRegistry(ops, seal=True)
     return ExecutionHost(
         registry=registry,
-        workflows=(build_w1_workflow_definition(),),
+        workflows=workflows,
         max_active_steps=max_active_steps,
         max_active_runs=max_active_runs,
+        max_owned_subprocesses=max_owned_subprocesses,
+        policy_engine=policy_engine,
         process_factory=process_factory,
         clock=clock,
         wall_clock=wall_clock,
