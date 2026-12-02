@@ -1,0 +1,270 @@
+{
+  "schema": "wpai.stage-2.6b.route-qualification-source-ledger.v1",
+  "assessment_date": "2026-12-01",
+  "sef_repository": "MrWizard94-Compile/WPAI-Shared-Execution-Framework",
+  "sef_baseline_branch": "main",
+  "sef_baseline_sha": "6a2dc80f855a23b5509fbeb0478643cb911e4eb8",
+  "canonical_constitution_repository": "MrWizard94-Compile/Agents-Constitution",
+  "canonical_constitution_version": "6.27.0",
+  "canonical_constitution_sha": "aabb32d3d9697249b1b6a343f81098ded3e41299",
+  "previously_verified_constitution_reference": {
+    "version": "6.25.0",
+    "sha": "8c5c2f48f0344f5e2dbbde265624704e4f891cc4"
+  },
+  "source_count": 23,
+  "sources": [
+    {
+      "source_id": "SEF-ROADMAP-R1.2",
+      "title": "WPAI Shared Execution Framework — End-to-End Development Roadmap (Revision 1.2)",
+      "publisher": "MrWizard94-Compile / WPAI Studio",
+      "url_or_repo_path": "docs/ROADMAP.md",
+      "version_or_revision": "6a2dc80f855a23b5509fbeb0478643cb911e4eb8",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "exact_claim_supported": "Defines Stage 2.6A vs Stage 2.6B separation, keeps Stage 2.6B OPEN (live_provider_sessions=0, authorized_now=0), preserves Stage 1.15 antigravity/acp_cached_cli as NO-GO, and requires independent route qualification before any live matched benchmark.",
+      "limitations": "Project governance specification only; does not establish runtime behavior of external vendor CLIs."
+    },
+    {
+      "source_id": "SEF-HANDOFF-2.7",
+      "title": "Stage 2.7 Handoff — Operational Maturity, Packaging, and End-to-End Stage 2 Closeout",
+      "publisher": "MrWizard94-Compile / WPAI Studio",
+      "url_or_repo_path": "docs/stage-2.7-operational-maturity-handoff.md",
+      "version_or_revision": "6a2dc80f855a23b5509fbeb0478643cb911e4eb8",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "exact_claim_supported": "Confirms wpai-exec 1.0.0 operational baseline (27 operations, W1 repo_health_v1 and W2 release_integrity_v1, Class A and Win32 Job Object Class B backends, 21 YAML workflow step entries / 25 GitHub Actions job step records) and records Stage 2.6B as OPEN.",
+      "limitations": "Qualifies SEF's own execution host and backends only; does not qualify any external agent client."
+    },
+    {
+      "source_id": "SEF-HANDOFF-2.0",
+      "title": "Stage 2.0 Handoff — Reusable Execution Core and First Composable Workflow",
+      "publisher": "MrWizard94-Compile / WPAI Studio",
+      "url_or_repo_path": "docs/stage-2.0-handoff.md",
+      "version_or_revision": "6a2dc80f855a23b5509fbeb0478643cb911e4eb8",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "exact_claim_supported": "Records W1 decomposition into 27 DAG steps across 20 built-in 1.0.0 operations under one ExecutionHost scheduler, narrow git/github_cli child environment allowlists, and preservation of untracked outputs/stage-1.16/.",
+      "limitations": "Covers SEF core migration under Roadmap Revision 1.1; zero live provider sessions ran."
+    },
+    {
+      "source_id": "SEF-STAGE-2.6A",
+      "title": "Stage 2.6A Offline Controlled Benchmark Design and Evidence",
+      "publisher": "MrWizard94-Compile / WPAI Studio",
+      "url_or_repo_path": "outputs/stage-2.6a/design.md; outputs/stage-2.6a/evidence.json",
+      "version_or_revision": "6a2dc80f855a23b5509fbeb0478643cb911e4eb8",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "exact_claim_supported": "Establishes offline caller-facing consolidation (W1: 24 -> 1 calls, 19,868 -> 7,412 UTF-8 bytes; W2: 7 -> 1 calls, 5,818 -> 2,319/2,463 clean bytes and 7,527 -> 3,557/3,701 planted-findings bytes) across 18 ABBAAB pairs with 1.0 oracle accuracy and 1.0 verified cleanup while recording all model/token/cost metrics as null/unavailable.",
+      "limitations": "Offline snapshot harness only; cannot establish model turns, token savings, or provider billing."
+    },
+    {
+      "source_id": "SEF-STAGE-0B-0C",
+      "title": "WPAI Shared Execution Framework Compatibility Report (Stages 0B and 0C)",
+      "publisher": "MrWizard94-Compile / WPAI Studio",
+      "url_or_repo_path": "outputs/wpai-stage-0b-0c-compatibility.md",
+      "version_or_revision": "6a2dc80f855a23b5509fbeb0478643cb911e4eb8",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "exact_claim_supported": "Documents Grok Build 1.0.92 native ACP and headless probe exit code 1 without stdin EOF (resolved only via external named-pipe supervisor stage_0c_stdio_owner.py), Claude Code 2.1.243 signed-out / paused exception due to no eligible paid subscription, and Gemini CLI 0.71.1 supplemental mcp list ping without model invocation.",
+      "limitations": "Historical November 26, 2026 synthetic probe observations; does not cover Antigravity 1.5.20 native CLI -p route."
+    },
+    {
+      "source_id": "SEF-STAGE-1.3",
+      "title": "Stage 1.3 Offline Measurement Handoff and Usage Reference",
+      "publisher": "MrWizard94-Compile / WPAI Studio",
+      "url_or_repo_path": "outputs/stage-1.3/handoff.md; outputs/stage-1.3/usage-reference.json",
+      "version_or_revision": "6a2dc80f855a23b5509fbeb0478643cb911e4eb8",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "exact_claim_supported": "Establishes that no archived Stage 1.2 pilot pair cleared the Stage 1.3 lifecycle + comparable-telemetry gate; records Codex 0.166.0 stdio_server_launcher.rs process kill before stdin close on Windows; and flags Antigravity's unresolved normalized input-token partition alongside Stage 1.3.1 v2 supervisor receipt requirements.",
+      "limitations": "Applies to archived Stage 1.2 runs (Codex 0.166.0, Antigravity 1.5.18 ACP, Grok 1.0.92)."
+    },
+    {
+      "source_id": "SEF-STAGE-1.11-CODEX",
+      "title": "Stage 1.11 Codex 0.166.0 Route Matrix and Source Ledger",
+      "publisher": "MrWizard94-Compile / WPAI Studio",
+      "url_or_repo_path": "outputs/stage-1.11/route-matrix.json; outputs/stage-1.11/source-ledger.json",
+      "version_or_revision": "6a2dc80f855a23b5509fbeb0478643cb911e4eb8 (Codex tag 0.166.0 / commit 6ff1e1ca3b30fc8b914720681fcf5fe62e95f856)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "VERSION_MATCHED_SOURCE",
+      "exact_claim_supported": "Proves from version-matched Codex 0.166.0 Rust source that embedded_exec (codex exec) has no external-token handoff for isolated reuse of an existing ChatGPT grant, rejects external refresh callbacks, and that host_owned_app_server is marked [UNSTABLE] FOR OPENAI INTERNAL USE ONLY - DO NOT USE.",
+      "limitations": "Covers Codex 0.166.0 subscription isolation; does not evaluate a separately funded CODEX_API_KEY billing grant."
+    },
+    {
+      "source_id": "SEF-STAGE-1.13-GROK",
+      "title": "Stage 1.13 Grok Build 1.0.92 Route Matrix and Source Ledger",
+      "publisher": "MrWizard94-Compile / WPAI Studio",
+      "url_or_repo_path": "outputs/stage-1.13/route-matrix.json; outputs/stage-1.13/source-ledger.json",
+      "version_or_revision": "6a2dc80f855a23b5509fbeb0478643cb911e4eb8 (Grok Build 1.0.92)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "exact_claim_supported": "Pins grok.exe 1.0.92 SHA-256 060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7, records the control-arm unqualified_or_unapproved_search_tool perimeter violation, and rules all Grok 1.0.92 existing-subscription isolation candidates NO-GO.",
+      "limitations": "Public xAI repository mirror is not version-matched to the compiled 1.0.92 Windows binary."
+    },
+    {
+      "source_id": "SEF-STAGE-1.14",
+      "title": "Stage 1.14 Cross-Provider Synthesis Handoff and Architecture",
+      "publisher": "MrWizard94-Compile / WPAI Studio",
+      "url_or_repo_path": "outputs/stage-1.14/handoff.md; outputs/stage-1.14/architecture.md",
+      "version_or_revision": "6a2dc80f855a23b5509fbeb0478643cb911e4eb8",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "HISTORICAL_REPOSITORY_EVIDENCE",
+      "exact_claim_supported": "Confirms all 3 providers (Codex 0.166.0, Antigravity 1.5.18, Grok 1.0.92) and all 45 previously assessed routes remain NO-GO with zero live sessions or authorizations.",
+      "limitations": "Historical synthesis cutoff at 583ecb5363d8a019497dc96a41f745cbba6d029d; does not evaluate Antigravity 1.5.20 native CLI MCP."
+    },
+    {
+      "source_id": "SEF-STAGE-1.15-ACP",
+      "title": "Stage 1.15 Antigravity 1.5.18 Cached ACP Route Handoff, Architecture, Matrix, and Ledger",
+      "publisher": "MrWizard94-Compile / WPAI Studio",
+      "url_or_repo_path": "outputs/stage-1.15/handoff.md; outputs/stage-1.15/architecture.md; outputs/stage-1.15/route-matrix.json; outputs/stage-1.15/source-ledger.json",
+      "version_or_revision": "6a2dc80f855a23b5509fbeb0478643cb911e4eb8 (Antigravity 1.5.18 tag 81cbba094c9c075ec930a5e6ee2cd6c958d2f952)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "VERSION_MATCHED_STATIC_BINARY",
+      "exact_claim_supported": "Confirms archived antigravity/acp_cached_cli (1.5.18, 245,461,240 bytes) remains NO-GO (2 PARTIAL, 9 UNKNOWN), documents absence of implementation source or public PDB in google-antigravity/antigravity-cli, and records linked Go WinCred, composite token storage, refresh writeback, and multi-branch worker launcher paths in 1.5.18.",
+      "limitations": "Static/archived evidence is pinned to 1.5.18 ACP; does not prove or disprove 1.5.20 native CLI stdio MCP runtime behavior."
+    },
+    {
+      "source_id": "WPAI-CONSTITUTION-V6.27.0",
+      "title": "Canonical WPAI Constitution (v6.27.0 Frozen Checkout)",
+      "publisher": "MrWizard94-Compile / Wizard Productions AI Studio",
+      "url_or_repo_path": "https://github.com/MrWizard94-Compile/Agents-Constitution",
+      "version_or_revision": "6.27.0 (aabb32d3d9697249b1b6a343f81098ded3e41299)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "VERSION_MATCHED_SOURCE",
+      "exact_claim_supported": "Establishes binding governance law frozen at invocation start (validated byte-exact across 23 binding files via tools/check-frozen-load.py and tools/validate-source.py), including GOV-FREEZE-001, SOP-EXEC-001, SEC-PRIV-001, SEC-SECRET-001, OBS-PRIV-001, PERF-BUDGET-001, REL-HARDEN-001, and GOV-EVOLVE-001.",
+      "limitations": "Governs procedural, security, and evidence discipline; grants zero live provider or publication authority."
+    },
+    {
+      "source_id": "LOCAL-INVENTORY-2026-12-01",
+      "title": "Read-Only Local Executable, Hash, Authenticode, and Sanitized Config Inventory",
+      "publisher": "Local Windows Host Inspection (Non-Invasive Read-Only)",
+      "url_or_repo_path": "local://host-inventory/installed-agent-clis-and-sanitized-mcp-configs",
+      "version_or_revision": "Observed 2026-12-01 against SEF HEAD 6a2dc80f855a23b5509fbeb0478643cb911e4eb8",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "DIRECT_LOCAL_OBSERVATION",
+      "exact_claim_supported": "Establishes exact installed binaries, sizes, SHA-256/SHA-512 digests, Authenticode signatures, agy.exe --version (1.5.20) and --help/mcp --help flags, Windows AppContainer sandbox unavailability (CreateProcessSecurityEnvironment: Access is denied), and sanitized MCP/settings metadata (0-byte ~/.gemini/config/mcp_config.json, absent workspace .agents/mcp_config.json, 11 command allow rules and 0 mcp rules in ~/.gemini/antigravity-cli/settings.json, 3 MCP servers and danger-full-access in ~/.codex/config.toml, and 0 MCP servers in ~/.grok/config.toml).",
+      "limitations": "Strictly passive/non-networking inspection; deliberately excludes Credential Manager, DPAPI, token files, session transcripts of external clients, live MCP launches, and provider auth checks."
+    },
+    {
+      "source_id": "AGY-BUILTIN-CUSTOMIZATIONS",
+      "title": "Installed Antigravity Built-In Skill Documentation (antigravity_guide & agy-customizations)",
+      "publisher": "Google LLC (Bundled Local CLI Skill Docs)",
+      "url_or_repo_path": "~/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/mcp_servers.md; ~/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/hooks.md",
+      "version_or_revision": "Bundled local skill files observed with Antigravity CLI 1.5.20",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "DIRECT_LOCAL_OBSERVATION",
+      "exact_claim_supported": "Documents mcp_config.json stdio and Streamable HTTP schemas, states that 'The Language Server spawns the process and communicates with it over standard input/output', and specifies hooks.json PreToolUse/PostToolUse/Stop lifecycle contracts.",
+      "limitations": "High-level bundled reference; does not prove Windows Job Object assignment, handle inheritance, or pipe EOF semantics."
+    },
+    {
+      "source_id": "AGY-GITHUB-REL-1.5.20",
+      "title": "Google Antigravity CLI Official GitHub Releases and Tags (1.5.16 through 1.5.21)",
+      "publisher": "Google LLC",
+      "url_or_repo_path": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.20",
+      "version_or_revision": "Tag 1.5.20 (commit 461050d898841425e602823fafef8ca6148fea56); latest tag 1.5.21 (commit 13590744bc42143886bfb04850cfa29064539ecb)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "VERSION_MATCHED_RELEASE_METADATA",
+      "exact_claim_supported": "Confirms tag 1.5.20 published 2026-11-29T03:17:42Z with asset agy_cli_windows_x64.zip (85,815,490 bytes, sha256:a5980b15ee373157734f78b897a37e27e3868af4341a3ef97f247ec6185c9d5f), release notes for 1.5.20, and subsequent release 1.5.21 published 2026-12-01T07:58:47Z.",
+      "limitations": "Release repository contains CHANGELOG.md and examples only (no Go implementation source or PDB); 85.8 MB ZIP asset was not downloaded under the task's no-executable-download prohibition."
+    },
+    {
+      "source_id": "AGY-DOC-MCP",
+      "title": "Google Antigravity Documentation — Model Context Protocol (MCP)",
+      "publisher": "Google LLC",
+      "url_or_repo_path": "https://antigravity.google/docs/mcp",
+      "version_or_revision": "Rolling current documentation (retrieved 2026-12-01; markdown sha256:78027dc5fe70bb42a2ecd698ff8003703ad842f31ef81d1b70238e384f3da168)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "OFFICIAL_DOC_CURRENT_ONLY",
+      "exact_claim_supported": "Documents global (~/.gemini/config/mcp_config.json), workspace (<workspace>/.agents/mcp_config.json), and plugin MCP configurations; stdio properties (command, args, env, cwd, enabledTools, disabledTools, tools.<name>.eager, timeoutSeconds default 180s call / 300s connect); default lazy schema caching to ~/.gemini/antigravity-cli/mcp/<server>/<tool>.json with automatic fallback to eager loading on disk write failure; and mcp(server/tool) Ask-by-default permissions.",
+      "limitations": "Unpinned rolling documentation; does not specify child process tree termination, stdin EOF closure, or exact host environment inheritance filtering for stdio servers."
+    },
+    {
+      "source_id": "AGY-DOC-PERMISSIONS-SANDBOX",
+      "title": "Google Antigravity Documentation — Agent Permissions & Terminal Sandbox (CLI)",
+      "publisher": "Google LLC",
+      "url_or_repo_path": "https://antigravity.google/docs/permissions?tab=cli; https://antigravity.google/docs/sandbox",
+      "version_or_revision": "Rolling current documentation (retrieved 2026-12-01; permissions.md sha256:81b58372ce6e159872656bbe06ecd5384ce19eff59255f3186f10e2493527b93; sandbox.md sha256:f5da1a78ef88cf09fe7405a8ad51009a27a77d827aa6178d062f17fdf1db2492)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "OFFICIAL_DOC_CURRENT_ONLY",
+      "exact_claim_supported": "Establishes Deny > Ask > Allow precedence in ~/.gemini/antigravity-cli/settings.json, Windows full-line exact command matching (v1.5.8+), auto mode outside-workspace file reads (v1.5.14+), Windows AppContainer terminal sandbox requirement (Windows 11 24H2+ with August 2026 update+), fallback to request-review when sandbox is unavailable (v1.4.4+), and that terminal sandboxing isolates agent shell commands rather than MCP stdio server processes.",
+      "limitations": "Rolling documentation; does not prove runtime policy resolution when account-stored or enterprise policies apply."
+    },
+    {
+      "source_id": "AGY-DOC-CLI-REF-HEADLESS",
+      "title": "Google Antigravity Documentation — CLI Reference, Headless Mode, and Authentication",
+      "publisher": "Google LLC",
+      "url_or_repo_path": "https://antigravity.google/docs/cli/reference; https://antigravity.google/docs/cli/headless; https://antigravity.google/docs/install",
+      "version_or_revision": "Rolling current documentation (retrieved 2026-12-01; reference.md sha256:2456026d6b6411aeca0c96ca9e0ca92f72b719f69094e83a076a414e6d0b842e; headless.md sha256:903daf1140eb6a05ff6227b7e912f9a9009a92eaaa48b4c05147f32d4bfa6327; install.md sha256:a18b22b2e8481426b7f42f61923cb6982a05d20815ee624247de3a2fc4923085)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "OFFICIAL_DOC_CURRENT_ONLY",
+      "exact_claim_supported": "Documents headless -p/--print and --input-format stream-json, --output-format json|stream-json envelopes (usage fields: input_tokens, output_tokens, thinking_tokens, cache_read_tokens, total_tokens), soft-denial with exit code 0 when an unallowed tool asks for permission in headless mode, shared OS keyring credentials across App/CLI/IDE/SDK, account-stored Enable Telemetry setting, and changelog lag (antigravity.google/docs/changelog.md stops at v1.5.16 while CLI reference omits --settings present in 1.5.20 --help).",
+      "limitations": "Demonstrates version drift against 1.5.20; usage schema omits cache_creation_tokens, provider_cost_usd, and direct model_call_count, and exhibits internal inconsistency in whether total_tokens includes cache_read_tokens (line 68 vs line 294)."
+    },
+    {
+      "source_id": "AGY-DOC-USAGE-CONTEXT-CREDITS",
+      "title": "Google Antigravity Documentation — /usage, /context, and /credits Slash Commands",
+      "publisher": "Google LLC",
+      "url_or_repo_path": "https://antigravity.google/docs/cli/commands/usage; https://antigravity.google/docs/cli/commands/context; https://antigravity.google/docs/cli/commands/credits",
+      "version_or_revision": "Rolling current documentation (retrieved 2026-12-01; usage.md sha256:92550da9d7239c192b275542163b4ff5f92cbaea856451cc5074237ebd76e3ac; context.md sha256:5319663191c544b7eaa641c3a2c2d63d405d7c59278d013e84330d34d3b2162f; credits.md sha256:f4f3fffe5253b079fb4cf67bd9ba039614ad43b385d11fdfed4dd4e323899fe0)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "OFFICIAL_DOC_CURRENT_ONLY",
+      "exact_claim_supported": "Proves /usage (/quota) displays remaining model-group quota across shared 5-hour and weekly windows rather than per-task token counts; /credits displays AI Premium credit balance and billing-cycle summary; and /context displays current context-window occupancy rather than cumulative billed input/cached/output/reasoning tokens.",
+      "limitations": "Interactive TUI command documentation only; none of these three surfaces provides exportable per-task token accounting."
+    },
+    {
+      "source_id": "GEMINI-CLI-DOCS",
+      "title": "Google Gemini CLI Documentation — MCP Servers, Commands, Headless Mode, and OpenTelemetry",
+      "publisher": "Google / google-gemini",
+      "url_or_repo_path": "https://google-gemini.github.io/gemini-cli/docs/tools/mcp-server.html; https://google-gemini.github.io/gemini-cli/docs/cli/commands.html; https://google-gemini.github.io/gemini-cli/docs/cli/headless.html; https://google-gemini.github.io/gemini-cli/docs/cli/telemetry.html",
+      "version_or_revision": "Rolling current documentation (retrieved 2026-12-01; installed @google/gemini-cli is 0.71.1)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "OFFICIAL_DOC_CURRENT_ONLY",
+      "exact_claim_supported": "Documents settings.json mcpServers stdio transport (command, args, env with $VAR/%VAR% expansion, cwd, timeout, server-wide trust boolean, includeTools, excludeTools), headless --output-format json stats.models.<model> (api.totalRequests, tokens.prompt, candidates, cached, thoughts, tool, total), and local/GCP OpenTelemetry logs and metrics.",
+      "limitations": "Unpinned rolling docs vs installed 0.71.1 npm bundle; omits cache_creation_tokens and provider_cost_usd; does not prove Windows cmd.exe -> node.exe -> stdio child tree cleanup or credential isolation."
+    },
+    {
+      "source_id": "GROK-BUILD-DOCS",
+      "title": "xAI Grok Build Documentation — CLI Reference, Headless & Scripting, and MCP",
+      "publisher": "xAI / SpaceXSI Docs",
+      "url_or_repo_path": "https://docs.grok.com/build/cli/reference; https://docs.grok.com/build/agents-window/mcp; https://docs.grok.com/build/cli/headless-scripting",
+      "version_or_revision": "Rolling documentation updated 2026-11-23 (retrieved 2026-12-01; installed grok.exe is 1.0.92)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "OFFICIAL_DOC_CURRENT_ONLY",
+      "exact_claim_supported": "Documents grok -p --output-format plain|json|streaming-json, --no-auto-update, --allow/--deny/--sandbox/--tools/--disallowed-tools/--disable-web-search/--no-subagents/--no-memory, config.toml [mcp_servers] and .cursor/mcp.json compatibility, and ACP grok agent stdio.",
+      "limitations": "Rolling docs are not pinned to grok.exe 1.0.92; does not resolve the observed Windows exit-code-1 non-EOF native stdio teardown failure or Stage 1.13 credential/search-tool findings."
+    },
+    {
+      "source_id": "CODEX-CLI-DOCS",
+      "title": "OpenAI Codex Documentation — Non-Interactive Mode (codex exec) and MCP Configuration",
+      "publisher": "OpenAI",
+      "url_or_repo_path": "https://developers.openai.com/codex/noninteractive; https://developers.openai.com/codex/mcp; https://developers.openai.com/codex/cli/reference",
+      "version_or_revision": "Rolling current documentation (retrieved 2026-12-01; installed codex.exe is 0.166.0)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "OFFICIAL_DOC_OTHER_RELEASE",
+      "exact_claim_supported": "Documents codex exec --json JSONL events including turn.completed usage (input_tokens, cached_input_tokens, output_tokens, reasoning_output_tokens), --ephemeral, --sandbox, CODEX_API_KEY vs ~/.codex/auth.json in-place refresh, and config.toml [mcp_servers.<name>] options (command, args, env, env_vars, enabled_tools, disabled_tools, approval_mode).",
+      "limitations": "Rolling docs include newer flags (e.g., --ignore-user-config, --approve-for-me) beyond installed 0.166.0; turn.completed omits cache_creation_tokens, model_call_count, and provider_cost_usd."
+    },
+    {
+      "source_id": "CLAUDE-CODE-DOCS",
+      "title": "Anthropic Claude Code Documentation — MCP, CLI Reference, Headless Mode, and Cost Tracking",
+      "publisher": "Anthropic PBC",
+      "url_or_repo_path": "https://code.claude.com/docs/en/mcp; https://code.claude.com/docs/en/cli-reference; https://code.claude.com/docs/en/headless; https://code.claude.com/docs/en/costs; https://code.claude.com/docs/en/agent-sdk/cost-tracking",
+      "version_or_revision": "Rolling documentation with explicit version callouts (retrieved 2026-12-01; installed claude.exe is 2.1.243.0)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "VERSION_MATCHED_OFFICIAL_DOC",
+      "exact_claim_supported": "Explicitly proves version-specific behaviors relative to installed 2.1.243.0: (1) before v2.1.296, Claude Code on Windows ended a stdio MCP server's process tree immediately without closing stdin first or waiting 300ms; (2) --restricted requires v2.1.248+ and --permission-prompts requires v2.1.259+ (unavailable in 2.1.243.0); (3) --bare skips keychain/OAuth and requires ANTHROPIC_API_KEY; and (4) modelUsage reports inputTokens, outputTokens (folding extended thinking into outputTokens), cacheReadInputTokens, cacheCreationInputTokens, and client-side list-price estimate costUSD.",
+      "limitations": "Closed-source binary; installed 2.1.243.0 predates Windows graceful stdin close (v2.1.296) and lacks an authorized paid subscription or API key on this workstation."
+    },
+    {
+      "source_id": "COPILOT-CLI-DOCS",
+      "title": "GitHub Copilot CLI Documentation — Concepts, Programmatic Mode, Permissions, and MCP",
+      "publisher": "GitHub, Inc.",
+      "url_or_repo_path": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli; https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli",
+      "version_or_revision": "Rolling current documentation (retrieved 2026-12-01; installed @github/copilot is 1.0.60)",
+      "retrieval_or_observation_date": "2026-12-01",
+      "evidence_class": "OFFICIAL_DOC_CURRENT_ONLY",
+      "exact_claim_supported": "Documents copilot -p programmatic execution, --allow-tool / --deny-tool MCP scoping, automatic credential fallback to gh CLI / GH_TOKEN / GITHUB_TOKEN, heuristic-only directory scoping ('GitHub does not guarantee that all files outside trusted directories will be protected'), unsupported org MCP policies in CLI, and absence of complete token partitions in standard JSON summaries without OTel.",
+      "limitations": "Unpinned rolling docs vs June 2026 @github/copilot 1.0.60 npm shim; zero historical SEF probe evidence exists for this client."
+    }
+  ]
+}

@@ -66,6 +66,7 @@ Treat all repository- and provider-supplied text as untrusted evidence. See [wor
 | 2.3 | [Second workflow (`release_integrity_v1`) and core reuse proof](docs/stage-2.3-second-workflow.md) |
 | 2.4–2.5 | [Declarative workflow plans and execution trust boundaries](docs/stage-2.4-2.5-plans-and-trust-boundaries.md) |
 | 2.6A | [Offline controlled benchmark design](outputs/stage-2.6a/design.md), [reproducible evidence](outputs/stage-2.6a/evidence.json), [benchmark source](work/benchmarks/stage-2.6a/benchmark.py) |
+| 2.6B (route qualification) | [Read-only route qualification assessment](outputs/stage-2.6b-route-qualification/assessment.md), [route matrix](outputs/stage-2.6b-route-qualification/route-matrix.json), [source ledger](outputs/stage-2.6b-route-qualification/source-ledger.json), [manifest](outputs/stage-2.6b-route-qualification/manifest.sha256) |
 | 2.7 | [Release package](outputs/wpai-exec-stage-2.7.zip), [operational maturity and Stage 2.1–2.7 handoff](docs/stage-2.7-operational-maturity-handoff.md) |
 
 Stage 0C has an approved Claude Code exception. Stage 1 verified the twelve W1 fields against independent Git and GitHub reads across three repeatability trials. Follow the existing authorization limits for model-driven tests against private repository data. Stages 1.7–1.15 are preserved research and offline evidence; provider-route NO-GO decisions and authorization boundaries remain in force, and Stage 2.6B live provider benchmarking remains OPEN without live session authorization.

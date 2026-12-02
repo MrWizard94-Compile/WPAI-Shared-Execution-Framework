@@ -1,0 +1,1526 @@
+{
+  "schema": "wpai.stage-2.6b.route-qualification-matrix.v1",
+  "assessment_date": "2026-12-01",
+  "assessment_mode": "READ_ONLY_PROPOSAL_NON_AUTHORIZING",
+  "baselines": {
+    "sef_repository": "MrWizard94-Compile/WPAI-Shared-Execution-Framework",
+    "sef_branch": "main",
+    "sef_head_sha": "6a2dc80f855a23b5509fbeb0478643cb911e4eb8",
+    "constitution_repository": "MrWizard94-Compile/Agents-Constitution",
+    "constitution_version": "6.27.0",
+    "constitution_head_sha": "aabb32d3d9697249b1b6a343f81098ded3e41299",
+    "constitution_frozen_load_verified": true,
+    "governance_gate_status": "CLOSED_VERIFIED"
+  },
+  "authorization_and_activity_boundary": {
+    "authorized_now": 0,
+    "live_benchmark_sessions_run": 0,
+    "additional_model_or_provider_inference_calls": 0,
+    "mcp_servers_connected_or_invoked": 0,
+    "credential_stores_or_tokens_accessed": 0,
+    "account_or_configuration_changes": 0,
+    "cli_installs_or_updates": 0,
+    "current_assessment_session_counted_as_experiment": false
+  },
+  "overall_stage_2_6b_recommendation": {
+    "eligible_routes_at_present": [],
+    "token_savings_benchmark_route_verified": false,
+    "stage_2_6b_gate_status": "OPEN",
+    "summary": "No currently installed agent-client/provider route satisfies all Q1-Q12 documentary, lifecycle, credential-boundary, and per-task token-telemetry requirements from read-only evidence. Keep Stage 2.6B OPEN."
+  },
+  "archived_rejected_routes": [
+    {
+      "route_id": "antigravity/acp_cached_cli",
+      "historical_stage": "Stage 1.15",
+      "pinned_client_version": "1.5.18 (agy.exe, 245,461,240 bytes, tag 81cbba094c9c075ec930a5e6ee2cd6c958d2f952)",
+      "local_disk_posture_now": "Replaced at ~/AppData/Local/agy/bin/agy.exe by 1.5.20; 245,461,240-byte .old backup file remains untouched.",
+      "disposition": "NO_GO",
+      "reopened_or_requalified": false,
+      "evidence_refs": [
+        "SEF-STAGE-1.15-ACP",
+        "SEF-ROADMAP-R1.2",
+        "LOCAL-INVENTORY-2026-12-01"
+      ],
+      "note": "Retained strictly as a historical NO-GO boundary (2 PARTIAL, 9 UNKNOWN). None of its archived ACP responses or cached sign-in observations are reused as qualification proof for antigravity_cli/mcp_stdio."
+    }
+  ],
+  "candidate_summary": {
+    "antigravity_cli/mcp_stdio": {
+      "installed_version": "1.5.20",
+      "status_counts": {
+        "PASS": 0,
+        "PARTIAL": 7,
+        "FAIL": 0,
+        "UNKNOWN": 5
+      },
+      "final_decision": "CONDITIONAL_NOT_QUALIFIED"
+    },
+    "gemini_cli/mcp_stdio": {
+      "installed_version": "0.71.1",
+      "status_counts": {
+        "PASS": 1,
+        "PARTIAL": 6,
+        "FAIL": 0,
+        "UNKNOWN": 5
+      },
+      "final_decision": "CONDITIONAL_NOT_QUALIFIED"
+    },
+    "codex_cli/mcp_stdio": {
+      "installed_version": "0.166.0",
+      "status_counts": {
+        "PASS": 2,
+        "PARTIAL": 7,
+        "FAIL": 2,
+        "UNKNOWN": 1
+      },
+      "final_decision": "NO_GO"
+    },
+    "grok_cli/mcp_stdio": {
+      "installed_version": "1.0.92",
+      "status_counts": {
+        "PASS": 2,
+        "PARTIAL": 5,
+        "FAIL": 3,
+        "UNKNOWN": 2
+      },
+      "final_decision": "NO_GO"
+    },
+    "claude_code/mcp_stdio": {
+      "installed_version": "2.1.243.0",
+      "status_counts": {
+        "PASS": 3,
+        "PARTIAL": 6,
+        "FAIL": 3,
+        "UNKNOWN": 0
+      },
+      "final_decision": "NO_GO"
+    },
+    "copilot_cli/mcp_stdio": {
+      "installed_version": "1.0.60",
+      "status_counts": {
+        "PASS": 0,
+        "PARTIAL": 3,
+        "FAIL": 0,
+        "UNKNOWN": 9
+      },
+      "final_decision": "INSUFFICIENT_EVIDENCE"
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "antigravity_cli_native_mcp_stdio",
+      "route_id": "antigravity_cli/mcp_stdio",
+      "role": "primary_candidate",
+      "distinct_from_archived_route": "antigravity/acp_cached_cli",
+      "client_identity": {
+        "product_name": "Google Antigravity CLI",
+        "executable_name": "agy.exe",
+        "sanitized_executable_path": "~/AppData/Local/agy/bin/agy.exe",
+        "installed_version": "1.5.20",
+        "size_bytes": 246657264,
+        "sha256": "60c16388d756f661f0286eef2a1911bda8d6e4ed82e810eee528803b2fed709d",
+        "sha512": "6211afaf34960ef8b25650297d160362e1cc3fdab13747f84da1c33f32869a44165666f3fdbf813dc11796fcb9bbe7f7c0eac43d1ccee535bce86b95d0ad3fc5",
+        "authenticode_status": "Valid",
+        "authenticode_signer": "CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US",
+        "authenticode_thumbprint": "607A3EDAA64933E94422FC8F0C80388E0590986C",
+        "pe_file_version": null,
+        "pe_product_version": null,
+        "compiler_or_runtime_marker": "Go (go1.28-20261102-)",
+        "release_tag_reference": "1.5.20 (commit 461050d898841425e602823fafef8ca6148fea56; published 2026-11-29T03:17:42Z)",
+        "invocation_form": "agy.exe -p \"<prompt>\" --output-format stream-json --model <slug> --effort <level> --settings <ephemeral_json>"
+      },
+      "sanitized_local_mcp_metadata": {
+        "global_mcp_config_path": "~/.gemini/config/mcp_config.json",
+        "global_mcp_config_exists": true,
+        "global_mcp_config_size_bytes": 0,
+        "global_configured_server_count": 0,
+        "workspace_mcp_config_path": "<sef_workspace>/.agents/mcp_config.json",
+        "workspace_mcp_config_exists": false,
+        "plugin_mcp_server_count": 0,
+        "cli_settings_path": "~/.gemini/antigravity-cli/settings.json",
+        "cli_settings_allow_rule_count": 11,
+        "cli_settings_allow_action_types": [
+          "command"
+        ],
+        "cli_settings_mcp_rule_count": 0,
+        "terminal_sandbox_available_on_host": false
+      },
+      "qualifications": {
+        "Q1": {
+          "dimension": "Exact client identity",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "AGY-GITHUB-REL-1.5.20",
+            "SEF-STAGE-1.15-ACP"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "VERSION_MATCHED_RELEASE_METADATA",
+            "VERSION_MATCHED_STATIC_BINARY"
+          ],
+          "version_or_revision": "agy.exe 1.5.20 (tag 461050d898841425e602823fafef8ca6148fea56)",
+          "establishes": "Exact local binary ~/AppData/Local/agy/bin/agy.exe (246,657,264 bytes, SHA-256 60c16388...ed709d, Valid Google LLC Authenticode signature), version 1.5.20 via non-networking agy.exe --version (upgraded on 2026-11-29 alongside 245,461,240-byte .old backup of 1.5.18), and official GitHub release 1.5.20 metadata.",
+          "does_not_establish": "Byte-level match between the local auto-updated agy.exe and the inner member of agy_cli_windows_x64.zip (archive download prohibited in this task), implementation source revision, dependency lockfile, or public PDB.",
+          "remaining_proof_requirement": "Offline hash comparison against the official 1.5.20 agy_cli_windows_x64.zip member under explicit download permission, plus vendor-published build provenance or acceptance of signed closed-source binary bounds."
+        },
+        "Q2": {
+          "dimension": "Exact execution route",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "AGY-DOC-MCP",
+            "AGY-DOC-CLI-REF-HEADLESS",
+            "AGY-BUILTIN-CUSTOMIZATIONS"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "OFFICIAL_DOC_CURRENT_ONLY"
+          ],
+          "version_or_revision": "agy.exe 1.5.20; rolling docs retrieved 2026-12-01",
+          "establishes": "Headless CLI entry point (agy.exe -p / --input-format stream-json) is distinct from agy acp; supports local stdio MCP servers (mcpServers.<id>.command/args/cwd/env) loaded from ~/.gemini/config/mcp_config.json and <workspace>/.agents/mcp_config.json; currently 0 MCP servers are configured locally.",
+          "does_not_establish": "Exact internal spawner topology in 1.5.20 (direct CLI child vs internal Language Server/router helper), exact backend inference endpoint for the active sign-in, or single-model vs two-phase Orchestrator routing without live observation.",
+          "remaining_proof_requirement": "Version-matched confirmation of --settings / workspace MCP loading in 1.5.20 and an authorized dynamic route trace recording the exact child spawner and pinned non-orchestrator model slug."
+        },
+        "Q3": {
+          "dimension": "Account and entitlement boundary",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "AGY-DOC-CLI-REF-HEADLESS"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "agy.exe 1.5.20; install.md retrieved 2026-12-01",
+          "establishes": "Documentation defines four supported auth modes (personal Google OAuth, Business/Gemini Enterprise GCP SSO, AGY_ADC_AUTH, and modelProvider=gemini with GEMINI_API_KEY); sanitized settings.json does not set modelProvider=gemini.",
+          "does_not_establish": "Which Google principal, subscription tier (Free/Pro/Ultra/Enterprise), AI credit pool, or shared quota bucket is currently active on this machine without touching credentials or making provider requests.",
+          "remaining_proof_requirement": "Director-attested account/entitlement declaration or a separately authorized read-only entitlement preflight that records billing/quota isolation without exposing credentials."
+        },
+        "Q4": {
+          "dimension": "Credential isolation",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "AGY-DOC-CLI-REF-HEADLESS",
+            "AGY-DOC-MCP",
+            "SEF-STAGE-1.15-ACP",
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "VERSION_MATCHED_STATIC_BINARY",
+            "DIRECT_LOCAL_OBSERVATION",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "agy.exe 1.5.20 (historical static reference: 1.5.18)",
+          "establishes": "Vendor docs explicitly state local sign-in shares credentials across Antigravity App, CLI, IDE, and SDK via Windows Credential Manager, stores MCP OAuth tokens in ~/.gemini/antigravity/mcp_oauth_tokens.json, and inherits host environment variables into stdio MCP children unless overridden.",
+          "does_not_establish": "Exclusion of ordinary user credentials, token refresh ownership and writeback destination during agy -p runs in 1.5.20, or absence of ambient host secrets in the environment passed by agy.exe to its MCP child.",
+          "remaining_proof_requirement": "Separately authorized dynamic verification with an environment-auditing synthetic MCP server (recording variable names only) and explicit credential-boundary attestation (or isolated GEMINI_API_KEY mode if approved by Director)."
+        },
+        "Q5": {
+          "dimension": "Configuration and permissions",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "AGY-DOC-MCP",
+            "AGY-DOC-PERMISSIONS-SANDBOX",
+            "AGY-DOC-CLI-REF-HEADLESS"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "OFFICIAL_DOC_CURRENT_ONLY"
+          ],
+          "version_or_revision": "agy.exe 1.5.20; permissions.md & mcp.md retrieved 2026-12-01",
+          "establishes": "Deny > Ask > Allow policy engine supports mcp(server/tool), enabledTools/disabledTools, hooks.json PreToolUse gates, and ephemeral --settings JSON overrides; unconfigured MCP tools default to Ask and soft-deny (with exit code 0) in headless -p mode; current host has 0 MCP servers and 0 mcp(...) allow rules.",
+          "does_not_establish": "Effective runtime precedence of --settings in 1.5.20 (undocumented in cli/reference.md), account-synced settings (such as Enable Telemetry), or complete suppression of built-in skills/subagents/web tools during a benchmark run.",
+          "remaining_proof_requirement": "Dynamic verification of init.tools and init.permission_mode in stream-json under a locked --settings policy with explicit deny(*) / narrow mcp(wpai/...) allow rules and --disable-slash-commands."
+        },
+        "Q6": {
+          "dimension": "Process ownership",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "AGY-BUILTIN-CUSTOMIZATIONS",
+            "AGY-DOC-PERMISSIONS-SANDBOX",
+            "SEF-STAGE-1.15-ACP"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "VERSION_MATCHED_STATIC_BINARY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "agy.exe 1.5.20",
+          "establishes": "Caller owns root agy.exe process; bundled docs state Antigravity's Language Server/MCP manager spawns stdio MCP processes; Windows AppContainer terminal sandbox applies only to shell commands (and fails with Access is denied in this host environment), not to MCP stdio servers.",
+          "does_not_establish": "Exact parent PID of the MCP server process in 1.5.20, whether background daemon/language-server workers persist after agy -p exits, or whether Antigravity assigns MCP children to a Windows Job Object.",
+          "remaining_proof_requirement": "Separately authorized dynamic process-tree observation (outer Windows Job Object + CreateToolhelp32Snapshot / ETW process trace) on a non-provider or synthetic probe fixture."
+        },
+        "Q7": {
+          "dimension": "Pipe ownership",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "AGY-DOC-MCP",
+            "AGY-DOC-CLI-REF-HEADLESS",
+            "SEF-STAGE-1.3"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "HISTORICAL_REPOSITORY_EVIDENCE",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "agy.exe 1.5.20",
+          "establishes": "Outer caller-to-agy stdin/stdout/stderr contract is documented for -p and --input-format stream-json; MCP transport uses JSON-RPC over child stdin/stdout.",
+          "does_not_establish": "Which native process/threads hold handles to the MCP child's stdin/stdout/stderr, whether inherited duplicate handles delay EOF, or whether agy -p closes child stdin cleanly before terminating on Windows.",
+          "remaining_proof_requirement": "Dynamic stdio pipe/EOF capture using SEF's Stage 1.3.1 v2 external supervisor relay verifying genuine stdin EOF and all three pipe-pump terminations."
+        },
+        "Q8": {
+          "dimension": "Cancellation and shutdown",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "AGY-DOC-MCP",
+            "AGY-DOC-CLI-REF-HEADLESS",
+            "SEF-HANDOFF-2.7"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "HISTORICAL_REPOSITORY_EVIDENCE",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "agy.exe 1.5.20; wpai-exec 1.0.0",
+          "establishes": "Documentation specifies --print-timeout, Ctrl+C (status INTERRUPTED), and MCP timeoutSeconds (180s default per call); SEF Stage 2.5 independently terminates SEF's own Class B Job Object children once SEF observes cancellation or EOF.",
+          "does_not_establish": "Whether agy.exe sends MCP notifications/cancelled on Ctrl+C or timeout, whether it kills or orphans the MCP server tree, or whether immediate re-entry starts cleanly without overlapping stale workers.",
+          "remaining_proof_requirement": "Separately authorized dynamic interruption, timeout, normal-exit, and back-to-back re-entry tests against a supervised synthetic MCP fixture."
+        },
+        "Q9": {
+          "dimension": "Data disclosure",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "AGY-DOC-MCP",
+            "AGY-DOC-CLI-REF-HEADLESS",
+            "AGY-DOC-USAGE-CONTEXT-CREDITS"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY"
+          ],
+          "version_or_revision": "Rolling docs retrieved 2026-12-01",
+          "establishes": "Lazy MCP loading caches tool schemas locally under ~/.gemini/antigravity-cli/mcp/<server>/<tool>.json and injects server directory paths + grouped Eager/Lazy tool names into the system prompt (falling back to eager full-schema injection if disk caching fails); prompts, read schema files, tool arguments, and tool outputs reach the model provider; telemetry opt-in/out is stored at the account level.",
+          "does_not_establish": "Exact hidden system-prompt wrapper, git/workspace metadata automatically transmitted in 1.5.20, or the active account's server-side telemetry retention state.",
+          "remaining_proof_requirement": "Verification of active account telemetry policy and exact workspace/context attachment boundaries for isolated benchmark directories."
+        },
+        "Q10": {
+          "dimension": "Observable events",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "AGY-DOC-CLI-REF-HEADLESS",
+            "SEF-HANDOFF-2.7"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "headless.md retrieved 2026-12-01; wpai-exec 1.0.0",
+          "establishes": "--output-format stream-json documents init, step_update (user_input, agent_response, tool with parameters/output/error, subagent_info, checkpoint), and terminal result events; SEF wpai.execution_receipt.v1 independently records internal workflow and operation executions.",
+          "does_not_establish": "Whether model API retries, auto-mode safety-classifier evaluations, or Orchestrator internal sub-calls are all individually represented in 1.5.20 stream-json, and how lazy call_mcp_tool indirection records inner MCP tool provenance.",
+          "remaining_proof_requirement": "Dynamic reconciliation of 1.5.20 stream-json events against independent MCP server wire traces and SEF execution receipts."
+        },
+        "Q11": {
+          "dimension": "Usage/token telemetry",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "AGY-DOC-CLI-REF-HEADLESS",
+            "AGY-DOC-USAGE-CONTEXT-CREDITS",
+            "SEF-STAGE-1.3"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "headless.md, usage.md, context.md, credits.md retrieved 2026-12-01",
+          "establishes": "/usage shows only model-group quota over 5h/weekly windows, /credits shows credit balance, and /context shows active context occupancy (none is per-task token accounting). Headless --output-format json|stream-json emits per-step and cumulative session usage with input_tokens, output_tokens, thinking_tokens, cache_read_tokens, and total_tokens.",
+          "does_not_establish": "cache_creation_tokens (absent), provider_cost_usd (absent), direct model_call_count (num_turns counts user turns, not model API calls), provider-reported vs client-derived provenance, or an unambiguous input partition: headless.md examples contradictorily show total_tokens = input_tokens + output_tokens while Turn 2 reports input_tokens=278, cache_read_tokens=30214, output_tokens=4, total_tokens=282 (omitting 30,214 cached input tokens from total_tokens).",
+          "remaining_proof_requirement": "Exact 1.5.20 normalization proof for input_tokens vs cache_read_tokens and thinking_tokens vs output_tokens, verification of checkpoint/subagent inclusion, and explicit Director acceptance of unavailable cache_creation_tokens and cost."
+        },
+        "Q12": {
+          "dimension": "Independent verification",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "AGY-GITHUB-REL-1.5.20",
+            "AGY-DOC-CLI-REF-HEADLESS"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "VERSION_MATCHED_RELEASE_METADATA",
+            "OFFICIAL_DOC_CURRENT_ONLY"
+          ],
+          "version_or_revision": "agy.exe 1.5.20 vs website changelog v1.5.16 and GitHub release 1.5.21",
+          "establishes": "Reproducible local binary hashes, Authenticode verification, 1.5.20 GitHub tag/asset digests, and SHA-256-pinned 2026-12-01 vendor documentation snapshots.",
+          "does_not_establish": "Version-matched implementation source code or version-locked documentation for 1.5.20 (antigravity.google/docs/changelog.md lags at v1.5.16, cli/reference.md omits --settings present in 1.5.20 --help, and GitHub Releases has moved to 1.5.21).",
+          "remaining_proof_requirement": "1.5.20 archive-member hash verification and separately authorized Phase B dynamic observations to empirically close the undocumented behavioral gaps."
+        }
+      },
+      "blocking_findings": [
+        "Q11 (Telemetry gate): Headless JSON usage omits cache_creation_tokens, provider_cost_usd, and direct model_call_count, and official headless.md examples leave input_tokens vs cache_read_tokens inclusion in total_tokens ambiguous (Turn 2 total_tokens=282 excludes 30,214 cache_read_tokens); /usage, /credits, and /context do not provide per-task token accounting.",
+        "Q6/Q7/Q8 (Process, pipe, and cancellation gate): Native MCP child process parentage, handle inheritance, stdin EOF delivery, Ctrl+C/timeout server-tree termination, and absence of lingering Language Server/router workers in agy.exe 1.5.20 are completely unverified; Windows AppContainer terminal sandboxing is both unavailable in this host environment and inapplicable to MCP stdio servers.",
+        "Q3/Q4 (Account and credential gate): Active principal, subscription/quota sharing across local Antigravity surfaces, Windows Credential Manager read/writeback behavior, and MCP child environment variable inheritance cannot be established under read-only non-credential rules.",
+        "Q1/Q5/Q12 (Provenance and version-drift gate): Public antigravity-cli repository contains no source code or PDB; website documentation drifts from installed 1.5.20 (changelog stops at v1.5.16; --settings flag in 1.5.20 --help is absent from cli/reference.md; soft-denial in -p exits 0 unless mcp(...) allow rules are pre-seeded)."
+      ],
+      "final_decision": "CONDITIONAL_NOT_QUALIFIED"
+    },
+    {
+      "candidate_id": "gemini_cli_mcp_stdio",
+      "route_id": "gemini_cli/mcp_stdio",
+      "role": "installed_comparison_candidate",
+      "distinct_from_archived_route": "antigravity/acp_cached_cli",
+      "client_identity": {
+        "product_name": "Google Gemini CLI",
+        "executable_name": "gemini.cmd",
+        "sanitized_executable_path": "~/AppData/Roaming/npm/gemini.cmd",
+        "installed_version": "0.71.1",
+        "size_bytes": 350,
+        "sha256": "ed3d5b269acefc5dffb342df0a214b2351794244c520c124d3556bc5ea6064c5",
+        "sha512": "50363ea8449dece5ada994a53c724cf2dd69037bf9fec832f6f67fd821e98f1f16ed50a45c9f5bd33c6e4d8a8269948ea0fbeacbd49baa6ced1522dedf098944",
+        "authenticode_status": "Unsigned npm .cmd shim + JS bundle",
+        "authenticode_signer": null,
+        "authenticode_thumbprint": null,
+        "pe_file_version": null,
+        "pe_product_version": "0.71.1 (npm package.json)",
+        "compiler_or_runtime_marker": "Node.js npm package @google/gemini-cli@0.71.1 (bundle/gemini.js: 6,068 bytes, sha256:ff83fe9c1188aae0835d12cc70a29954dfb9430cd34a9571e61eafde7325982e)",
+        "release_tag_reference": "npm @google/gemini-cli@0.71.1 (package.json sha256:ae79b5c8d2c00488f9d5cacbe754cac2b34180ab4ec2ad5ed227a6e2ddc75d5c)",
+        "invocation_form": "gemini.cmd -p \"<prompt>\" --output-format json -m <model>"
+      },
+      "sanitized_local_mcp_metadata": {
+        "global_settings_path": "~/.gemini/settings.json",
+        "global_settings_exists": false,
+        "configured_server_count": 0
+      },
+      "qualifications": {
+        "Q1": {
+          "dimension": "Exact client identity",
+          "status": "PASS",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "SEF-STAGE-0B-0C"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "@google/gemini-cli 0.71.1",
+          "establishes": "Exact npm shim ~/AppData/Roaming/npm/gemini.cmd (SHA-256 ed3d5b26...a6064c5), package.json version 0.71.1 (SHA-256 ae79b5c8...75d5c), and entrypoint bundle/gemini.js (6,068 bytes, SHA-256 ff83fe9c...5982e) under open-source Apache-2.0 distribution.",
+          "does_not_establish": "Authenticode binary signing (npm scripts are unsigned; execution depends on host node.exe binary).",
+          "remaining_proof_requirement": "Record exact host node.exe version and SHA-256 if selected for Phase B qualification."
+        },
+        "Q2": {
+          "dimension": "Exact execution route",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "GEMINI-CLI-DOCS",
+            "SEF-STAGE-0B-0C",
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "HISTORICAL_REPOSITORY_EVIDENCE",
+            "DIRECT_LOCAL_OBSERVATION"
+          ],
+          "version_or_revision": "0.71.1; rolling docs retrieved 2026-12-01",
+          "establishes": "Supports headless gemini -p --output-format json and stdio MCP via settings.json mcpServers (StdioClientTransport); Stage 0B verified gemini mcp list handshake over 2025-11-25.",
+          "does_not_establish": "Actual model-driven MCP tool invocation on 0.71.1 (supplemental-only in Stage 0B/0C) or automatic flash-fallback suppression under 0.71.1.",
+          "remaining_proof_requirement": "Version-matched 0.71.1 verification of headless MCP invocation and model-pinning without fallback."
+        },
+        "Q3": {
+          "dimension": "Account and entitlement boundary",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "GEMINI-CLI-DOCS",
+            "SEF-STAGE-0B-0C",
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "HISTORICAL_REPOSITORY_EVIDENCE",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "0.71.1",
+          "establishes": "Stage 0C noted separate Gemini account/entitlement requirements; ~/.gemini/settings.json is absent.",
+          "does_not_establish": "Whether an authorized Google Code Assist, Vertex AI, or Gemini API key grant exists for 0.71.1 on this host.",
+          "remaining_proof_requirement": "Explicit Director entitlement confirmation without reusing unauthorized credentials."
+        },
+        "Q4": {
+          "dimension": "Credential isolation",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "GEMINI-CLI-DOCS",
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "0.71.1",
+          "establishes": "Documentation notes OAuth token storage under ~/.gemini/mcp-oauth-tokens.json and $VAR/%VAR% interpolation in mcpServers.env.",
+          "does_not_establish": "Credential store sharing between Gemini CLI 0.71.1 and Antigravity under ~/.gemini/, refresh writeback behavior, or parent Node process.env inheritance into stdio MCP children.",
+          "remaining_proof_requirement": "Version-matched 0.71.1 credential-store inspection and dynamic child-environment variable-name audit."
+        },
+        "Q5": {
+          "dimension": "Configuration and permissions",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "GEMINI-CLI-DOCS",
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "DIRECT_LOCAL_OBSERVATION"
+          ],
+          "version_or_revision": "0.71.1; mcp-server.html retrieved 2026-12-01",
+          "establishes": "Supports mcp.allowed/excluded server lists, per-server includeTools/excludeTools (excludeTools wins), and --approval-mode.",
+          "does_not_establish": "Granular per-tool non-interactive auto-approval without setting server-wide trust: true or --yolo, and built-in tool suppression (e.g., google_web_search) in 0.71.1.",
+          "remaining_proof_requirement": "0.71.1 source/config verification proving built-in web/shell tools can be disabled while allowing only approved MCP tools."
+        },
+        "Q6": {
+          "dimension": "Process ownership",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "GEMINI-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "0.71.1",
+          "establishes": "Invocation on Windows traverses cmd.exe (gemini.cmd) -> node.exe -> StdioClientTransport child process.",
+          "does_not_establish": "Windows Job Object containment or absence of orphaned node.exe/python.exe descendants after exit or failure.",
+          "remaining_proof_requirement": "Separately authorized Windows process-tree trace across cmd.exe -> node.exe -> MCP child."
+        },
+        "Q7": {
+          "dimension": "Pipe ownership",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "GEMINI-CLI-DOCS",
+            "SEF-STAGE-0B-0C"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "HISTORICAL_REPOSITORY_EVIDENCE",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "0.71.1",
+          "establishes": "Uses MCP TypeScript SDK StdioClientTransport over child stdin/stdout.",
+          "does_not_establish": "Whether 0.71.1 closes child stdin and drains pipes cleanly on Windows after a headless -p model turn.",
+          "remaining_proof_requirement": "Dynamic external stdio supervisor v2 receipt verification on Windows."
+        },
+        "Q8": {
+          "dimension": "Cancellation and shutdown",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "GEMINI-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "0.71.1",
+          "establishes": "Documents per-server timeout (default 600,000 ms).",
+          "does_not_establish": "Windows Ctrl+C / timeout propagation through cmd.exe + node.exe to the MCP stdio server and clean re-entry.",
+          "remaining_proof_requirement": "Dynamic interruption, timeout, and shutdown verification under an external supervisor."
+        },
+        "Q9": {
+          "dimension": "Data disclosure",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "GEMINI-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY"
+          ],
+          "version_or_revision": "Rolling docs retrieved 2026-12-01",
+          "establishes": "Eagerly sanitizes and registers all non-excluded MCP tool schemas for the Gemini API at startup; OpenTelemetry defaults to enabled=false (though logPrompts defaults to true when OTel is enabled).",
+          "does_not_establish": "Exact GEMINI.md / directory-context disclosure in 0.71.1 or Code Assist backend logging policies.",
+          "remaining_proof_requirement": "Version-matched 0.71.1 verification of context auto-injection and backend data-retention terms."
+        },
+        "Q10": {
+          "dimension": "Observable events",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "GEMINI-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY"
+          ],
+          "version_or_revision": "Rolling docs retrieved 2026-12-01",
+          "establishes": "--output-format json reports stats.models.<model>.api (totalRequests, totalErrors, totalLatencyMs) and stats.tools.byName counts/decisions; local file OTel logs per-request gemini_cli.api_response and gemini_cli.tool_call.",
+          "does_not_establish": "Exact parity between rolling docs and installed 0.71.1 without launching gemini.cmd, or turn-by-turn supervision cycle counts in single JSON mode.",
+          "remaining_proof_requirement": "0.71.1 source check and dynamic reconciliation of stats.tools + local OTel outfile against SEF receipts."
+        },
+        "Q11": {
+          "dimension": "Usage/token telemetry",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "GEMINI-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY"
+          ],
+          "version_or_revision": "Rolling docs retrieved 2026-12-01 vs installed 0.71.1",
+          "establishes": "Documented JSON stats.models.<model> exposes per-model api.totalRequests (model_call_count!) and tokens (prompt, candidates, cached, thoughts, tool, total) per headless invocation, plus OTel gemini_cli.api_response token attributes.",
+          "does_not_establish": "cache_creation_tokens (absent), provider_cost_usd (absent), exact 0.71.1 schema match, and whether tokens.prompt includes tokens.cached (in doc example: prompt=24939 + candidates=20 + thoughts=154 = total=25113 while cached=21263, indicating prompt includes cached reads, which requires explicit normalization).",
+          "remaining_proof_requirement": "Verify 0.71.1 exact token field semantics from 0.71.1 bundle/source and obtain Director sign-off on absent cache_creation_tokens/cost."
+        },
+        "Q12": {
+          "dimension": "Independent verification",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "GEMINI-CLI-DOCS",
+            "SEF-STAGE-0B-0C"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "0.71.1",
+          "establishes": "Installed JS bundle and package.json are locally inspectable and hashed; upstream project is open-source.",
+          "does_not_establish": "Version-pinned 0.71.1 documentation or Windows runtime lifecycle/telemetry proof.",
+          "remaining_proof_requirement": "Inspect v0.71.1 upstream tag source and run separately authorized Phase B dynamic checks."
+        }
+      },
+      "blocking_findings": [
+        "Q3/Q4 (Account and credential gate): Active Gemini CLI entitlement and isolation from shared ~/.gemini state are UNKNOWN.",
+        "Q6/Q7/Q8 (Windows lifecycle gate): Multi-hop cmd.exe -> node.exe -> MCP child process tree ownership, stdin EOF, and Ctrl+C/timeout cleanup on Windows are unverified for 0.71.1.",
+        "Q11 (Telemetry gate): Documented stats.models schema reports model_call_count and prompt/cached/candidates/thoughts/tool tokens, but omits cache_creation_tokens and provider_cost_usd, and rolling docs are not pinned to 0.71.1.",
+        "Q5 (Tool-perimeter gate): MCP confirmation bypass uses server-wide trust: true, and complete built-in tool exclusion in 0.71.1 is unverified."
+      ],
+      "final_decision": "CONDITIONAL_NOT_QUALIFIED"
+    },
+    {
+      "candidate_id": "codex_cli_mcp_stdio",
+      "route_id": "codex_cli/mcp_stdio",
+      "role": "installed_comparison_candidate",
+      "distinct_from_archived_route": "antigravity/acp_cached_cli",
+      "client_identity": {
+        "product_name": "OpenAI Codex CLI",
+        "executable_name": "codex.exe",
+        "sanitized_executable_path": "~/.codex/packages/standalone/releases/0.166.0-x86_64-pc-windows-msvc/bin/codex.exe",
+        "installed_version": "0.166.0",
+        "size_bytes": 371735856,
+        "sha256": "9d563ee4e0441ff9d59d612013e0460ddf8e5709735c2d9f6b98b7ef8ca4eb42",
+        "sha512": "4c5df07eb67b809d09e863d64b976865df0c96596ce6f0ea8f39074e5693cfd4383898967f677bd9535dbeed658910bfa1a08fe6bce80f9d79c05f08effe6d50",
+        "authenticode_status": "Valid",
+        "authenticode_signer": "CN=\"OpenAI OpCo, LLC\", O=\"OpenAI OpCo, LLC\", L=San Francisco, S=California, C=US",
+        "authenticode_thumbprint": "DB0AA48794DC07B481F286EAD18ABC2CD17EDC22",
+        "pe_file_version": null,
+        "pe_product_version": null,
+        "compiler_or_runtime_marker": "Rust standalone x86_64-pc-windows-msvc release 0.166.0",
+        "release_tag_reference": "0.166.0 (pinned upstream commit 6ff1e1ca3b30fc8b914720681fcf5fe62e95f856)",
+        "invocation_form": "codex.exe exec --json --ephemeral --sandbox read-only \"<prompt>\""
+      },
+      "sanitized_local_mcp_metadata": {
+        "global_config_path": "~/.codex/config.toml",
+        "global_config_exists": true,
+        "global_mcp_server_count": 3,
+        "global_mcp_servers": {
+          "minecraft_mod_mcp": {
+            "transport": "stdio",
+            "executable_basename": "npx.cmd",
+            "enabled": true,
+            "has_env": false
+          },
+          "node_repl": {
+            "transport": "stdio",
+            "executable_basename": "node_repl.exe",
+            "enabled": true,
+            "has_env": true,
+            "env_var_count": 18,
+            "forwarded_env_var_count": 4
+          },
+          "unityMCP": {
+            "transport": "remote_http",
+            "executable_basename": null,
+            "enabled": true,
+            "has_headers": false
+          }
+        },
+        "global_sandbox_mode": "danger-full-access",
+        "workspace_config_exists": false
+      },
+      "qualifications": {
+        "Q1": {
+          "dimension": "Exact client identity",
+          "status": "PASS",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "SEF-STAGE-1.11-CODEX",
+            "SEF-STAGE-1.3"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "VERSION_MATCHED_SOURCE"
+          ],
+          "version_or_revision": "codex.exe 0.166.0 (commit 6ff1e1ca3b30fc8b914720681fcf5fe62e95f856)",
+          "establishes": "Exact installed binary codex.exe 0.166.0 (371,735,856 bytes, SHA-256 9d563ee4...ca4eb42, Valid OpenAI OpCo LLC Authenticode signature) paired with version-matched open-source Rust commit 6ff1e1ca3b30fc8b914720681fcf5fe62e95f856.",
+          "does_not_establish": "N/A — client binary and exact upstream source commit are both established.",
+          "remaining_proof_requirement": "None for binary/source identity of 0.166.0."
+        },
+        "Q2": {
+          "dimension": "Exact execution route",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "SEF-STAGE-1.11-CODEX",
+            "CODEX-CLI-DOCS",
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_SOURCE",
+            "OFFICIAL_DOC_OTHER_RELEASE",
+            "DIRECT_LOCAL_OBSERVATION"
+          ],
+          "version_or_revision": "0.166.0",
+          "establishes": "codex exec --json runs non-interactively with embedded app-server and local stdio MCP support via rmcp-client.",
+          "does_not_establish": "Whether newer rolling-doc flags such as --ignore-user-config exist in 0.166.0 to isolate the 3 global MCP servers in ~/.codex/config.toml without mutating user config.",
+          "remaining_proof_requirement": "Verify isolated CODEX_HOME or config-override support in 0.166.0 without touching ordinary ~/.codex/config.toml."
+        },
+        "Q3": {
+          "dimension": "Account and entitlement boundary",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "SEF-STAGE-1.11-CODEX",
+            "CODEX-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_SOURCE",
+            "OFFICIAL_DOC_OTHER_RELEASE",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "0.166.0",
+          "establishes": "Supports ChatGPT-managed auth (~/.codex/auth.json) or separately billed CODEX_API_KEY / OPENAI_API_KEY.",
+          "does_not_establish": "Active account/plan state without reading ~/.codex/auth.json, and no API-key billing spend is authorized.",
+          "remaining_proof_requirement": "Explicit Director decision on credential/billing mode (existing subscription vs isolated API key)."
+        },
+        "Q4": {
+          "dimension": "Credential isolation",
+          "status": "FAIL",
+          "evidence_refs": [
+            "SEF-STAGE-1.11-CODEX",
+            "SEF-STAGE-1.14",
+            "CODEX-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_SOURCE",
+            "HISTORICAL_REPOSITORY_EVIDENCE",
+            "OFFICIAL_DOC_OTHER_RELEASE"
+          ],
+          "version_or_revision": "0.166.0 (commit 6ff1e1ca3b30fc8b914720681fcf5fe62e95f856)",
+          "establishes": "Stage 1.11/1.14 proved from exact 0.166.0 source that codex exec (embedded_exec) cannot receive an isolated ephemeral grant from an existing ChatGPT session, rejects external refresh callbacks, and refreshes ~/.codex/auth.json in place, while host_owned_app_server is explicitly marked FOR OPENAI INTERNAL USE ONLY - DO NOT USE.",
+          "does_not_establish": "Isolation via a separate paid CODEX_API_KEY (which constitutes a new billing relationship outside current scope).",
+          "remaining_proof_requirement": "Cannot be closed on 0.166.0 under existing-subscription isolation rules; would require Director approval of a dedicated CODEX_API_KEY or an upstream supported credential boundary."
+        },
+        "Q5": {
+          "dimension": "Configuration and permissions",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "CODEX-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "OFFICIAL_DOC_OTHER_RELEASE"
+          ],
+          "version_or_revision": "0.166.0",
+          "establishes": "Supports --sandbox read-only, enabled_tools/disabled_tools, and per-tool approval_mode; however, local ~/.codex/config.toml currently sets sandbox_mode = 'danger-full-access' and enables 3 unrelated MCP servers (minecraft_mod_mcp, node_repl with 18 env vars + 4 forwarded vars, and unityMCP).",
+          "does_not_establish": "Clean per-run isolation from global ~/.codex/config.toml plugins/hooks/MCP servers on 0.166.0 without touching auth.",
+          "remaining_proof_requirement": "Prove 0.166.0 config isolation excluding all 3 global MCP servers and built-in shell/web tools."
+        },
+        "Q6": {
+          "dimension": "Process ownership",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "SEF-STAGE-1.3",
+            "SEF-STAGE-1.11-CODEX"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_SOURCE",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "0.166.0 (stdio_server_launcher.rs)",
+          "establishes": "0.166.0 Rust rmcp-client stdio_server_launcher.rs owns a Windows Job Object or process handle for local stdio MCP servers.",
+          "does_not_establish": "Runtime verification of helper/app-server descendants and node_repl worker exclusion on this host.",
+          "remaining_proof_requirement": "Dynamic Windows process-tree verification with global MCP servers excluded."
+        },
+        "Q7": {
+          "dimension": "Pipe ownership",
+          "status": "FAIL",
+          "evidence_refs": [
+            "SEF-STAGE-1.3"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_SOURCE",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "0.166.0 (codex-rs/rmcp-client/src/stdio_server_launcher.rs#L219-L242, #L715-L739)",
+          "establishes": "Exact 0.166.0 source proves Windows local stdio MCP teardown terminates the owned server process / Job Object before closing stdin transport, preventing the MCP server from observing clean stdin EOF and emitting an in-band stop receipt.",
+          "does_not_establish": "Graceful EOF through an external named-pipe relay supervisor (which requires a separate wrapper route).",
+          "remaining_proof_requirement": "Either upgrade to a Codex release with graceful stdin-close-before-kill on Windows or interpose SEF's external stdio supervisor."
+        },
+        "Q8": {
+          "dimension": "Cancellation and shutdown",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "SEF-STAGE-1.3"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_SOURCE",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "0.166.0",
+          "establishes": "Windows Job Object / kill-on-drop terminates owned MCP processes at close, avoiding leaked processes in Stage 1.2.",
+          "does_not_establish": "Graceful server-side shutdown/EOF before forced termination or mid-call tool cancellation behavior.",
+          "remaining_proof_requirement": "Dynamic verification with an external stdio supervisor."
+        },
+        "Q9": {
+          "dimension": "Data disclosure",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "CODEX-CLI-DOCS",
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_OTHER_RELEASE",
+            "DIRECT_LOCAL_OBSERVATION"
+          ],
+          "version_or_revision": "0.166.0",
+          "establishes": "Sends system instructions, AGENTS.md/memories (unless disabled), enabled MCP tool schemas/instructions, and tool outputs to OpenAI.",
+          "does_not_establish": "Default Statsig/OTel telemetry emission and memory/plugin injection in 0.166.0 when global config is present.",
+          "remaining_proof_requirement": "Verify telemetry disablement and prompt/schema payload scope in 0.166.0."
+        },
+        "Q10": {
+          "dimension": "Observable events",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "CODEX-CLI-DOCS",
+            "SEF-STAGE-1.3"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_OTHER_RELEASE",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "0.166.0",
+          "establishes": "codex exec --json emits JSONL thread.started, turn.started, item.* (MCP calls, commands, reasoning, messages), and turn.completed.",
+          "does_not_establish": "Individual HTTP model-call counts within a multi-step turn or exact client-side wire byte counters.",
+          "remaining_proof_requirement": "Verify whether OTel exporter or debug traces in 0.166.0 expose per-request model_call_count."
+        },
+        "Q11": {
+          "dimension": "Usage/token telemetry",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "CODEX-CLI-DOCS",
+            "SEF-STAGE-1.3"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_OTHER_RELEASE",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "0.166.0",
+          "establishes": "turn.completed.usage reports input_tokens (inclusive of cached_input_tokens), cached_input_tokens, output_tokens, and reasoning_output_tokens per turn.",
+          "does_not_establish": "cache_creation_tokens (not reported by OpenAI Responses API), model_call_count within a multi-tool turn (unavailable/null in Stage 1.3), and provider_cost_usd / subscription_quota_delta (unavailable/null).",
+          "remaining_proof_requirement": "Independent model_call_count capture and Director acceptance of unavailable cache_creation_tokens and cost."
+        },
+        "Q12": {
+          "dimension": "Independent verification",
+          "status": "PASS",
+          "evidence_refs": [
+            "SEF-STAGE-1.11-CODEX",
+            "SEF-STAGE-1.3",
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_SOURCE",
+            "DIRECT_LOCAL_OBSERVATION"
+          ],
+          "version_or_revision": "0.166.0 (commit 6ff1e1ca3b30fc8b914720681fcf5fe62e95f856)",
+          "establishes": "Signed local binary and exact tagged open-source Rust implementation allow independent verification of the blocking defects.",
+          "does_not_establish": "Live runtime behavior under a hypothetical newer version.",
+          "remaining_proof_requirement": "None — version-matched source already proves the 0.166.0 Q4 and Q7 blocks."
+        }
+      },
+      "blocking_findings": [
+        "Q4 (Credential isolation FAIL on 0.166.0): Version-matched Rust source (Stage 1.11/1.14) disproves isolated existing-subscription credential handoff/refresh in codex exec 0.166.0, and internal host-auth RPC is marked FOR OPENAI INTERNAL USE ONLY.",
+        "Q7 (Native Windows pipe/EOF FAIL on 0.166.0): stdio_server_launcher.rs kills the Windows MCP server process before closing stdin, preventing genuine server EOF without an external relay supervisor.",
+        "Q5 (Global config contamination): ~/.codex/config.toml currently enables 3 unrelated MCP servers and danger-full-access sandbox mode.",
+        "Q11 (Telemetry gaps): codex exec --json omits model_call_count, cache_creation_tokens, and provider_cost_usd."
+      ],
+      "final_decision": "NO_GO"
+    },
+    {
+      "candidate_id": "grok_cli_mcp_stdio",
+      "route_id": "grok_cli/mcp_stdio",
+      "role": "installed_comparison_candidate",
+      "distinct_from_archived_route": "antigravity/acp_cached_cli",
+      "client_identity": {
+        "product_name": "xAI Grok Build CLI",
+        "executable_name": "grok.exe",
+        "sanitized_executable_path": "~/.grok/bin/grok.exe",
+        "installed_version": "1.0.92",
+        "size_bytes": 187417232,
+        "sha256": "060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7",
+        "sha512": "2e8bbca54406c8da471212912f63baf316d2db75830396c2420365bb684a0828a1221a41be37c2ef077667352f4d3fe1359f5fb81f441a1d115eca6688cb25bd",
+        "authenticode_status": "Valid",
+        "authenticode_signer": "CN=X Corp., O=X Corp., L=Bastrop, S=Texas, C=US",
+        "authenticode_thumbprint": "838063BFCFFF977C5DC33A6CFD453D44C83A1491",
+        "pe_file_version": null,
+        "pe_product_version": null,
+        "compiler_or_runtime_marker": "Rust x86_64 Windows binary (byte-identical to Stage 1.13 pinned 1.0.92)",
+        "release_tag_reference": "1.0.92 (matches Stage 1.13 source-ledger SHA-256; no version-matched public source tag)",
+        "invocation_form": "grok.exe --no-auto-update -p \"<prompt>\" --output-format streaming-json"
+      },
+      "sanitized_local_mcp_metadata": {
+        "global_config_path": "~/.grok/config.toml",
+        "global_config_exists": true,
+        "global_mcp_server_count": 0,
+        "workspace_config_exists": false
+      },
+      "qualifications": {
+        "Q1": {
+          "dimension": "Exact client identity",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "SEF-STAGE-1.13-GROK",
+            "SEF-STAGE-1.14"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "grok.exe 1.0.92 (SHA-256 060e51f9...b1c9d7)",
+          "establishes": "Exact local binary ~/.grok/bin/grok.exe is byte-identical to Stage 1.13's pinned 1.0.92 executable with Valid X Corp. Authenticode signature.",
+          "does_not_establish": "Version-matched public source commit or reproducible build recipe (public mirror was unmatched in Stage 1.13/1.14).",
+          "remaining_proof_requirement": "Vendor-published version-matched source/release contract for 1.0.92 or an upgraded release."
+        },
+        "Q2": {
+          "dimension": "Exact execution route",
+          "status": "PASS",
+          "evidence_refs": [
+            "GROK-BUILD-DOCS",
+            "SEF-STAGE-0B-0C",
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "HISTORICAL_REPOSITORY_EVIDENCE",
+            "DIRECT_LOCAL_OBSERVATION"
+          ],
+          "version_or_revision": "grok.exe 1.0.92",
+          "establishes": "Headless grok --no-auto-update -p --output-format json|streaming-json with local stdio MCP ([mcp_servers] in config.toml) is documented and historically exercised.",
+          "does_not_establish": "Clean native lifecycle without an external named-pipe relay (covered in Q7/Q8).",
+          "remaining_proof_requirement": "None for route identification."
+        },
+        "Q3": {
+          "dimension": "Account and entitlement boundary",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "SEF-STAGE-1.13-GROK",
+            "GROK-BUILD-DOCS"
+          ],
+          "evidence_classes": [
+            "HISTORICAL_REPOSITORY_EVIDENCE",
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "1.0.92",
+          "establishes": "Supports grok.com OAuth subscription login or XAI_API_KEY.",
+          "does_not_establish": "Current subscription/account state without reading ~/.grok/auth.json or querying provider endpoints.",
+          "remaining_proof_requirement": "Director-attested entitlement or separately authorized isolated XAI_API_KEY configuration."
+        },
+        "Q4": {
+          "dimension": "Credential isolation",
+          "status": "FAIL",
+          "evidence_refs": [
+            "SEF-STAGE-1.13-GROK",
+            "SEF-STAGE-1.14"
+          ],
+          "evidence_classes": [
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "grok.exe 1.0.92",
+          "establishes": "Stage 1.13/1.14 evaluated the exact same grok.exe 1.0.92 binary (SHA-256 060e51f9...b1c9d7) and ruled all existing-subscription credential-isolation routes NO-GO (ordinary auth.json symlink touches persisted credentials; fresh GROK_HOME has no isolated grant producer; refresh writeback and WinCred boundaries remain unproven).",
+          "does_not_establish": "Behavior under a separately billed XAI_API_KEY (not authorized).",
+          "remaining_proof_requirement": "Cannot be closed on 1.0.92 for existing-subscription reuse without vendor credential-isolation support or approved API-key billing."
+        },
+        "Q5": {
+          "dimension": "Configuration and permissions",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "SEF-STAGE-0B-0C",
+            "SEF-STAGE-1.13-GROK",
+            "GROK-BUILD-DOCS",
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "HISTORICAL_REPOSITORY_EVIDENCE",
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "DIRECT_LOCAL_OBSERVATION"
+          ],
+          "version_or_revision": "grok.exe 1.0.92",
+          "establishes": "Supports --allow MCPTool(server__tool), --deny, --tools/--disallowed-tools, --disable-web-search, --no-subagents, --no-memory, and folder trust; local ~/.grok/config.toml has 0 MCP servers.",
+          "does_not_establish": "Guaranteed built-in tool exclusion in 1.0.92: Stage 1.2/1.13 control arm emitted unqualified_or_unapproved_search_tool despite requested restrictions.",
+          "remaining_proof_requirement": "Repeatable dynamic proof on 1.0.92 (or newer) that --tools / --disallowed-tools completely prevents built-in search_tool execution."
+        },
+        "Q6": {
+          "dimension": "Process ownership",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "SEF-STAGE-1.13-GROK",
+            "SEF-STAGE-0B-0C"
+          ],
+          "evidence_classes": [
+            "HISTORICAL_REPOSITORY_EVIDENCE",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "grok.exe 1.0.92",
+          "establishes": "grok.exe spawns local stdio MCP servers directly in headless mode, with no leftover PIDs sampled after Stage 0C.",
+          "does_not_establish": "Complete internal worker/cursor-worker/dataplane child graph or Windows Job Object containment in 1.0.92.",
+          "remaining_proof_requirement": "Dynamic Windows Job Object and process-tree trace."
+        },
+        "Q7": {
+          "dimension": "Pipe ownership",
+          "status": "FAIL",
+          "evidence_refs": [
+            "SEF-STAGE-0B-0C",
+            "SEF-STAGE-1.3"
+          ],
+          "evidence_classes": [
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "grok.exe 1.0.92",
+          "establishes": "Stage 0C directly observed native Windows grok -p headless and grok agent stdio routes terminating the MCP probe at exit code 1 with zero stdin EOF; EOF and exit 0 occurred only when an external supervisor relay owned the probe outside Grok's tree.",
+          "does_not_establish": "Clean native pipe closure without an external relay.",
+          "remaining_proof_requirement": "Requires either a fixed Grok Build release or mandatory use of SEF's external named-pipe stdio owner."
+        },
+        "Q8": {
+          "dimension": "Cancellation and shutdown",
+          "status": "FAIL",
+          "evidence_refs": [
+            "SEF-STAGE-0B-0C",
+            "SEF-STAGE-1.3"
+          ],
+          "evidence_classes": [
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "grok.exe 1.0.92",
+          "establishes": "Native direct stdio MCP teardown on Windows in 1.0.92 is non-graceful (probe exit code 1, no EOF).",
+          "does_not_establish": "Mid-turn cancellation propagation or clean native shutdown.",
+          "remaining_proof_requirement": "Requires external stdio supervisor route qualification or an upgraded Grok CLI release."
+        },
+        "Q9": {
+          "dimension": "Data disclosure",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "GROK-BUILD-DOCS",
+            "SEF-STAGE-1.13-GROK"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "1.0.92",
+          "establishes": "Sends prompts, rules, discovered MCP tool schemas, and tool outputs to xAI; .cursor/mcp.json is also auto-read for compatibility.",
+          "does_not_establish": "Exact telemetry/feedback transmission under local [privacy] settings in 1.0.92.",
+          "remaining_proof_requirement": "Verify [privacy] configuration and absence of .cursor/mcp.json cross-loading."
+        },
+        "Q10": {
+          "dimension": "Observable events",
+          "status": "PASS",
+          "evidence_refs": [
+            "SEF-STAGE-0B-0C",
+            "SEF-STAGE-1.3",
+            "GROK-BUILD-DOCS"
+          ],
+          "evidence_classes": [
+            "HISTORICAL_REPOSITORY_EVIDENCE",
+            "OFFICIAL_DOC_CURRENT_ONLY"
+          ],
+          "version_or_revision": "grok.exe 1.0.92",
+          "establishes": "streaming-json and session records expose client event IDs, qualified tool calls, denials/cancellations, agent turns, and model call counts (enabling Stage 1.2/1.3 detection of the extra search_tool call).",
+          "does_not_establish": "Client-side wire byte counts (recorded via SEF server receipt instead).",
+          "remaining_proof_requirement": "None for event visibility when paired with SEF server receipts."
+        },
+        "Q11": {
+          "dimension": "Usage/token telemetry",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "SEF-STAGE-0B-0C",
+            "SEF-STAGE-1.3"
+          ],
+          "evidence_classes": [
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "grok.exe 1.0.92",
+          "establishes": "Exposes the most complete CLI token breakdown observed historically: uncached input_tokens, cached_input_tokens, cache_creation_tokens, output_tokens, reasoning_tokens (reported separately without double-counting in total_tokens), agent_turns, model_calls, and client-reported USD cost, reconcilable via grok usage <session_id>.",
+          "does_not_establish": "Authoritative billed API invoice charges or attributable subscription quota delta (USD field is client-side telemetry).",
+          "remaining_proof_requirement": "Label USD cost as client-estimated telemetry and keep subscription quota delta unavailable."
+        },
+        "Q12": {
+          "dimension": "Independent verification",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "SEF-STAGE-1.13-GROK",
+            "GROK-BUILD-DOCS",
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "HISTORICAL_REPOSITORY_EVIDENCE",
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "DIRECT_LOCAL_OBSERVATION"
+          ],
+          "version_or_revision": "grok.exe 1.0.92",
+          "establishes": "Byte-identical local binary to Stage 1.13 and reproducible archived Stage 0C/1.2/1.3 traces.",
+          "does_not_establish": "Version-matched source code or version-pinned docs for 1.0.92.",
+          "remaining_proof_requirement": "Version-matched release contract or upgrade + fresh Phase B qualification."
+        }
+      },
+      "blocking_findings": [
+        "Q7/Q8 (Native Windows stdio teardown FAIL): Installed grok.exe 1.0.92 is byte-identical to the binary proven in Stage 0C to terminate native stdio MCP servers with exit code 1 and no stdin EOF.",
+        "Q4 (Credential isolation FAIL on 1.0.92): Stage 1.13/1.14 ruled all existing-subscription isolation mechanisms NO-GO for this exact binary.",
+        "Q5 (Historical tool-perimeter violation): Stage 1.2 control run on 1.0.92 emitted unqualified_or_unapproved_search_tool."
+      ],
+      "final_decision": "NO_GO"
+    },
+    {
+      "candidate_id": "claude_code_mcp_stdio",
+      "route_id": "claude_code/mcp_stdio",
+      "role": "installed_comparison_candidate",
+      "distinct_from_archived_route": "antigravity/acp_cached_cli",
+      "client_identity": {
+        "product_name": "Anthropic Claude Code",
+        "executable_name": "claude.exe",
+        "sanitized_executable_path": "~/.local/bin/claude.exe",
+        "installed_version": "2.1.243.0",
+        "size_bytes": 370827424,
+        "sha256": "895a32a66e8a35a85fc7b9488e9858387cfd96829efda0cab96d14ba8e28c200",
+        "sha512": "df69c7bb2257d8c634a844ba93c7126787b96c62299e6cbc306499b0d9b85fb5a9ef4d7463e009218e4dba4da7e302c9202a8b616caeb6a1fd157268b06ea96d",
+        "authenticode_status": "Valid",
+        "authenticode_signer": "CN=\"Anthropic, PBC\", O=\"Anthropic, PBC\", L=San Francisco, S=California, C=US",
+        "authenticode_thumbprint": "0D7581D2C51C59DF686C3000C70BF543F9F6C6CB",
+        "pe_file_version": "2.1.243.0",
+        "pe_product_version": "2.1.243.0",
+        "compiler_or_runtime_marker": "Signed native Windows x64 executable (Claude Code 2.1.243.0)",
+        "release_tag_reference": "2.1.243.0 (PE FileVersion/ProductVersion verified; installed 2026-08-25T00:55:50Z)",
+        "invocation_form": "claude.exe --bare -p \"<prompt>\" --strict-mcp-config --mcp-config <file> --output-format stream-json --verbose"
+      },
+      "sanitized_local_mcp_metadata": {
+        "private_claude_json_inspected": false,
+        "reason": "Skipped ~/.claude.json under strict credential/account privacy rule; --strict-mcp-config / --bare documented for config isolation."
+      },
+      "qualifications": {
+        "Q1": {
+          "dimension": "Exact client identity",
+          "status": "PASS",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "SEF-STAGE-0B-0C"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "claude.exe 2.1.243.0",
+          "establishes": "Exact binary ~/.local/bin/claude.exe (370,827,424 bytes, SHA-256 895a32a6...c200), PE FileVersion/ProductVersion 2.1.243.0, and Valid Anthropic PBC Authenticode signature.",
+          "does_not_establish": "Public source code (proprietary binary), though version-specific docs explicitly cover 2.1.243.0 thresholds.",
+          "remaining_proof_requirement": "None for binary and version identity."
+        },
+        "Q2": {
+          "dimension": "Exact execution route",
+          "status": "PASS",
+          "evidence_refs": [
+            "CLAUDE-CODE-DOCS",
+            "SEF-STAGE-0B-0C"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_OFFICIAL_DOC",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "2.1.243.0",
+          "establishes": "Supports claude -p --strict-mcp-config --mcp-config <json> --output-format json|stream-json over local stdio MCP (v2 MCP SDK runtime on v2.1.232+ when feature flags fetch; MCPstartup wait on v2.1.221+).",
+          "does_not_establish": "Authorized live model execution on this host (deferred in Stage 0C).",
+          "remaining_proof_requirement": "None for static route mechanism."
+        },
+        "Q3": {
+          "dimension": "Account and entitlement boundary",
+          "status": "FAIL",
+          "evidence_refs": [
+            "SEF-STAGE-0B-0C",
+            "CLAUDE-CODE-DOCS"
+          ],
+          "evidence_classes": [
+            "HISTORICAL_REPOSITORY_EVIDENCE",
+            "VERSION_MATCHED_OFFICIAL_DOC"
+          ],
+          "version_or_revision": "2.1.243.0",
+          "establishes": "Stage 0C documented that Claude Code on this workstation is signed out and paused by Director decision because no eligible paid subscription exists; furthermore, --bare mode skips OAuth/keychain and requires a billed ANTHROPIC_API_KEY.",
+          "does_not_establish": "Any out-of-band account change since Stage 0C (probing claude auth status is prohibited).",
+          "remaining_proof_requirement": "Requires explicit Director provisioning and authorization of an eligible Claude subscription or Console API key."
+        },
+        "Q4": {
+          "dimension": "Credential isolation",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "CLAUDE-CODE-DOCS"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_OFFICIAL_DOC"
+          ],
+          "version_or_revision": "2.1.243.0 (note: full --bare isolation tightened in v2.1.286)",
+          "establishes": "Official docs state --bare never reads OAuth credentials or system keychain (requiring ANTHROPIC_API_KEY), making API-key credential isolation architecturally clean if an API key is authorized; however, before v2.1.286 --bare limits held only partly for interactive MCP/reminders/background tasks, and CLAUDE_PROJECT_DIR + specified --env are passed to stdio servers.",
+          "does_not_establish": "Subscription-mode keychain isolation or exact parent environment filtering in 2.1.243.0.",
+          "remaining_proof_requirement": "Upgrade to >= 2.1.296, obtain Director authorization for an isolated ANTHROPIC_API_KEY, and verify child env allowlisting."
+        },
+        "Q5": {
+          "dimension": "Configuration and permissions",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "CLAUDE-CODE-DOCS"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_OFFICIAL_DOC"
+          ],
+          "version_or_revision": "2.1.243.0",
+          "establishes": "Supports --strict-mcp-config, --allowedTools 'mcp__server__tool', --disallowedTools '*' / built-in removals, --permission-mode dontAsk, and --no-session-persistence.",
+          "does_not_establish": "--restricted (requires v2.1.248+), --permission-prompts none (requires v2.1.259+), and complete --bare background-task/reminder suppression (requires v2.1.286+) — all newer than installed 2.1.243.0.",
+          "remaining_proof_requirement": "Upgrade past v2.1.296 (when authorized) and verify effective tool/hook lock-down dynamically."
+        },
+        "Q6": {
+          "dimension": "Process ownership",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "CLAUDE-CODE-DOCS"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_OFFICIAL_DOC"
+          ],
+          "version_or_revision": "2.1.243.0",
+          "establishes": "Docs state Claude Code manages stdio MCP child processes and terminates process trees on disconnect/SIGTERM.",
+          "does_not_establish": "Dynamic Windows Job Object / handle verification on this machine.",
+          "remaining_proof_requirement": "Dynamic Windows process-tree verification in Phase B."
+        },
+        "Q7": {
+          "dimension": "Pipe ownership",
+          "status": "FAIL",
+          "evidence_refs": [
+            "CLAUDE-CODE-DOCS"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_OFFICIAL_DOC"
+          ],
+          "version_or_revision": "2.1.243.0 (< v2.1.296)",
+          "establishes": "Official Claude Code MCP documentation (mcp.md lines 150-152) explicitly states: 'Before v2.1.296, Claude Code on Windows ended the server's process tree at once, without closing stdin first or waiting.' Installed 2.1.243.0 therefore fails graceful Windows stdin EOF closure on model-session disconnect.",
+          "does_not_establish": "Behavior of >= v2.1.296 (which closes stdin and waits 300ms before tree kill, but is not installed).",
+          "remaining_proof_requirement": "Requires authorized CLI upgrade to >= v2.1.296 (or external stdio relay) plus dynamic EOF verification."
+        },
+        "Q8": {
+          "dimension": "Cancellation and shutdown",
+          "status": "FAIL",
+          "evidence_refs": [
+            "CLAUDE-CODE-DOCS"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_OFFICIAL_DOC"
+          ],
+          "version_or_revision": "2.1.243.0 (< v2.1.296)",
+          "establishes": "In installed 2.1.243.0 on Windows, normal session disconnect kills the stdio MCP server tree immediately without closing stdin first; additionally, headless.md notes claude -p drops automatic-backgrounded MCP calls at exit.",
+          "does_not_establish": "Clean graceful server shutdown on 2.1.243.0.",
+          "remaining_proof_requirement": "Upgrade to >= v2.1.296 and verify SIGINT/SIGTERM and normal-exit MCP tree cleanup dynamically."
+        },
+        "Q9": {
+          "dimension": "Data disclosure",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "CLAUDE-CODE-DOCS"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_OFFICIAL_DOC"
+          ],
+          "version_or_revision": "2.1.243.0",
+          "establishes": "Documents deferred MCP tool search vs upfront loading, --bare / --system-prompt overrides (suppressing CLAUDE.md and git status snapshots), and DISABLE_TELEMETRY.",
+          "does_not_establish": "Exact 2.1.243.0 --bare prompt payload (since pre-v2.1.286 --bare still sent system reminders).",
+          "remaining_proof_requirement": "Upgrade to >= v2.1.296 and verify exact prompt/schema disclosure boundary."
+        },
+        "Q10": {
+          "dimension": "Observable events",
+          "status": "PASS",
+          "evidence_refs": [
+            "CLAUDE-CODE-DOCS"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_OFFICIAL_DOC"
+          ],
+          "version_or_revision": "2.1.243.0",
+          "establishes": "--output-format stream-json --verbose emits system/init (model, tools, mcp_servers, mcp_server_errors), assistant/user tool_use and tool_result blocks (with message.id for parallel-tool deduplication and parent_tool_use_id for subagents), system/api_retry, permission_denied, and terminal result events.",
+          "does_not_establish": "Live event capture on this host (no eligible account).",
+          "remaining_proof_requirement": "Confirm event capture during Phase B dynamic qualification if later authorized."
+        },
+        "Q11": {
+          "dimension": "Usage/token telemetry",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "CLAUDE-CODE-DOCS"
+          ],
+          "evidence_classes": [
+            "VERSION_MATCHED_OFFICIAL_DOC"
+          ],
+          "version_or_revision": "2.1.243.0",
+          "establishes": "Result modelUsage reports per-model inputTokens, outputTokens, cacheReadInputTokens, cacheCreationInputTokens, and costUSD (including subagents), while deduplicated assistant message.id count yields main-loop model_call_count.",
+          "does_not_establish": "Separate reasoning_tokens counter (extended thinking tokens are billed and folded into outputTokens rather than split out), authoritative provider-billed USD (costUSD is explicitly documented as a client-side list-price estimate), and per-step output_tokens on assistant messages is only a message_start placeholder.",
+          "remaining_proof_requirement": "Explicit normalization rule noting thinking tokens are included in outputTokens and costUSD is client-estimated."
+        },
+        "Q12": {
+          "dimension": "Independent verification",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "CLAUDE-CODE-DOCS",
+            "SEF-STAGE-0B-0C"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "VERSION_MATCHED_OFFICIAL_DOC",
+            "HISTORICAL_REPOSITORY_EVIDENCE"
+          ],
+          "version_or_revision": "2.1.243.0",
+          "establishes": "Signed PE version 2.1.243.0 and unusually explicit version-gated vendor documentation allow exact static disqualification of 2.1.243.0.",
+          "does_not_establish": "Open-source code inspection or live Windows verification.",
+          "remaining_proof_requirement": "Authorized subscription/API key + upgrade >= v2.1.296 + Phase B dynamic qualification."
+        }
+      },
+      "blocking_findings": [
+        "Q3 (Entitlement FAIL): Paused/signed out since Stage 0C due to no eligible paid Claude subscription or authorized API key.",
+        "Q7/Q8 (Windows stdio shutdown FAIL on 2.1.243.0): Official Anthropic MCP docs prove versions before v2.1.296 on Windows kill the stdio server's process tree immediately without closing stdin first or waiting.",
+        "Q5/Q4 (Pre-2.1.286 version limits): Installed 2.1.243.0 predates --restricted (v2.1.248), --permission-prompts none (v2.1.259), and tightened --bare isolation (v2.1.286).",
+        "Q11 (Telemetry boundary): Extended thinking tokens are folded into outputTokens (no separate reasoning_tokens field), and total_cost_usd is a client-side estimate."
+      ],
+      "final_decision": "NO_GO"
+    },
+    {
+      "candidate_id": "copilot_cli_mcp_stdio",
+      "route_id": "copilot_cli/mcp_stdio",
+      "role": "installed_comparison_candidate",
+      "distinct_from_archived_route": "antigravity/acp_cached_cli",
+      "client_identity": {
+        "product_name": "GitHub Copilot CLI",
+        "executable_name": "copilot.cmd",
+        "sanitized_executable_path": "~/AppData/Roaming/npm/copilot.cmd",
+        "installed_version": "1.0.60",
+        "size_bytes": 344,
+        "sha256": "959e8ea2c63474956adc1de9c884df9018a686a9c5463e8366b438161c01c8f8",
+        "sha512": "1f94984ec86ee836ee27282e6f230a2d31bd086dcaae1e58cb1769bf942ab08eb3a649884e13d779308c74757bb936b23b7e77eb5d1d86875beacc4527d3403c",
+        "authenticode_status": "Unsigned npm .cmd shim + JS loader",
+        "authenticode_signer": null,
+        "authenticode_thumbprint": null,
+        "pe_file_version": null,
+        "pe_product_version": "1.0.60 (npm package.json)",
+        "compiler_or_runtime_marker": "Node.js npm package @github/copilot@1.0.60 (npm-loader.js: 1,310 bytes, sha256:75608f8c286d520a1bec7296bcfbf3e19bc65a65d4ee75744ef0fc28325e479b)",
+        "release_tag_reference": "npm @github/copilot@1.0.60 (package.json sha256:eea3cbff6c2227661e4aca0b7e2de4f86ab12b73e8a1e0c638350aef10812607)",
+        "invocation_form": "copilot.cmd -p \"<prompt>\" --output-format=json --allow-tool='<mcp_server>'"
+      },
+      "sanitized_local_mcp_metadata": {
+        "inspected_private_state": false,
+        "note": "Built-in GitHub MCP server enabled by default per official documentation."
+      },
+      "qualifications": {
+        "Q1": {
+          "dimension": "Exact client identity",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION"
+          ],
+          "version_or_revision": "@github/copilot 1.0.60",
+          "establishes": "Exact npm shim copilot.cmd, package.json 1.0.60, and npm-loader.js SHA-256 on PATH.",
+          "does_not_establish": "Signed binary provenance or exact release notes matching 1.0.60.",
+          "remaining_proof_requirement": "Version-matched @github/copilot 1.0.60 release metadata and runtime binary inspection."
+        },
+        "Q2": {
+          "dimension": "Exact execution route",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "COPILOT-CLI-DOCS",
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "DIRECT_LOCAL_OBSERVATION"
+          ],
+          "version_or_revision": "1.0.60; rolling GitHub Docs retrieved 2026-12-01",
+          "establishes": "Current GitHub Docs describe copilot -p programmatic mode and local MCP server support.",
+          "does_not_establish": "Exact flag parity and MCP protocol revision support (2025-06-18 / 2025-11-25 / 2026-07-28) in 1.0.60.",
+          "remaining_proof_requirement": "Version-matched 1.0.60 CLI/MCP capability verification."
+        },
+        "Q3": {
+          "dimension": "Account and entitlement boundary",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "COPILOT-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "1.0.60",
+          "establishes": "Requires an active Copilot plan with AI credit allowance or BYOK provider variables.",
+          "does_not_establish": "Whether an authorized Copilot entitlement exists on this workstation.",
+          "remaining_proof_requirement": "Explicit Director entitlement confirmation."
+        },
+        "Q4": {
+          "dimension": "Credential isolation",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "COPILOT-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "1.0.60",
+          "establishes": "GitHub Docs explicitly note Copilot CLI automatically falls back to existing GitHub CLI (gh) auth, GH_TOKEN, or GITHUB_TOKEN, creating direct overlap with repository GitHub credentials unless isolated.",
+          "does_not_establish": "Whether 1.0.60 can isolate inference auth from ordinary gh credentials without altering user auth state.",
+          "remaining_proof_requirement": "Prove credential separation from ordinary gh CLI auth and MCP child env isolation."
+        },
+        "Q5": {
+          "dimension": "Configuration and permissions",
+          "status": "PARTIAL",
+          "evidence_refs": [
+            "COPILOT-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY"
+          ],
+          "version_or_revision": "Rolling docs retrieved 2026-12-01",
+          "establishes": "Supports --allow-tool / --deny-tool, but GitHub Docs warn directory permission scoping is heuristic without protection guarantees outside trusted directories, the GitHub MCP server is built in by default, and org MCP policies are unsupported.",
+          "does_not_establish": "Deterministic disablement of the built-in GitHub MCP server and all built-in tools in 1.0.60.",
+          "remaining_proof_requirement": "Verify strict single-MCP-server isolation in 1.0.60."
+        },
+        "Q6": {
+          "dimension": "Process ownership",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "1.0.60",
+          "establishes": "Invoked via cmd.exe npm shim (copilot.cmd -> node npm-loader.js).",
+          "does_not_establish": "Child MCP process parentage, worker persistence, or Windows Job Object containment.",
+          "remaining_proof_requirement": "Dynamic Windows process-tree inspection."
+        },
+        "Q7": {
+          "dimension": "Pipe ownership",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "COPILOT-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "1.0.60",
+          "establishes": "Supports local MCP servers.",
+          "does_not_establish": "Stdio handle ownership, closure order, or genuine EOF on Windows.",
+          "remaining_proof_requirement": "Dynamic stdio supervisor v2 receipt verification."
+        },
+        "Q8": {
+          "dimension": "Cancellation and shutdown",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "COPILOT-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "1.0.60",
+          "establishes": "Interactive Esc cancellation is documented.",
+          "does_not_establish": "Programmatic -p interruption, MCP tool cancellation, or child tree cleanup on Windows.",
+          "remaining_proof_requirement": "Dynamic cancellation and shutdown testing."
+        },
+        "Q9": {
+          "dimension": "Data disclosure",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "COPILOT-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "1.0.60",
+          "establishes": "Documents Copilot Memory, custom instructions, and built-in GitHub MCP context sharing.",
+          "does_not_establish": "Exact context, memory, and telemetry disclosed to GitHub/model endpoints in 1.0.60.",
+          "remaining_proof_requirement": "Version-matched data-flow and telemetry audit."
+        },
+        "Q10": {
+          "dimension": "Observable events",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "COPILOT-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "1.0.60",
+          "establishes": "Current docs describe JSONL output with --output-format=json.",
+          "does_not_establish": "Whether 1.0.60 supports --output-format=json or exposes complete turn/tool/retry provenance.",
+          "remaining_proof_requirement": "Version-matched 1.0.60 schema inspection."
+        },
+        "Q11": {
+          "dimension": "Usage/token telemetry",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "COPILOT-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "1.0.60",
+          "establishes": "Current GitHub Docs note standard JSON summary blocks track session/request summaries rather than full input/cached/cache-creation/output/reasoning token partitions unless OpenTelemetry is separately configured.",
+          "does_not_establish": "Availability of per-task token partitions in installed 1.0.60.",
+          "remaining_proof_requirement": "Version-matched 1.0.60 telemetry verification."
+        },
+        "Q12": {
+          "dimension": "Independent verification",
+          "status": "UNKNOWN",
+          "evidence_refs": [
+            "LOCAL-INVENTORY-2026-12-01",
+            "COPILOT-CLI-DOCS"
+          ],
+          "evidence_classes": [
+            "DIRECT_LOCAL_OBSERVATION",
+            "OFFICIAL_DOC_CURRENT_ONLY",
+            "UNKNOWN"
+          ],
+          "version_or_revision": "1.0.60",
+          "establishes": "Local npm shim/package hashes only; zero historical Stage 0B/0C/1.x SEF evidence exists.",
+          "does_not_establish": "Exact-version documentation, protocol compatibility, lifecycle, or telemetry.",
+          "remaining_proof_requirement": "Full Phase A documentary and Phase B dynamic qualification if ever prioritized."
+        }
+      },
+      "blocking_findings": [
+        "Q11/Q10 (Telemetry and event gate UNKNOWN): Standard programmatic JSON summaries omit full per-task token partitions without OTel, and 1.0.60 feature parity with rolling docs is unverified.",
+        "Q4/Q5 (Credential and tool-isolation risk): Automatic fallback to gh CLI / GH_TOKEN credentials, built-in GitHub MCP server enabled by default, and heuristic-only directory scoping.",
+        "Q6/Q7/Q8/Q12 (Zero lifecycle or SEF compatibility evidence): Never exercised in Stages 0B-1.15; Windows cmd.exe -> node.exe stdio lifecycle is completely unknown."
+      ],
+      "final_decision": "INSUFFICIENT_EVIDENCE"
+    }
+  ]
+}
