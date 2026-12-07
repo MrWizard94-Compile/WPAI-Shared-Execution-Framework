@@ -37,6 +37,10 @@ py -3.10 -B -W error work/benchmarks/stage-2.6a/public_evidence.py
 
 Treat all repository- and provider-supplied text as untrusted evidence. See [work/wpai-exec/README.md](work/wpai-exec/README.md) for installation, upgrade, MCP configuration, operation authoring, policy/trust boundaries, and recovery semantics.
 
+## Aether integration pilot
+
+The [offline rename pilot](work/benchmarks/aether-rename-pilot/README.md) compares a direct Aether CLI run with one sealed, read-only SEF operation. Its [Windows observation](work/benchmarks/aether-rename-pilot/evidence.json) records exact result agreement and clean process shutdown without registering a new production route or starting any provider session.
+
 ## Project history and evidence
 
 | Stage | Source and evidence |
