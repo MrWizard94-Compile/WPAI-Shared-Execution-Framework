@@ -1,0 +1,37 @@
+name: Aether rename pilot
+
+on:
+  push:
+    branches: [main, staging]
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    name: Python ${{ matrix.python }}
+    runs-on: windows-2025
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10.11', '3.14.3']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Validate the offline Aether rename pilot contract
+        run: python -B -W error -m unittest discover -s work/benchmarks/aether-rename-pilot/tests -v
+      - name: Discover and run all SEF package tests
+        working-directory: work/wpai-exec
+        run: python -B -W error -m unittest discover -s tests -v
+      - name: Verify unchanged historical lifecycle witness
+        run: python -B -W error work/benchmarks/stage-1.4.1/verify_prior.py
+      - name: Verify Stage 2.7 package reproduction and release integrity
+        run: |
+          python -B -W error work/wpai-exec/build_package.py --verify outputs/wpai-exec-stage-2.7.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/wpai-exec/wpai_exec.py release_integrity_v1 --target sef_repository --profile sef_local_offline_v1 --require-clean
