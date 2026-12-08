@@ -12,7 +12,7 @@ import tempfile
 
 SEF_ROOT = Path(__file__).resolve().parents[3]
 WPAI_EXEC = SEF_ROOT / "work" / "wpai-exec"
-PINNED_AETHER_SHA = "4a86c735f8c1ff42c31c3cff399dd5e239cd7961"
+PINNED_AETHER_SHA = "90d18661502efc3ab3947314e0fb1a164b4c93a1"
 
 
 def resolve_aether_root(explicit: str | None = None) -> Path:

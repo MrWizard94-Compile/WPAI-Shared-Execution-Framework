@@ -1,6 +1,6 @@
 # Aether SEF Rebuild Qualification Bridge
 
-This benchmark suite validates live differential parity between the Python baseline in [work/wpai-exec](../../wpai-exec/README.md) and the pure-Aether `.aeth` SEF rebuild in `MrWizard94-Compile/Aether` pinned to commit `4a86c735f8c1ff42c31c3cff399dd5e239cd7961`.
+This benchmark suite validates live differential parity between the Python baseline in [work/wpai-exec](../../wpai-exec/README.md) and the pure-Aether `.aeth` SEF rebuild in `MrWizard94-Compile/Aether` pinned to commit `90d18661502efc3ab3947314e0fb1a164b4c93a1`.
 
 ## Coverage
 
