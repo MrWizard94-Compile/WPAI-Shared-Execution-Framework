@@ -1,0 +1,43 @@
+name: Aether SEF rebuild bridge
+
+on:
+  push:
+    branches: [main, staging]
+
+permissions:
+  contents: read
+
+jobs:
+  bridge:
+    name: Python ${{ matrix.python }}
+    runs-on: windows-2025
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10.11', '3.14.3']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: MrWizard94-Compile/Aether
+          ref: 28baa9e8f17c1c70b18d9303cc6abd5e87987aa7
+          path: aether-upstream
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify live differential parity against pinned Aether SEF rebuild
+        env:
+          AETHER_CHECKOUT: ${{ github.workspace }}/aether-upstream
+        run: python -B -W error -m unittest discover -s work/benchmarks/aether-sef-rebuild/tests -v
+      - name: Remove upstream checkout and verify release integrity clean tree
+        run: |
+          Remove-Item -Recurse -Force aether-upstream
+          python -B -W error work/benchmarks/stage-1.4.1/verify_prior.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/wpai-exec/build_package.py --verify outputs/wpai-exec-stage-2.7.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/wpai-exec/wpai_exec.py release_integrity_v1 --target sef_repository --profile sef_local_offline_v1 --require-clean
