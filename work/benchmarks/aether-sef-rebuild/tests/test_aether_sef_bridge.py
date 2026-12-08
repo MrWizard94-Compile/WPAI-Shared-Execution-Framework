@@ -19,6 +19,7 @@ class AetherSefBridgeTests(unittest.TestCase):
         self.assertEqual(report["forbidden_keys_checked"], 25)
         self.assertEqual(report["run_states_checked"], 12)
         self.assertEqual(report["phase3_class_c_guest_result"], 42)
+        self.assertTrue(report["hardening_checks_passed"])
 
 
 if __name__ == "__main__":

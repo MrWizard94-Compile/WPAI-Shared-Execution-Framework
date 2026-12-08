@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: MrWizard94-Compile/Aether
-          ref: 28baa9e8f17c1c70b18d9303cc6abd5e87987aa7
+          ref: 4a86c735f8c1ff42c31c3cff399dd5e239cd7961
           path: aether-upstream
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0

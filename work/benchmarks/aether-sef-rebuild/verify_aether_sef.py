@@ -12,7 +12,7 @@ import tempfile
 
 SEF_ROOT = Path(__file__).resolve().parents[3]
 WPAI_EXEC = SEF_ROOT / "work" / "wpai-exec"
-PINNED_AETHER_SHA = "28baa9e8f17c1c70b18d9303cc6abd5e87987aa7"
+PINNED_AETHER_SHA = "4a86c735f8c1ff42c31c3cff399dd5e239cd7961"
 
 
 def resolve_aether_root(explicit: str | None = None) -> Path:
@@ -100,13 +100,58 @@ def verify_parity(aether_root: Path) -> dict[str, object]:
     )
     assert gres["status"] == "OK" and gres["result"] == 42, gres
 
+    inj_res = runtime.verify_write_envelope(
+        {
+            "schema": "wpai.write_envelope.v1",
+            "target_root": "sef_bridge\nallow_host_escapes=false",
+            "rel_path": "inj.txt",
+            "expected_base_sha256": EMPTY_SHA256,
+            "proposed_content": "abc",
+        }
+    )
+    assert inj_res["status"] == "REFUSED" and "framing_delimiter_injection" in str(inj_res.get("reason", "")), inj_res
+
+    opaque_body = "line1\n---CONTENT---\nschema=evil\n"
+    opaque_res = runtime.verify_write_envelope(
+        {
+            "schema": "wpai.write_envelope.v1",
+            "target_root": "sef_bridge",
+            "rel_path": "opaque.txt",
+            "expected_base_sha256": EMPTY_SHA256,
+            "proposed_content": opaque_body,
+        }
+    )
+    assert opaque_res["status"] == "OK" and opaque_res["proposed_sha256"] == sha256(opaque_body.encode("utf-8")).hexdigest(), opaque_res
+
+    ck_req = {
+        "schema": "wpai.checkpoint.v1",
+        "run_id": "bridge_run_1",
+        "run_state": "RUNNING",
+        "step_state": "RUNNING",
+        "state_payload": "step1_ok",
+    }
+    ck_created = runtime.create_checkpoint(ck_req)
+    assert ck_created["status"] == "OK", ck_created
+    ck_digest = ck_created["checkpoint_sha256"]
+
+    ck_missing = runtime.verify_checkpoint({**ck_req, "checkpoint_sha256": ""})
+    assert ck_missing["reason"] == "REFUSED:missing_checkpoint_sha256", ck_missing
+
+    ck_tamper = runtime.verify_checkpoint({**ck_req, "run_state": "PLANNED", "checkpoint_sha256": ck_digest})
+    assert ck_tamper["reason"] == "REFUSED:checkpoint_digest_mismatch", ck_tamper
+
+    ck_valid = runtime.verify_checkpoint({**ck_req, "checkpoint_sha256": ck_digest})
+    assert ck_valid["status"] == "OK", ck_valid
+
     return {
         "schema": "sef.aether-bridge/v1",
         "pinned_aether_sha": PINNED_AETHER_SHA,
         "forbidden_keys_checked": len(py_dp.FORBIDDEN_EXECUTABLE_KEYS),
         "run_states_checked": len(py_ec.RUN_STATES),
         "phase3_write_envelope": wres["written_sha256"],
+        "phase3_checkpoint_sha256": ck_digest,
         "phase3_class_c_guest_result": gres["result"],
+        "hardening_checks_passed": True,
     }
 
 
