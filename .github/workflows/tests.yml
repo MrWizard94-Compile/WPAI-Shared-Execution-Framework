@@ -152,7 +152,8 @@ jobs:
 
       - name: Verify main and staging qualification workflow parity
         working-directory: .
-        run: python -B -W error -c "from pathlib import Path; a=Path('.github/workflows/tests.yml').read_bytes(); b=Path('.github/workflows/staging-tests.yml').read_bytes(); expected=a.replace(b'name: Windows tests', b'name: Windows tests (staging)', 1).replace(b'branches: [main]', b'branches: [staging]', 1); assert b == expected, 'Staging qualification workflow differs from main'"
+        run: |
+          python -B -W error -c "from pathlib import Path; a=Path('.github/workflows/tests.yml').read_bytes(); b=Path('.github/workflows/staging-tests.yml').read_bytes(); expected=a.replace(b'name: Windows tests', b'name: Windows tests (staging)', 1).replace(b'branches: [main]', b'branches: [staging]', 1); assert b == expected, 'Staging qualification workflow differs from main'"
 
   linux-class-b-refusal:
     name: Linux Class B refusal
