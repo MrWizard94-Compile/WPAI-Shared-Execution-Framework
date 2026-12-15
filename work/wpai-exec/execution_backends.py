@@ -184,7 +184,8 @@ class _WindowsJobGuard:
         return self.handle
 
     def assign(self, proc_handle: int) -> None:
-        if not _AssignProcessToJobObject(self._require_handle(), proc_handle):
+        handle = self._require_handle()
+        if not _AssignProcessToJobObject(handle, proc_handle):
             raise OSError(c.get_last_error(), "AssignProcessToJobObject failed")
 
     def active_and_total(self) -> tuple[int, int]:
@@ -196,7 +197,8 @@ class _WindowsJobGuard:
         return (int(info.ActiveProcesses), int(info.TotalProcesses))
 
     def terminate(self, exit_code: int = FORCED_JOB_EXIT_CODE) -> bool:
-        return bool(_TerminateJobObject(self._require_handle(), exit_code))
+        handle = self._require_handle()
+        return bool(_TerminateJobObject(handle, exit_code))
 
     def wait_empty(self, timeout_seconds: float) -> bool:
         self._require_handle()
