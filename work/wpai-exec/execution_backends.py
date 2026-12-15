@@ -36,6 +36,14 @@ class BackendRefusalError(ValueError):
         self.message = message
 
 
+def _require_windows_job_platform() -> None:
+    if not IS_WINDOWS or sys.platform != "win32":
+        raise BackendRefusalError(
+            "unsupported_platform",
+            f"Class B requires the qualified Win32 Job Object backend; platform {sys.platform!r} is unsupported",
+        )
+
+
 @dataclass(frozen=True)
 class BackendCapabilities:
     """Explicit backend honesty contract stating enforced vs cooperative vs unavailable controls."""
@@ -155,8 +163,7 @@ class _WindowsJobGuard:
     def __init__(self, max_active_processes: int = 8) -> None:
         self.handle: int | None = None
         self.max_active_processes = max_active_processes
-        if not IS_WINDOWS:
-            return
+        _require_windows_job_platform()
         job = _CreateJobObjectW(None, None)
         if not job:
             raise OSError(c.get_last_error(), "CreateJobObjectW failed")
@@ -170,29 +177,29 @@ class _WindowsJobGuard:
             raise OSError(err, "SetInformationJobObject failed")
         self.handle = int(job)
 
+    def _require_handle(self) -> int:
+        _require_windows_job_platform()
+        if self.handle is None:
+            raise BackendRefusalError("job_guard_unavailable", "No owned Win32 Job Object handle")
+        return self.handle
+
     def assign(self, proc_handle: int) -> None:
-        if not IS_WINDOWS or self.handle is None:
-            return
-        if not _AssignProcessToJobObject(self.handle, proc_handle):
+        if not _AssignProcessToJobObject(self._require_handle(), proc_handle):
             raise OSError(c.get_last_error(), "AssignProcessToJobObject failed")
 
     def active_and_total(self) -> tuple[int, int]:
-        if not IS_WINDOWS or self.handle is None:
-            return (0, 0)
+        handle = self._require_handle()
         info = _JOBOBJECT_BASIC_ACCOUNTING_INFORMATION()
         ret_len = w.DWORD()
-        if not _QueryInformationJobObject(self.handle, 1, c.byref(info), c.sizeof(info), c.byref(ret_len)):
+        if not _QueryInformationJobObject(handle, 1, c.byref(info), c.sizeof(info), c.byref(ret_len)):
             raise OSError(c.get_last_error(), "QueryInformationJobObject failed")
         return (int(info.ActiveProcesses), int(info.TotalProcesses))
 
     def terminate(self, exit_code: int = FORCED_JOB_EXIT_CODE) -> bool:
-        if not IS_WINDOWS or self.handle is None:
-            return True
-        return bool(_TerminateJobObject(self.handle, exit_code))
+        return bool(_TerminateJobObject(self._require_handle(), exit_code))
 
     def wait_empty(self, timeout_seconds: float) -> bool:
-        if not IS_WINDOWS or self.handle is None:
-            return True
+        self._require_handle()
         deadline = time.monotonic() + max(0.0, timeout_seconds)
         while True:
             active, _ = self.active_and_total()
@@ -289,6 +296,8 @@ def _drain_stream_bounded(stream: Any, limit: int, sink: list[bytes], flags: lis
 
 def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcessOutcome:
     """Execute a Class B constrained subprocess with OS Job Object ownership, bounded pipes, and verified tree cleanup."""
+    # Before touching context, reserving capacity or launching any child.
+    _require_windows_job_platform()
     step_id = ctx.current_step_id or "_class_b"
     ctx.process_tracker.reserve_launch(
         f"class_b:{spec.env_profile_name}",
@@ -506,7 +515,7 @@ class ManagedSubprocessBackend(ExecutionBackend):
     capabilities = BackendCapabilities(
         backend_id="builtin.class_b_managed_subprocess.v1",
         trust_classes=("class_b_constrained_subprocess",),
-        supported_platforms=("win32", "linux", "darwin"),
+        supported_platforms=("win32",),
         granted_resources=("approved_executable", "named_env_allowlist", "bounded_pipes", "os_job_tree_guard"),
         withheld_resources=("implicit_shell", "ambient_parent_env", "arbitrary_cwd", "write_authority"),
         control_classifications=MappingProxyType({
@@ -526,11 +535,7 @@ class ManagedSubprocessBackend(ExecutionBackend):
     )
 
     def execute(self, ctx: Any, descriptor: OperationDescriptor, step_inputs: dict[str, Any]) -> dict[str, Any]:
-        if not self.capabilities.supports_current_platform():
-            raise BackendRefusalError(
-                "unsupported_platform",
-                f"Backend {self.capabilities.backend_id!r} does not support platform {sys.platform!r}",
-            )
+        _require_windows_job_platform()
         return descriptor.handler(ctx, step_inputs)
 
 

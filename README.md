@@ -1,5 +1,8 @@
 # WPAI Shared Execution Framework
 
+**OPB S1 capability correction candidate:** [S1 enforcement record](docs/opb-s1-platform-enforcement.md) restricts Class B managed execution to Windows pending real Linux qualification. The current candidate package is [wpai-exec-s1.zip](outputs/wpai-exec-s1.zip); the Stage 2.7 archive remains historical.
+
+
 This repository contains the **WPAI Shared Execution Framework (SEF)** (`work/wpai-exec` `1.0.0`), the Windows-local MCP compatibility probe (`work/stage-0b`), offline controlled benchmark qualifications through Stage 2.6A, and preserved research and verification evidence across Stages 0A through 2.7.
 
 **Current implementation status (Stage 2.7 — Operational Release `1.0.0`):** `work/wpai-exec` implements the complete Stage 2.0–2.7 SEF architecture defined in the [End-to-End Development Roadmap](docs/ROADMAP.md):

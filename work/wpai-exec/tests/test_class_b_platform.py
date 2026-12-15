@@ -1,0 +1,61 @@
+"""OPB S1: refusal before effects on unqualified Class B platforms."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from unittest.mock import Mock, patch
+
+import execution_backends as b
+
+
+class ClassBPlatformAdmissionTests(unittest.TestCase):
+    def assert_refused(self, operation, code="unsupported_platform"):
+        with self.assertRaises(b.BackendRefusalError) as exc:
+            operation()
+        self.assertEqual(exc.exception.code, code)
+
+    def check_unsupported(self):
+        registry = b.BackendRegistry()
+        backend = b.ManagedSubprocessBackend()
+        context, descriptor, spec = Mock(), Mock(), Mock()
+        with patch.object(b.subprocess, "Popen") as popen:
+            self.assertFalse(backend.capabilities.supports_current_platform())
+            self.assert_refused(lambda: registry.resolve("class_b_constrained_subprocess"))
+            self.assert_refused(lambda: backend.execute(context, descriptor, {}))
+            self.assert_refused(lambda: b.run_managed_subprocess(context, spec))
+            self.assert_refused(b._WindowsJobGuard)
+            popen.assert_not_called()
+        self.assertEqual(context.mock_calls, [])
+        self.assertEqual(descriptor.mock_calls, [])
+        self.assertEqual(spec.mock_calls, [])
+        self.assertIsInstance(registry.resolve("class_a_trusted_in_process"), b.TrustedInProcessBackend)
+        self.assert_refused(lambda: registry.resolve("class_c_untrusted_third_party"), "untrusted_code_not_qualified")
+
+    def test_catalog_declares_windows_only_and_memory_cap_unavailable(self):
+        row = next(r for r in b.BackendRegistry().catalog() if "class_b_constrained_subprocess" in r["trust_classes"])
+        self.assertEqual(row["supported_platforms"], ["win32"])
+        self.assertEqual(row["control_classifications"]["memory_hard_cap"], "unavailable")
+
+    def test_simulated_linux_macos_and_other_platforms_refuse_before_effects(self):
+        for platform in ("linux", "darwin", "freebsd"):
+            with self.subTest(platform=platform), patch.object(b.sys, "platform", platform), patch.object(b, "IS_WINDOWS", False):
+                self.check_unsupported()
+
+    def test_actual_host_admission(self):
+        if sys.platform == "win32":
+            self.assertIsInstance(b.BackendRegistry().resolve("class_b_constrained_subprocess"), b.ManagedSubprocessBackend)
+        else:
+            self.check_unsupported()
+
+    def test_absent_guard_cannot_claim_empty_or_terminated(self):
+        guard = object.__new__(b._WindowsJobGuard)
+        guard.handle = None
+        with patch.object(b.sys, "platform", "win32"), patch.object(b, "IS_WINDOWS", True):
+            for op in (lambda: guard.assign(1), guard.active_and_total, guard.terminate, lambda: guard.wait_empty(0)):
+                self.assert_refused(op, "job_guard_unavailable")
+        guard.close()
+
+
+if __name__ == "__main__":
+    unittest.main()
