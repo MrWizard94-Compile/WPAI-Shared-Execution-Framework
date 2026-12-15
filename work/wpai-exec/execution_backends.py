@@ -25,6 +25,10 @@ IS_WINDOWS = sys.platform == "win32"
 FORCED_JOB_EXIT_CODE = 124
 WAIT_OBJECT_0 = 0x00000000
 WAIT_TIMEOUT = 0x00000102
+DEFAULT_JOB_MEMORY_BYTES = 512 * 1024 * 1024
+MIN_JOB_MEMORY_BYTES = 32 * 1024 * 1024
+MAX_JOB_ACTIVE_PROCESSES = 64
+JOB_LIMIT_FLAGS = 0x2000 | 0x0008 | 0x0200  # kill-on-close, active processes, job-wide commit
 
 
 class BackendRefusalError(ValueError):
@@ -157,25 +161,53 @@ if IS_WINDOWS:
     _CloseHandle.restype = w.BOOL
 
 
-class _WindowsJobGuard:
-    """Win32 Job Object owning a Class B child process tree with KILL_ON_JOB_CLOSE and ACTIVE_PROCESS caps."""
+def _validate_job_limits(max_active_processes: int, max_job_memory_bytes: int) -> None:
+    if type(max_active_processes) is not int or not 1 <= max_active_processes <= MAX_JOB_ACTIVE_PROCESSES:
+        raise BackendRefusalError("invalid_process_limit", "Class B active process limit must be 1–64")
+    if (type(max_job_memory_bytes) is not int or not MIN_JOB_MEMORY_BYTES <= max_job_memory_bytes <= DEFAULT_JOB_MEMORY_BYTES
+            or max_job_memory_bytes % 4096 != 0):
+        raise BackendRefusalError("invalid_job_memory_limit", "Class B job commit limit must be page-aligned, 32–512 MiB")
 
-    def __init__(self, max_active_processes: int = 8) -> None:
+
+class _WindowsJobGuard:
+    """Win32 Job Object with process-tree ownership and aggregate committed-memory cap."""
+
+    def __init__(self, max_active_processes: int = 8, max_job_memory_bytes: int = DEFAULT_JOB_MEMORY_BYTES) -> None:
         self.handle: int | None = None
-        self.max_active_processes = max_active_processes
         _require_windows_job_platform()
+        _validate_job_limits(max_active_processes, max_job_memory_bytes)
+        self.max_active_processes = max_active_processes
+        self.max_job_memory_bytes = max_job_memory_bytes
         job = _CreateJobObjectW(None, None)
         if not job:
             raise OSError(c.get_last_error(), "CreateJobObjectW failed")
         limits = _JOBOBJECT_EXTENDED_LIMIT_INFORMATION()
-        # 0x2000 = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE, 0x0008 = JOB_OBJECT_LIMIT_ACTIVE_PROCESS
-        limits.BasicLimitInformation.LimitFlags = 0x2008
+        limits.BasicLimitInformation.LimitFlags = JOB_LIMIT_FLAGS
         limits.BasicLimitInformation.ActiveProcessLimit = max_active_processes
-        if not _SetInformationJobObject(job, 9, c.byref(limits), c.sizeof(limits)):
-            err = c.get_last_error()
-            _CloseHandle(job)
-            raise OSError(err, "SetInformationJobObject failed")
+        limits.JobMemoryLimit = max_job_memory_bytes
         self.handle = int(job)
+        try:
+            if not _SetInformationJobObject(job, 9, c.byref(limits), c.sizeof(limits)):
+                raise OSError(c.get_last_error(), "SetInformationJobObject failed")
+            self.verified_limits()
+        except BaseException:
+            self.close()
+            raise
+
+    def verified_limits(self) -> tuple[int, int, int]:
+        """Read back configured caps and kernel-reported peak job commit."""
+        handle = self._require_handle()
+        info = _JOBOBJECT_EXTENDED_LIMIT_INFORMATION()
+        ret_len = w.DWORD()
+        if not _QueryInformationJobObject(handle, 9, c.byref(info), c.sizeof(info), c.byref(ret_len)):
+            raise OSError(c.get_last_error(), "QueryInformationJobObject extended limits failed")
+        basic = info.BasicLimitInformation
+        if (basic.LimitFlags & JOB_LIMIT_FLAGS != JOB_LIMIT_FLAGS
+                or basic.LimitFlags & 0x1800  # no breakaway or silent breakaway
+                or int(basic.ActiveProcessLimit) != self.max_active_processes
+                or int(info.JobMemoryLimit) != self.max_job_memory_bytes):
+            raise OSError("Job Object limit readback differs")
+        return (int(basic.ActiveProcessLimit), int(info.JobMemoryLimit), int(info.PeakJobMemoryUsed))
 
     def _require_handle(self) -> int:
         _require_windows_job_platform()
@@ -232,8 +264,10 @@ class ManagedCommandSpec:
     shutdown_grace_seconds: float = 1.0
     max_output_bytes: int = 512 * 1024
     max_active_processes: int = 8
+    max_job_memory_bytes: int = DEFAULT_JOB_MEMORY_BYTES
 
     def __post_init__(self) -> None:
+        _validate_job_limits(self.max_active_processes, self.max_job_memory_bytes)
         if not isinstance(self.executable, Path) or not self.executable.is_absolute():
             raise BackendRefusalError("invalid_executable", "Class B executable must be an absolute Path")
         if type(self.args) is not tuple or any(type(a) is not str for a in self.args):
@@ -264,6 +298,9 @@ class ManagedProcessOutcome:
     verified_tree_cleanup: bool
     env_keys_passed: tuple[str, ...]
     descendant_cleanup_required: bool = False
+    job_active_process_limit: int | None = None
+    job_memory_limit_bytes: int | None = None
+    job_peak_memory_bytes: int | None = None
 
 
 def _drain_stream_bounded(stream: Any, limit: int, sink: list[bytes], flags: list[bool]) -> None:
@@ -322,6 +359,7 @@ def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcess
     """Execute a Class B constrained subprocess with OS Job Object ownership, bounded pipes, and verified tree cleanup."""
     # Before touching context, reserving capacity or launching any child.
     _require_windows_job_platform()
+    _validate_job_limits(spec.max_active_processes, spec.max_job_memory_bytes)
     step_id = ctx.current_step_id or "_class_b"
     ctx.process_tracker.reserve_launch(
         f"class_b:{spec.env_profile_name}",
@@ -354,7 +392,8 @@ def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcess
     deadline_mono = float(ctx.clock()) + effective_timeout
     grace = max(0.05, spec.shutdown_grace_seconds)
     try:
-        job = _WindowsJobGuard(max_active_processes=spec.max_active_processes)
+        job = _WindowsJobGuard(max_active_processes=spec.max_active_processes,
+                               max_job_memory_bytes=spec.max_job_memory_bytes)
     except OSError as exc:
         # No process was created. Release only the successfully reserved host slot.
         if ctx.host_release_subprocess is not None:
@@ -466,6 +505,7 @@ def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcess
 
         job_empty = job.wait_empty(grace)
         final_active, total_procs = job.active_and_total()
+        active_limit, memory_limit, peak_memory = job.verified_limits()
         pipes_clean = _join_pumps(pumps, grace)
 
         verified_cleanup = bool(proc_signaled and job_empty and final_active == 0 and pipes_clean)
@@ -484,6 +524,9 @@ def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcess
             verified_tree_cleanup=verified_cleanup,
             env_keys_passed=tuple(sorted(spec.env.keys())),
             descendant_cleanup_required=descendant_cleanup_required,
+            job_active_process_limit=active_limit,
+            job_memory_limit_bytes=memory_limit,
+            job_peak_memory_bytes=peak_memory,
         )
     except BaseException:
         # In particular, a failed assignment leaves a suspended process outside
@@ -563,10 +606,11 @@ class ManagedSubprocessBackend(ExecutionBackend):
             "environment_allowlist": "enforced_host_mediated",
             "argument_array_no_shell": "enforced_host_mediated",
             "in_process_preemption": "hard_enforced_os_or_backend",
-            "memory_hard_cap": "unavailable",
+            "memory_hard_cap": "hard_enforced_os_or_backend",
+            "active_process_hard_cap": "hard_enforced_os_or_backend",
         }),
-        reservation_semantics="Held until process handle signals, OS Job Object ActiveProcesses==0, and pipe drains exit.",
-        cleanup_verification="WaitForSingleObject(proc)==WAIT_OBJECT_0 and QueryInformationJobObject.ActiveProcesses==0.",
+        reservation_semantics="Per managed job: 32–512 MiB aggregate committed memory; 1–64 active processes (default 8); held until verified tree and pump cleanup. Not a machine-wide or RSS cap.",
+        cleanup_verification="WaitForSingleObject(proc)==WAIT_OBJECT_0, QueryInformationJobObject.ActiveProcesses==0, and all three pipe pumps terminal.",
     )
 
     def execute(self, ctx: Any, descriptor: OperationDescriptor, step_inputs: dict[str, Any]) -> dict[str, Any]:

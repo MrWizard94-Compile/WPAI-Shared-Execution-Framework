@@ -32,15 +32,31 @@ class ClassBPlatformAdmissionTests(unittest.TestCase):
         self.assertIsInstance(registry.resolve("class_a_trusted_in_process"), b.TrustedInProcessBackend)
         self.assert_refused(lambda: registry.resolve("class_c_untrusted_third_party"), "untrusted_code_not_qualified")
 
-    def test_catalog_declares_windows_only_and_memory_cap_unavailable(self):
+    def test_catalog_declares_windows_only_and_scoped_memory_cap(self):
         row = next(r for r in b.BackendRegistry().catalog() if "class_b_constrained_subprocess" in r["trust_classes"])
         self.assertEqual(row["supported_platforms"], ["win32"])
-        self.assertEqual(row["control_classifications"]["memory_hard_cap"], "unavailable")
+        self.assertEqual(row["control_classifications"]["memory_hard_cap"], "hard_enforced_os_or_backend")
+        self.assertEqual(row["control_classifications"]["active_process_hard_cap"], "hard_enforced_os_or_backend")
+        self.assertIn("aggregate committed memory", row["reservation_semantics"])
+        self.assertEqual(b.TrustedInProcessBackend.capabilities.control_classifications["memory_hard_cap"], "unavailable")
 
     def test_simulated_linux_macos_and_other_platforms_refuse_before_effects(self):
         for platform in ("linux", "darwin", "freebsd"):
             with self.subTest(platform=platform), patch.object(b.sys, "platform", platform), patch.object(b, "IS_WINDOWS", False):
                 self.check_unsupported()
+
+    def test_invalid_limits_refuse_before_os_admission(self):
+        for active, memory, code in (
+            (0, b.DEFAULT_JOB_MEMORY_BYTES, "invalid_process_limit"),
+            (65, b.DEFAULT_JOB_MEMORY_BYTES, "invalid_process_limit"),
+            (True, b.DEFAULT_JOB_MEMORY_BYTES, "invalid_process_limit"),
+            (8, 0, "invalid_job_memory_limit"),
+            (8, b.DEFAULT_JOB_MEMORY_BYTES + 4096, "invalid_job_memory_limit"),
+            (8, b.MIN_JOB_MEMORY_BYTES + 1, "invalid_job_memory_limit"),
+            (8, None, "invalid_job_memory_limit"),
+        ):
+            with self.subTest(active=active, memory=memory):
+                self.assert_refused(lambda: b._validate_job_limits(active, memory), code)
 
     def test_actual_host_admission(self):
         if sys.platform == "win32":

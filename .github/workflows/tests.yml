@@ -146,7 +146,7 @@ jobs:
             Remove-Item -LiteralPath $legacy -Recurse -Force
             if (Test-Path -LiteralPath $legacy) { throw "Historical checkout cleanup failed" }
           }
-          python -B -W error work/wpai-exec/build_package.py --verify outputs/wpai-exec-s2a.zip
+          python -B -W error work/wpai-exec/build_package.py --verify outputs/wpai-exec-s2b.zip
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B -W error work/wpai-exec/wpai_exec.py release_integrity_v1 --target sef_repository --profile sef_local_offline_v1 --require-clean
 

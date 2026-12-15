@@ -131,5 +131,79 @@ class WindowsLifecycleTests(unittest.TestCase):
             self.assert_clean(ctx)
 
 
+    def test_job_commit_limit_denies_large_allocation_and_allows_small_control(self):
+        # VirtualAlloc MEM_RESERVE | MEM_COMMIT directly tests the kernel, not
+        # a Python allocator heuristic or RSS observation.
+        script = (
+            "import ctypes as c, sys\n"
+            "k=c.WinDLL('kernel32', use_last_error=True)\n"
+            "alloc=k.VirtualAlloc; alloc.argtypes=[c.c_void_p,c.c_size_t,c.c_ulong,c.c_ulong]; alloc.restype=c.c_void_p\n"
+            "p=alloc(None,int(sys.argv[1]),0x3000,4)\n"
+            "print('allocated' if p else 'denied', flush=True)\n"
+        )
+        from dataclasses import replace
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            for size, expected in ((16, b"allocated"), (96, b"denied")):
+                ctx = self.context()
+                spec = self.spec(root, script, max_job_memory_bytes=64 * 1024 * 1024)
+                result = b.run_managed_subprocess(ctx, replace(spec, args=spec.args + (str(size * 1024 * 1024),)))
+                self.assertEqual(result.returncode, 0)
+                self.assertEqual(result.stdout.strip(), expected)
+                self.assertEqual(result.job_memory_limit_bytes, 64 * 1024 * 1024)
+                self.assertEqual(result.job_active_process_limit, 8)
+                self.assertGreater(result.job_peak_memory_bytes, 0)
+                self.assertTrue(result.verified_tree_cleanup)
+                self.assert_clean(ctx)
+
+    def test_job_commit_limit_is_shared_across_processes(self):
+        child = (
+            "import ctypes as c\n"
+            "a=c.WinDLL('kernel32').VirtualAlloc; a.argtypes=[c.c_void_p,c.c_size_t,c.c_ulong,c.c_ulong]; a.restype=c.c_void_p\n"
+            "print('allocated' if a(None,48*1024*1024,0x3000,4) else 'denied',flush=True)\n"
+        )
+        parent = (
+            "import ctypes as c, subprocess, sys\n"
+            "a=c.WinDLL('kernel32').VirtualAlloc; a.argtypes=[c.c_void_p,c.c_size_t,c.c_ulong,c.c_ulong]; a.restype=c.c_void_p\n"
+            "assert a(None,48*1024*1024,0x3000,4), 'parent allocation failed'\n"
+            f"result=subprocess.run([sys.executable,'-I','-S','-B','-c',{child!r}],capture_output=True,check=True)\n"
+            "print(result.stdout.decode().strip(),flush=True)\n"
+        )
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            for cap, expected in ((160, b"allocated"), (80, b"denied")):
+                ctx = self.context()
+                result = b.run_managed_subprocess(ctx, self.spec(root, parent, max_job_memory_bytes=cap * 1024 * 1024))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.strip(), expected)
+                self.assertGreaterEqual(result.job_total_processes, 2)
+                self.assertEqual(result.job_memory_limit_bytes, cap * 1024 * 1024)
+                self.assertTrue(result.verified_tree_cleanup)
+                self.assert_clean(ctx)
+
+    def test_active_process_limit_denies_child_with_positive_control(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            for limit, expected in ((2, b"allocated"), (1, b"denied")):
+                witness = root / f"child-{limit}"
+                child = f"import pathlib; pathlib.Path({str(witness)!r}).touch()"
+                parent = (
+                    "import subprocess,sys\n"
+                    "try:\n"
+                    f" r=subprocess.run([sys.executable,'-I','-S','-B','-c',{child!r}],capture_output=True)\n"
+                    " print('allocated' if r.returncode == 0 else 'denied',flush=True)\n"
+                    "except OSError:\n"
+                    " print('denied',flush=True)\n"
+                )
+                ctx = self.context()
+                result = b.run_managed_subprocess(ctx, self.spec(root, parent, max_active_processes=limit))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.strip(), expected)
+                self.assertEqual(witness.exists(), limit == 2)
+                self.assertEqual(result.job_active_process_limit, limit)
+                self.assertTrue(result.verified_tree_cleanup)
+                self.assert_clean(ctx)
+
+
 if __name__ == "__main__":
     unittest.main()
