@@ -28,7 +28,7 @@ It enables AI agents and human operators to discover approved read-only capabili
 
 ## 2. Supported Platform and Interpreter Matrix
 
-- **Operating System:** Windows 10 / Windows 11 / Windows Server 2025 (`x64`, `os.name == "nt"` required for Win32 Job Object Class B process-tree enforcement; pure Class A operations and portable tests also run on standard Python POSIX hosts; Class B explicitly refuses Linux, macOS and other unsupported platforms before reservation or launch).
+- **Operating System:** Windows 10 / Windows 11 / Windows Server 2025 (`x64`, `os.name == "nt"` required for Win32 Job Object Class B process-tree enforcement; pure Class A operations and portable tests also run on standard Python POSIX hosts; Class B explicitly refuses Linux, macOS and other unsupported platforms before reservation or launch. S2a supervises stdin asynchronously, terminates descendants after root exit, and verifies cleanup after failed attachment; memory caps and Linux execution remain unqualified).
 - **Python Interpreters:** CPython `3.10.11` through `3.14.3` (standard library only; **zero** third-party PyPI dependencies).
 - **Optional External Binaries (resolved from trusted `PATH`):**
   - `git` (Git for Windows) — required for live W1 local repository inspection and W2 `02_git_worktree_posture`.
@@ -38,9 +38,9 @@ It enables AI agents and human operators to discover approved read-only capabili
 
 ## 3. Clean Installation, Verification, and Upgrade Guide
 
-### Clean installation from `wpai-exec-s1.zip`
+### Clean installation from `wpai-exec-s2a.zip`
 
-1. Verify the SHA-256 digest of `outputs/wpai-exec-s1.zip` before extraction. The Stage 2.7 archive is historical and must not be used for current Class B admission.
+1. Verify the SHA-256 digest of `outputs/wpai-exec-s2a.zip` before extraction. The Stage 2.7 archive is historical and must not be used for current Class B admission.
 2. Extract the archive into a clean target directory (for example `C:\WPAI\Tools\wpai-exec-1.0.0`). All files extract under `wpai-exec\`.
 3. Verify embedded file integrity from PowerShell inside `wpai-exec\`:
    ```powershell
@@ -136,8 +136,8 @@ py -3.10 -B -W error -m unittest discover -s tests -v
 py -3.14 -B -W error -m unittest discover -s tests -v
 
 # Build and verify deterministic Stage 2.7 package (do NOT overwrite frozen stage-1*.zip archives)
-py -3.10 -B -W error build_package.py --output ..\..\outputs\wpai-exec-s1.zip
-py -3.10 -B -W error build_package.py --verify ..\..\outputs\wpai-exec-s1.zip
+py -3.10 -B -W error build_package.py --output ..\..\outputs\wpai-exec-s2a.zip
+py -3.10 -B -W error build_package.py --verify ..\..\outputs\wpai-exec-s2a.zip
 ```
 
 ### Known limitations and deferred Phase 3 gates

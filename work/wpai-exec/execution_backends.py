@@ -263,6 +263,7 @@ class ManagedProcessOutcome:
     pipes_closed_cleanly: bool
     verified_tree_cleanup: bool
     env_keys_passed: tuple[str, ...]
+    descendant_cleanup_required: bool = False
 
 
 def _drain_stream_bounded(stream: Any, limit: int, sink: list[bytes], flags: list[bool]) -> None:
@@ -294,6 +295,27 @@ def _drain_stream_bounded(stream: Any, limit: int, sink: list[bytes], flags: lis
             pass
     sink.append(b"".join(chunks))
     flags.append(truncated)
+
+
+def _feed_stdin(stream: Any, payload: bytes) -> None:
+    # A blocked child must not prevent the supervisor from enforcing its deadline.
+    try:
+        if payload:
+            stream.write(payload)
+    except (OSError, ValueError):
+        pass
+    finally:
+        try:
+            stream.close()
+        except (OSError, ValueError):
+            pass
+
+
+def _join_pumps(pumps: list[threading.Thread], grace: float) -> bool:
+    deadline = time.monotonic() + grace
+    for pump in pumps:
+        pump.join(timeout=max(0.0, deadline - time.monotonic()))
+    return not any(pump.is_alive() for pump in pumps)
 
 
 def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcessOutcome:
@@ -329,13 +351,21 @@ def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcess
             env_keys_passed=tuple(sorted(spec.env.keys())),
         )
 
-    job = _WindowsJobGuard(max_active_processes=spec.max_active_processes)
-    creationflags = 0
-    if IS_WINDOWS:
-        # CREATE_SUSPENDED (0x4) | CREATE_NO_WINDOW (0x08000000) so child enters Job Object before executing a single instruction.
-        creationflags = 0x00000004 | getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    deadline_mono = float(ctx.clock()) + effective_timeout
+    grace = max(0.05, spec.shutdown_grace_seconds)
+    try:
+        job = _WindowsJobGuard(max_active_processes=spec.max_active_processes)
+    except OSError as exc:
+        # No process was created. Release only the successfully reserved host slot.
+        if ctx.host_release_subprocess is not None:
+            ctx.host_release_subprocess()
+        raise BackendRefusalError("job_guard_unavailable", "Failed to create configured Win32 Job Object") from exc
+    # CREATE_SUSPENDED (0x4) | CREATE_NO_WINDOW: assign before resuming the child.
+    creationflags = 0x00000004 | getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
     proc: subprocess.Popen[bytes] | None = None
+    pumps: list[threading.Thread] = []
+    owned_streams: list[Any] = []
     ctx.process_tracker.mark_started(step_id)
     verified_cleanup = False
     try:
@@ -354,23 +384,19 @@ def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcess
             verified_cleanup = True
             raise BackendRefusalError("subprocess_launch_failed", f"Failed to launch approved executable: {exc.strerror or 'os_error'}") from exc
 
-        if IS_WINDOWS:
-            try:
-                job.assign(int(proc._handle))  # type: ignore[attr-defined]
-                # Resume primary thread via NtResumeProcess / ResumeThread? Popen doesn't keep hThread, so let's use NtResumeProcess on ntdll!
-                ntdll = c.WinDLL("ntdll", use_last_error=True)
-                nt_resume = ntdll.NtResumeProcess
-                nt_resume.argtypes = [w.HANDLE]
-                nt_resume.restype = c.c_long
-                status = nt_resume(int(proc._handle))  # type: ignore[attr-defined]
-                if status != 0:
-                    raise OSError(f"NtResumeProcess returned {status:#x}")
-            except Exception:
-                job.terminate()
-                proc.kill()
-                proc.wait(timeout=1.0)
-                verified_cleanup = job.wait_empty(0.5)
-                raise
+        try:
+            job.assign(int(proc._handle))  # type: ignore[attr-defined]
+            if ctx.is_cancelled() or min(deadline_mono - float(ctx.clock()), ctx.remaining_seconds()) <= 0:
+                raise BackendRefusalError("startup_interrupted", "Managed launch cancelled or expired before resume")
+            ntdll = c.WinDLL("ntdll", use_last_error=True)
+            nt_resume = ntdll.NtResumeProcess
+            nt_resume.argtypes = [w.HANDLE]
+            nt_resume.restype = c.c_long
+            status = nt_resume(int(proc._handle))  # type: ignore[attr-defined]
+            if status != 0:
+                raise OSError(f"NtResumeProcess returned {status:#x}")
+        except OSError as exc:
+            raise BackendRefusalError("job_attachment_failed", "Failed to attach or resume suspended managed process") from exc
 
         out_sink: list[bytes] = []
         out_trunc: list[bool] = []
@@ -389,22 +415,17 @@ def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcess
             name="sef-classb-stderr",
             daemon=True,
         )
-        t_out.start()
-        t_err.start()
+        t_in = threading.Thread(
+            target=_feed_stdin,
+            args=(proc.stdin, spec.stdin_bytes),
+            name="sef-classb-stdin",
+            daemon=True,
+        )
+        for pump, stream in ((t_out, proc.stdout), (t_err, proc.stderr), (t_in, proc.stdin)):
+            pump.start()
+            pumps.append(pump)
+            owned_streams.append(stream)
 
-        try:
-            if spec.stdin_bytes and proc.stdin is not None:
-                proc.stdin.write(spec.stdin_bytes)
-        except OSError:
-            pass
-        finally:
-            if proc.stdin is not None:
-                try:
-                    proc.stdin.close()
-                except OSError:
-                    pass
-
-        deadline_mono = float(ctx.clock()) + effective_timeout
         timed_out = False
         cancelled = False
 
@@ -428,29 +449,24 @@ def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcess
             except OSError:
                 pass
 
-        grace = max(0.05, spec.shutdown_grace_seconds)
-        proc_signaled = False
-        if IS_WINDOWS:
-            wait_res = _WaitForSingleObject(int(proc._handle), int(grace * 1000))  # type: ignore[attr-defined]
-            proc_signaled = wait_res == WAIT_OBJECT_0
-            if proc_signaled:
-                try:
-                    proc.wait(timeout=0.1)
-                except subprocess.TimeoutExpired:
-                    pass
-        else:
+        # The root's exit is not proof of tree exit. Terminate surviving descendants
+        # before waiting on inherited pipes. Never wait for their voluntary exit.
+        descendant_cleanup_required = False
+        if proc.poll() is not None and job.active_and_total()[0] > 0:
+            descendant_cleanup_required = True
+            job.terminate(FORCED_JOB_EXIT_CODE)
+
+        wait_res = _WaitForSingleObject(int(proc._handle), int(grace * 1000))  # type: ignore[attr-defined]
+        proc_signaled = wait_res == WAIT_OBJECT_0
+        if proc_signaled:
             try:
-                proc.wait(timeout=grace)
-                proc_signaled = True
+                proc.wait(timeout=0.1)
             except subprocess.TimeoutExpired:
                 proc_signaled = False
 
         job_empty = job.wait_empty(grace)
         final_active, total_procs = job.active_and_total()
-
-        t_out.join(timeout=grace)
-        t_err.join(timeout=grace)
-        pipes_clean = not t_out.is_alive() and not t_err.is_alive()
+        pipes_clean = _join_pumps(pumps, grace)
 
         verified_cleanup = bool(proc_signaled and job_empty and final_active == 0 and pipes_clean)
         return ManagedProcessOutcome(
@@ -467,7 +483,24 @@ def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcess
             pipes_closed_cleanly=pipes_clean,
             verified_tree_cleanup=verified_cleanup,
             env_keys_passed=tuple(sorted(spec.env.keys())),
+            descendant_cleanup_required=descendant_cleanup_required,
         )
+    except BaseException:
+        # In particular, a failed assignment leaves a suspended process outside
+        # the job. Kill the root independently, then establish both witnesses.
+        if proc is not None:
+            try:
+                job.terminate()
+                if proc.poll() is None:
+                    proc.kill()
+                proc.wait(timeout=grace)
+                for stream in (proc.stdin, proc.stdout, proc.stderr):
+                    if stream is not None and stream not in owned_streams:
+                        stream.close()
+                verified_cleanup = job.wait_empty(grace) and _join_pumps(pumps, grace)
+            except (OSError, ValueError, subprocess.TimeoutExpired):
+                verified_cleanup = False
+        raise
     finally:
         job.close()
         ctx.process_tracker.mark_terminated(step_id, verified=verified_cleanup)
