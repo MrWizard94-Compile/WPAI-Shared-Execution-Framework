@@ -1,0 +1,170 @@
+name: Windows tests (staging)
+
+on:
+  push:
+    branches: [staging]
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    name: Python ${{ matrix.python }}
+    runs-on: windows-2025
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10.11', '3.14.3']
+    defaults:
+      run:
+        working-directory: work/wpai-exec
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Discover and run all tests
+        run: python -B -W error -m unittest discover -s tests -v
+      - name: Verify the archived synthetic MCP fixture
+        working-directory: .
+        run: python -B -W error work/benchmarks/stage-1.2/verify_fixture.py
+      - name: Verify offline lifecycle, comparator and repeatability plan
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.3/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.3/public_evidence.py
+      - name: Verify Stage 1.3.1 offline corrective tests and evidence
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.3.1/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.3.1/public_evidence.py
+      - name: Verify Stage 1.4 independent lifecycle witness
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.4/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.4.1/verify_prior.py
+      - name: Verify Stage 1.4.1 scenario-specific witness completeness
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.4.1/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.4.1/public_evidence.py
+      - name: Verify Stage 1.5 static provider route feasibility and zero authorization
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.5/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.5/public_evidence.py
+      - name: Verify Stage 1.6 synthetic split-route transport and lifecycle
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.6/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.6/public_evidence.py
+      - name: Verify Stage 1.7 static provider account-state isolation
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.7/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.7/public_evidence.py
+      - name: Verify Stage 1.8 independent witness and controller recovery
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.8/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.8/public_evidence.py
+      - name: Verify Stage 1.9 driver fallback after witness loss
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.9/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.9/public_evidence.py
+      - name: Verify Stage 1.10 independent witness recovery after driver loss
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.10/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.10/public_evidence.py
+      - name: Verify Stage 1.11 pinned subscription handoff evidence
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.11/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.11/public_evidence.py
+      - name: Verify Stage 1.12 Antigravity isolation evidence and zero authorization
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.12/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.12/public_evidence.py
+      - name: Verify Stage 1.13 Grok isolation evidence and zero authorization
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.13/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.13/public_evidence.py
+      - name: Verify Stage 1.14 cross-provider isolation synthesis and zero authorization
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.14/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.14/public_evidence.py
+      - name: Verify Stage 1.15 pinned Antigravity ACP evidence and zero authorization
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-1.15/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-1.15/public_evidence.py
+      - name: Verify Stage 2.6A offline benchmark qualification
+        working-directory: .
+        run: |
+          python -B -W error -m unittest discover -s work/benchmarks/stage-2.6a/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/benchmarks/stage-2.6a/public_evidence.py
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 586f3e060ed14c3e147a684bbbf3b72122bde106
+          path: stage27-upstream
+          persist-credentials: false
+      - name: Verify Stage 2.7 package reproduction and release integrity
+        working-directory: .
+        run: |
+          $legacy = Join-Path $PWD "stage27-upstream"
+          try {
+            python -B -W error "$legacy/work/wpai-exec/build_package.py" --verify "$legacy/outputs/wpai-exec-stage-2.7.zip"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $old = (Get-FileHash -Algorithm SHA256 "$legacy/outputs/wpai-exec-stage-2.7.zip").Hash
+            $current = (Get-FileHash -Algorithm SHA256 "outputs/wpai-exec-stage-2.7.zip").Hash
+            if ($old -ne $current) { throw "Historical package changed" }
+          } finally {
+            Remove-Item -LiteralPath $legacy -Recurse -Force
+            if (Test-Path -LiteralPath $legacy) { throw "Historical checkout cleanup failed" }
+          }
+          python -B -W error work/wpai-exec/build_package.py --verify outputs/wpai-exec-s1.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -W error work/wpai-exec/wpai_exec.py release_integrity_v1 --target sef_repository --profile sef_local_offline_v1 --require-clean
+
+      - name: Verify main and staging qualification workflow parity
+        working-directory: .
+        run: python -B -W error -c "from pathlib import Path; a=Path('.github/workflows/tests.yml').read_bytes(); b=Path('.github/workflows/staging-tests.yml').read_bytes(); expected=a.replace(b'name: Windows tests', b'name: Windows tests (staging)', 1).replace(b'branches: [main]', b'branches: [staging]', 1); assert b == expected, 'Staging qualification workflow differs from main'"
+
+  linux-class-b-refusal:
+    name: Linux Class B refusal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14.3'
+      - name: Verify actual Linux and simulated unsupported-host admission
+        working-directory: work/wpai-exec
+        run: python -B -W error -m unittest discover -s tests -p test_class_b_platform.py -v

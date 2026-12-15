@@ -2,7 +2,7 @@ name: Windows tests
 
 on:
   push:
-    branches: [main, staging]
+    branches: [main]
 
 permissions:
   contents: read
@@ -23,7 +23,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
@@ -128,12 +127,15 @@ jobs:
           python -B -W error -m unittest discover -s work/benchmarks/stage-2.6a/tests -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B -W error work/benchmarks/stage-2.6a/public_evidence.py
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 586f3e060ed14c3e147a684bbbf3b72122bde106
+          path: stage27-upstream
+          persist-credentials: false
       - name: Verify Stage 2.7 package reproduction and release integrity
         working-directory: .
         run: |
-          $legacy = Join-Path $env:RUNNER_TEMP ("sef-stage27-" + [guid]::NewGuid().ToString())
-          git worktree add --detach $legacy 586f3e060ed14c3e147a684bbbf3b72122bde106
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $legacy = Join-Path $PWD "stage27-upstream"
           try {
             python -B -W error "$legacy/work/wpai-exec/build_package.py" --verify "$legacy/outputs/wpai-exec-stage-2.7.zip"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -141,16 +143,20 @@ jobs:
             $current = (Get-FileHash -Algorithm SHA256 "outputs/wpai-exec-stage-2.7.zip").Hash
             if ($old -ne $current) { throw "Historical package changed" }
           } finally {
-            git worktree remove --force $legacy
-            if ($LASTEXITCODE -ne 0) { throw "Historical checkout cleanup failed" }
+            Remove-Item -LiteralPath $legacy -Recurse -Force
+            if (Test-Path -LiteralPath $legacy) { throw "Historical checkout cleanup failed" }
           }
           python -B -W error work/wpai-exec/build_package.py --verify outputs/wpai-exec-s1.zip
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B -W error work/wpai-exec/wpai_exec.py release_integrity_v1 --target sef_repository --profile sef_local_offline_v1 --require-clean
 
+      - name: Verify main and staging qualification workflow parity
+        working-directory: .
+        run: python -B -W error -c "from pathlib import Path; a=Path('.github/workflows/tests.yml').read_bytes(); b=Path('.github/workflows/staging-tests.yml').read_bytes(); expected=a.replace(b'name: Windows tests', b'name: Windows tests (staging)', 1).replace(b'branches: [main]', b'branches: [staging]', 1); assert b == expected, 'Staging qualification workflow differs from main'"
+
   linux-class-b-refusal:
     name: Linux Class B refusal
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
