@@ -48,7 +48,7 @@ def fixture(work, directory):
     artifact=(work/"extended.aeth").read_bytes()
     packet=(work/"s3c-packet").read_bytes()
     expected=(work/"s3c-expected").read_bytes()
-    binding=Binding("wpai.opb.network","1.0.0",digest(artifact),digest(vm),digest(gate),
+    binding=Binding("wpai.test.native.active" if directory.name=="crash-active-native" else "wpai.opb.network","1.0.0",digest(artifact),digest(vm),digest(gate),
                     "network",digest(b"qualification-policy-v1"),digest(b"search-granted"),512*MIB,8,256)
     identity=ExecutionIdentity("qualification",directory.name,binding.operation_id,binding.operation_version,
                 binding.artifact_sha256,binding.policy_sha256,binding.grant_sha256,digest(packet),1)
@@ -195,8 +195,8 @@ def qualify_active_native(work,scope,installed):
         child_fd=os.pidfd_open(pid)
         require(membership(pid)=="/"+job.relative_to(MOUNT).as_posix(),"native membership")
         require(linux_job.counters(job/"cgroup.events")["populated"]==1,"native job populated")
-        require(linux_job.read(job/"memory.max")==str(binding.max_job_memory_bytes)
-                and linux_job.read(job/"pids.max")==str(binding.max_active_processes),"native job caps")
+        require(linux_job.read(job/"memory.max")==str(binding.memory_max)
+                and linux_job.read(job/"pids.max")==str(binding.tasks_max),"native job caps")
         signal.pidfd_send_signal(owner_fd,signal.SIGKILL)
         wait_readable(owner_fd,3)
         proc.communicate(timeout=3)
