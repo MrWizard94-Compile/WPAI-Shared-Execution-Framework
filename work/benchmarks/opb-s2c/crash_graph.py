@@ -31,7 +31,7 @@ import linux_job
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"wpai-exec-durable"))
 from journal import Journal, ExecutionIdentity, JournalRefusal, digest
 from runtime_journal import Binding, RuntimeJournal
-from cleanup_journal import CleanupJournal, CleanupRuntimeJournal
+from cleanup_journal import CleanupJournal, CleanupRuntimeJournal, OrphanObservation
 from owner_loss import wait_for, wait_readable
 
 PHASES = {
@@ -50,7 +50,8 @@ def fixture(work, directory):
     gate=(work/"readonly-gate").read_bytes()
     fixture_ids={"crash-active-native":"wpai.test.native.active",
                  "cancel-active-native":"wpai.test.native.cancel",
-                 "cancel-reconciled-native":"wpai.test.native.cancel.reconciled"}
+                 "cancel-reconciled-native":"wpai.test.native.cancel.reconciled",
+                 "crash-reconciled-native":"wpai.test.native.orphan.reconciled"}
     vm=(work/("s3c-active-vm" if directory.name in fixture_ids else "vm")).read_bytes()
     artifact=(work/"extended.aeth").read_bytes()
     packet=(work/"s3c-packet").read_bytes()
@@ -66,9 +67,9 @@ def worker(phase,work,directory):
     from runtime_journal import observe_linux
     gate,vm,artifact,packet,expected,binding,identity=fixture(work,directory)
     reconciled=directory.name=="cancel-reconciled-native"
-    coordinator_type=CleanupRuntimeJournal if reconciled else RuntimeJournal
+    coordinator_type=CleanupRuntimeJournal if reconciled or directory.name=="crash-reconciled-native" else RuntimeJournal
     def authority(i,action):
-        return i==identity
+        return i==identity and action!="reconcile_orphan_cleanup"
     def oracle(i,data,result):
         return i==identity and data==packet and result==expected
     def forbidden(*args):
@@ -273,12 +274,12 @@ def wait_kernel_empty(job):
         time.sleep(.01)
 
 
-def qualify_active_native(work,scope,installed):
+def qualify_active_native(work,scope,installed,*,reconciled=False):
     with orphan_reaper():
-        return _qualify_active_native(work,scope,installed)
+        return _qualify_active_native(work,scope,installed,reconciled=reconciled)
 
 
-def _qualify_active_native(work,scope,installed):
+def _qualify_active_native(work,scope,installed,*,reconciled=False):
     """Separate reviewed native fixture, NOT the real OPB graph or whole-owner loss.
 
     A fixed C workload emits a marker then stays alive. The outer owner
@@ -295,10 +296,11 @@ def _qualify_active_native(work,scope,installed):
     subprocess.run(["/usr/bin/cc","-std=c11","-O2","-Wall","-Wextra","-Werror",
                     str(source),"-o",str(vm)],
                    env={"PATH":"/usr/bin:/bin","LC_ALL":"C"},timeout=30,check=True)
-    directory=work/"crash-active-native"
+    directory=work/("crash-reconciled-native" if reconciled else "crash-active-native")
     directory.mkdir()
     _,_,_,_,_,binding,identity=fixture(work,directory)
-    Journal(directory,lambda i,a:i==identity,create=True)
+    store_type=CleanupJournal if reconciled else Journal
+    store_type(directory,lambda i,a:i==identity,create=True)
     args=[sys.executable,"-B","-W","error",str(Path(__file__).resolve()),
           "--installed-root",str(installed),str(work),str(directory)]
     proc=owner_fd=child_fd=None
@@ -318,8 +320,11 @@ def _qualify_active_native(work,scope,installed):
         child_fd=os.pidfd_open(pid)
         require(membership(pid)=="/"+job.relative_to(MOUNT).as_posix(),"native membership")
         require(linux_job.counters(job/"cgroup.events")["populated"]==1,"native job populated")
-        require(linux_job.read(job/"memory.max")==str(binding.memory_max)
-                and linux_job.read(job/"pids.max")==str(binding.tasks_max),"native job caps")
+        memory_max=int(linux_job.read(job/"memory.max"))
+        tasks_max=int(linux_job.read(job/"pids.max"))
+        require(memory_max==binding.memory_max and tasks_max==binding.tasks_max,"native job caps")
+        scope_identity=digest((Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+                               +":"+str(scope.relative_to(MOUNT))).encode("ascii"))
         signal.pidfd_send_signal(owner_fd,signal.SIGKILL)
         wait_readable(owner_fd,3)
         proc.communicate(timeout=3)
@@ -340,9 +345,31 @@ def _qualify_active_native(work,scope,installed):
                 "adopted child kill status")
         cleanup=wait_kernel_empty(job)
         job.rmdir()
+        expected=before
+        cold_reads=3
+        if reconciled:
+            prior=json.loads(subprocess.run(args+["inspect"],capture_output=True,timeout=15,check=True).stdout)
+            require(prior==before,"kernel retirement alone must not change journal")
+            cold_reads+=1
+            def forbidden(*args):
+                raise AssertionError("independent reconciliation dispatched")
+            owner=CleanupRuntimeJournal(directory,binding,
+                lambda i,a:i==identity and a in ("inspect","reconcile_orphan_cleanup"),
+                forbidden,forbidden)
+            observation=OrphanObservation(digest(identity.canonical()),scope_identity,job.name,
+                proc.pid,pid,proc.returncode,os.WTERMSIG(status),True,True,True,reaped,
+                not job.exists(),bool(cleanup["populated"]),cleanup["members"]=="",
+                cleanup["tasks"],memory_max,tasks_max)
+            checksum=owner.reconcile_orphan(identity,observation)
+            expected=owner.inspect(identity)
+            require(expected["state"]=="RUNNING" and expected["disposition"]=="UNRESOLVED"
+                    and expected["reservation_disposition"]=="UNRESOLVED"
+                    and expected["resource_cleanup_disposition"]=="VERIFIED_KERNEL_RETIREMENT"
+                    and expected["cleanup_sha256"]==checksum and "receipt" not in expected,
+                    "independent cleanup must not invent callback release or application success")
         after=[json.loads(subprocess.run(args+["inspect"],capture_output=True,timeout=15,check=True).stdout)
                for _ in range(2)]
-        require(before==after[0]==after[1],"cleanup must not invent durable result or refund")
+        require(expected==after[0]==after[1],"cold recovery evidence mismatch")
         subprocess.run(args+["duplicate"],capture_output=True,timeout=15,check=True)
         require(not (directory/"native-witness").exists() and not list(scope.glob("job-*")),
                 "no committed native result or residual group")
@@ -351,8 +378,9 @@ def _qualify_active_native(work,scope,installed):
                 "native_survived_supervisor_loss":True,"independent_pidfd_exit":True,
                 "kernel_empty_and_removed":True,"adopted_child_reaped":True,
                 "child_exit_signal":os.WTERMSIG(status),"kernel_cleanup":cleanup,
-                "cold_reads":3,"duplicate_refused":True,
-                "recovery":before,"real_opb_graph":False,"durable_refund":False,
+                "cold_reads":cold_reads,"duplicate_refused":True,
+                "recovery":expected,"durable_kernel_retirement":reconciled,
+                "real_opb_graph":False,"durable_refund":False,
                 "whole_owner_loss_qualified":False}
     finally:
         try:
@@ -446,7 +474,9 @@ def qualify_crashes(work,packet,expected,scope):
     active=qualify_active_native(work,scope,installed)
     cancellation=qualify_running_cancellation(work,scope,installed)
     cleanup=qualify_running_cancellation(work,scope,installed,reconciled=True)
+    orphan=qualify_active_native(work,scope,installed,reconciled=True)
     return {"status":"PASS","cases":cases,"active_native_fixture":active,
+            "durable_orphan_cleanup_fixture":orphan,
             "running_cancellation_fixture":cancellation,"durable_local_cleanup_fixture":cleanup,"whole_owner_loss_qualified":False,
             "active_workload_crash_qualified":False,"production_admission":False}
 
