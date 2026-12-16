@@ -47,6 +47,7 @@ class _LinuxCandidateSession:
         self._scope = scope
         self._pid = os.getpid()
         self._lock = threading.Lock()
+        self._poisoned = False
         self._assert_owner()
 
     def _assert_owner(self):
@@ -88,11 +89,17 @@ class _LinuxCandidateSession:
         if not self._lock.acquire(blocking=False):
             raise BackendRefusalError("linux_scope_busy", "Another managed job owns this scope")
         try:
+            if self._poisoned:
+                raise BackendRefusalError("linux_cleanup_unresolved", "Session cannot be reused after unresolved cleanup")
             self._assert_owner()
             self._validate(spec)
             return self._run(ctx, spec)
         finally:
             self._lock.release()
+
+    def _launch_args(self, spec, gate_r):
+        return ([str(Path(sys.executable).resolve()), "-I", "-S", "-B", "-c", GATE, str(gate_r),
+                 str(spec.executable), *spec.args], (gate_r,))
 
     def _run(self, ctx, spec):
         if (ctx.host_reserve_subprocess is None) != (ctx.host_release_subprocess is None):
@@ -123,12 +130,11 @@ class _LinuxCandidateSession:
             gate_r, gate_w = os.pipe()
             # Trusted trampoline executes before placement, but cannot exec the
             # workload until the supervisor proves exact membership and caps.
+            argv, inherited = self._launch_args(spec, gate_r)
             proc = subprocess.Popen(
-                [str(Path(sys.executable).resolve()), "-I", "-S", "-B", "-c", GATE, str(gate_r),
-                 str(spec.executable), *spec.args],
-                cwd=str(spec.cwd), env=dict(spec.env), stdin=subprocess.PIPE,
+                argv, cwd=str(spec.cwd), env=dict(spec.env), stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0,
-                pass_fds=(gate_r,), close_fds=True)
+                pass_fds=inherited, close_fds=True)
             os.close(gate_r)
             gate_r = None
             job.attach(proc.pid)
@@ -206,6 +212,7 @@ class _LinuxCandidateSession:
                 job.path.rmdir()
                 verified = True
             except Exception as exc:
+                self._poisoned = True
                 raise BackendRefusalError("linux_cleanup_unresolved", "Linux job cleanup was not verified") from exc
             finally:
                 if selector is not None:

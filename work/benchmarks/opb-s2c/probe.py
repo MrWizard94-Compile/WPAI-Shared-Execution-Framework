@@ -378,7 +378,11 @@ def qualify(scope: Path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--opb-root", type=Path)
+    parser.add_argument("--aether-root", type=Path)
     args = parser.parse_args()
+    if (args.opb_root is None) != (args.aether_root is None):
+        parser.error("both pinned source roots are required together")
     evidence = {"platform": sys.platform, "python": sys.version.split()[0]}
     if sys.platform == "linux":
         evidence["kernel_release"] = os.uname().release
@@ -392,6 +396,11 @@ def main():
         result["owner_loss_candidate"] = qualify_owner_loss(scope)
         from readonly_boundary import qualify_readonly
         result["readonly_boundary_candidate"] = qualify_readonly(scope)
+        if result["readonly_boundary_candidate"]["status"] == "PASS" and args.opb_root is not None:
+            from reviewed_graph import qualify_reviewed_graph
+            result["reviewed_graph_candidate"] = qualify_reviewed_graph(scope,args.opb_root.resolve(),args.aether_root.resolve())
+        else:
+            result["reviewed_graph_candidate"] = {"status":"OPEN","reason":"read-only boundary or pinned source roots unavailable","production_admission":False}
     except Unavailable as exc:
         result = {"status": "OPEN", "reason": str(exc), "production_admission": False}
     result["host_evidence"] = evidence
