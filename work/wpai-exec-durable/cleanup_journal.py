@@ -178,15 +178,21 @@ class CleanupJournal(Journal):
         Journal._change(db,identity,expected,target)
 
     def record_cleanup(self,identity,raw):
-        return self._record_cleanup(identity,raw,"reconcile_cleanup")
+        return self._record_cleanup(identity,raw,"reconcile_cleanup",CLEANUP_CONTRACT)
 
     def record_orphan_cleanup(self,identity,raw):
-        return self._record_cleanup(identity,raw,"reconcile_orphan_cleanup")
+        return self._record_cleanup(identity,raw,"reconcile_orphan_cleanup",ORPHAN_CONTRACT)
 
-    def _record_cleanup(self,identity,raw,action):
+    def _record_cleanup(self,identity,raw,action,contract):
         self._authority(identity,action)
         if type(raw) is not bytes or not 1<=len(raw)<=MAX_RESULT:
             refuse("invalid_cleanup_evidence","Bounded immutable cleanup witness required")
+        try:
+            item=json.loads(raw)
+            if type(item) is not dict or item.get("contract")!=contract or canonical(item)!=raw:
+                refuse("invalid_cleanup_evidence","Wrong or noncanonical cleanup contract")
+        except (ValueError,TypeError,UnicodeError,RecursionError):
+            refuse("invalid_cleanup_evidence","Wrong or noncanonical cleanup contract")
         with self._transaction() as db:
             self._schema(db)
             self._authority(identity,action)
