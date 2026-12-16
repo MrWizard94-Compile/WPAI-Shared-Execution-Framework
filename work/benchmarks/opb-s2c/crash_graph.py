@@ -31,6 +31,7 @@ import linux_job
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"wpai-exec-durable"))
 from journal import Journal, ExecutionIdentity, JournalRefusal, digest
 from runtime_journal import Binding, RuntimeJournal
+from cleanup_journal import CleanupJournal, CleanupRuntimeJournal
 from owner_loss import wait_for, wait_readable
 
 PHASES = {
@@ -48,7 +49,8 @@ PHASES = {
 def fixture(work, directory):
     gate=(work/"readonly-gate").read_bytes()
     fixture_ids={"crash-active-native":"wpai.test.native.active",
-                 "cancel-active-native":"wpai.test.native.cancel"}
+                 "cancel-active-native":"wpai.test.native.cancel",
+                 "cancel-reconciled-native":"wpai.test.native.cancel.reconciled"}
     vm=(work/("s3c-active-vm" if directory.name in fixture_ids else "vm")).read_bytes()
     artifact=(work/"extended.aeth").read_bytes()
     packet=(work/"s3c-packet").read_bytes()
@@ -63,6 +65,8 @@ def fixture(work, directory):
 def worker(phase,work,directory):
     from runtime_journal import observe_linux
     gate,vm,artifact,packet,expected,binding,identity=fixture(work,directory)
+    reconciled=directory.name=="cancel-reconciled-native"
+    coordinator_type=CleanupRuntimeJournal if reconciled else RuntimeJournal
     def authority(i,action):
         return i==identity
     def oracle(i,data,result):
@@ -71,7 +75,7 @@ def worker(phase,work,directory):
         raise AssertionError("recovery dispatched a workload")
 
     if phase in ("inspect","duplicate"):
-        j=RuntimeJournal(directory,binding,authority,forbidden,oracle)
+        j=coordinator_type(directory,binding,authority,forbidden,oracle)
         if phase=="duplicate":
             try:
                 j.execute(identity,packet,expected_generation=0)
@@ -169,7 +173,7 @@ def worker(phase,work,directory):
             os.fsync(f.fileno())
         return observation
 
-    j=RuntimeJournal(directory,binding,authority,dispatch,oracle)
+    j=coordinator_type(directory,binding,authority,dispatch,oracle)
     if phase=="before_intent":
         os._exit(73)
     if phase=="after_intent":
@@ -192,13 +196,27 @@ def worker(phase,work,directory):
         try:
             j.execute(identity,packet,expected_generation=0)
         except JournalRefusal as exc:
-            require(exc.code=="invalid_runtime_evidence" and cancel_witness.get("reason")=="cancelled",
+            expected_code="execution_cancelled" if reconciled else "invalid_runtime_evidence"
+            require(exc.code==expected_code and cancel_witness.get("reason")=="cancelled",
                     "cancelled observation cannot become a success receipt")
         else:
             raise AssertionError("cancelled workload committed a successful receipt")
         record=j.inspect(identity)
-        require(record=={"state":"RUNNING","disposition":"UNRESOLVED",
-                         "reservation_disposition":"UNRESOLVED"},"conservative cancellation recovery")
+        if reconciled:
+            require(record["state"]=="RUNNING" and record["disposition"]=="UNRESOLVED"
+                    and record["reservation_disposition"]=="VERIFIED_LOCAL_RELEASE"
+                    and "receipt" not in record and record["cleanup"]["evidence"]["reason"]=="cancelled"
+                    and record["cleanup"]["evidence"]["live_tasks"]==0,
+                    "durable local cleanup is distinct from application result")
+            try:
+                j.acknowledge(identity,record["cleanup_sha256"])
+            except JournalRefusal as exc:
+                require(exc.code=="result_mismatch","cleanup is not a success receipt")
+            else:
+                raise AssertionError("cleanup acknowledged as application result")
+        else:
+            require(record=={"state":"RUNNING","disposition":"UNRESOLVED",
+                             "reservation_disposition":"UNRESOLVED"},"conservative cancellation recovery")
         print(json.dumps({"status":"PASS","witness":cancel_witness,"recovery":record},sort_keys=True))
         return 0
     receipt=j.execute(identity,packet,expected_generation=0)
@@ -362,13 +380,14 @@ def _qualify_active_native(work,scope,installed):
                     os.close(fd)
 
 
-def qualify_running_cancellation(work,scope,installed):
+def qualify_running_cancellation(work,scope,installed,*,reconciled=False):
     # Reuse the exact fixed native marker binary from the preceding loss case.
     # The operation identity is distinct; this is not an OPB graph cancellation.
-    directory=work/"cancel-active-native"
+    directory=work/("cancel-reconciled-native" if reconciled else "cancel-active-native")
     directory.mkdir()
     _,_,_,_,_,binding,identity=fixture(work,directory)
-    Journal(directory,lambda i,a:i==identity,create=True)
+    store_type=CleanupJournal if reconciled else Journal
+    store_type(directory,lambda i,a:i==identity,create=True)
     args=[sys.executable,"-B","-W","error",str(Path(__file__).resolve()),
           "--installed-root",str(installed),str(work),str(directory)]
     require(not list(scope.glob("job-*")),"cancellation fixture requires empty scope")
@@ -383,7 +402,8 @@ def qualify_running_cancellation(work,scope,installed):
     require(not (directory/"native-witness").exists() and not list(scope.glob("job-*")),
             "cancelled workload must not commit or leave an active group")
     report.update({"cold_reads":2,"duplicate_refused":True,"real_opb_graph":False,
-                   "durable_refund":False,"durable_cancelled_state":False})
+                   "durable_refund":False,"durable_cancelled_state":False,
+                   "durable_local_cleanup":reconciled})
     return report
 
 
@@ -425,8 +445,9 @@ def qualify_crashes(work,packet,expected,scope):
                       "duplicate_refused":state is not None,"recovery":record}
     active=qualify_active_native(work,scope,installed)
     cancellation=qualify_running_cancellation(work,scope,installed)
+    cleanup=qualify_running_cancellation(work,scope,installed,reconciled=True)
     return {"status":"PASS","cases":cases,"active_native_fixture":active,
-            "running_cancellation_fixture":cancellation,"whole_owner_loss_qualified":False,
+            "running_cancellation_fixture":cancellation,"durable_local_cleanup_fixture":cleanup,"whole_owner_loss_qualified":False,
             "active_workload_crash_qualified":False,"production_admission":False}
 
 
