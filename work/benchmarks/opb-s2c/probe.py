@@ -386,6 +386,8 @@ def main():
     try:
         scope = delegated_scope(evidence)
         result = qualify(scope)
+        from candidate import qualify_candidate
+        result["sef_context_candidate"] = qualify_candidate(scope)
     except Unavailable as exc:
         result = {"status": "OPEN", "reason": str(exc), "production_admission": False}
     result["host_evidence"] = evidence
