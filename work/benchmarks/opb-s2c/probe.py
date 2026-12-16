@@ -52,8 +52,48 @@ def membership(pid: int | str = "self") -> str:
     return lines[0][3:]
 
 
-def delegated_scope() -> Path:
+def verify_unit_identity(scope: Path, relative: str) -> dict[str, str]:
+    """Bind process membership to the user's systemd delegation record."""
+    runtime = f"/run/user/{os.geteuid()}"
+    try:
+        result = subprocess.run(
+            ["/usr/bin/systemctl", "--user", "--no-pager", "show",
+             "--property=Id,ActiveState,Delegate,ControlGroup", "--", scope.name],
+            env={"PATH": "/usr/bin:/bin", "LANG": "C", "XDG_RUNTIME_DIR": runtime,
+                 "DBUS_SESSION_BUS_ADDRESS": f"unix:path={runtime}/bus"},
+            capture_output=True, text=True, timeout=5, check=False)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise Unavailable(f"systemd identity query unavailable: {type(exc).__name__}") from exc
+    if result.returncode:
+        raise Unavailable(f"systemd identity query refused (exit {result.returncode})")
+    rows = {}
+    for line in result.stdout.splitlines():
+        key, sep, value = line.partition("=")
+        if not sep or key in rows:
+            raise Unavailable("invalid systemd identity response")
+        rows[key] = value
+    expected = {"Id": scope.name, "ActiveState": "active",
+                "Delegate": "yes", "ControlGroup": relative}
+    if rows != expected:
+        mismatches = sorted(key for key, value in expected.items() if rows.get(key) != value)
+        raise Unavailable("systemd scope identity/delegation mismatch: " + ", ".join(mismatches or ["unexpected fields"]))
+    try:
+        marker = os.getxattr(scope, "user.delegate")
+    except OSError as exc:
+        if exc.errno not in {errno.ENODATA, errno.EOPNOTSUPP, errno.ENOSYS}:
+            raise Unavailable(f"delegation marker read failed (errno {exc.errno})") from exc
+        rows["marker"] = f"unavailable_errno_{exc.errno}"
+    else:
+        if marker != b"1":
+            raise Unavailable("systemd delegation marker conflicts with manager identity")
+        rows["marker"] = "verified"
+    return rows
+
+
+def delegated_scope(evidence: dict | None = None) -> Path:
     """Require actual cgroup2, non-root user, exact fresh delegated scope."""
+    if evidence is None:
+        evidence = {}
     if sys.platform != "linux" or os.geteuid() == 0:
         raise Unavailable("requires non-root Linux user delegation")
     rows = [line.split(" - ", 1) for line in
@@ -66,30 +106,50 @@ def delegated_scope() -> Path:
     scope = (MOUNT / relative.lstrip("/")).resolve()
     if scope == MOUNT or MOUNT not in scope.parents or not scope.name.endswith(".scope"):
         raise Unavailable("must run in a fresh explicitly delegated scope")
+    evidence["unit"] = verify_unit_identity(scope, relative)
+    check = "cgroup.type"
     try:
-        if os.getxattr(scope, "user.delegate") != b"1":
-            raise Unavailable("systemd delegation marker unavailable")
-        if read(scope / "cgroup.type") != "domain":
+        if read(scope / check) != "domain":
             raise Unavailable("domain cgroup required")
-        if set(read(scope / "cgroup.procs").split()) != {str(os.getpid())}:
+        check = "cgroup.procs"
+        members = set(read(scope / check).split())
+        evidence["initial_member_count"] = len(members)
+        if members != {str(os.getpid())}:
             raise Unavailable("scope is not exclusively owned by this probe")
+        check = "child directory inventory"
         if any(path.is_dir() for path in scope.iterdir()):
             raise Unavailable("scope already contains children")
-        if not {"memory", "pids"} <= set(read(scope / "cgroup.controllers").split()):
+        check = "cgroup.controllers"
+        controllers = set(read(scope / check).split())
+        evidence["available_controllers"] = sorted(controllers)
+        if not {"memory", "pids"} <= controllers:
             raise Unavailable("memory and pids controllers not delegated")
+        for check in ("cgroup.procs", "cgroup.subtree_control"):
+            if not os.access(scope / check, os.W_OK):
+                raise Unavailable("delegated scope does not grant write access to " + check)
+        if not os.access(scope, os.W_OK | os.X_OK):
+            raise Unavailable("delegated scope does not grant child creation")
     except OSError as exc:
-        raise Unavailable("cannot verify delegated scope") from exc
+        raise Unavailable(f"scope prerequisite {check} failed (errno {exc.errno})") from exc
     # Only mutate this dedicated transient scope. Systemd retires the scope
     # after the probe exits; do not alter parent/global controller settings.
     supervisor = scope / "supervisor"
+    check = "create supervisor leaf"
     try:
         supervisor.mkdir()
+        check = "move supervisor"
         write(supervisor / "cgroup.procs", str(os.getpid()))
+        if membership() != relative + "/supervisor" or read(scope / "cgroup.procs"):
+            raise Unavailable("supervisor leaf membership was not established")
+        check = "enable memory and pids controllers"
         write(scope / "cgroup.subtree_control", "+memory +pids")
-        if not {"memory", "pids"} <= set(read(scope / "cgroup.subtree_control").split()):
+        check = "controller readback"
+        enabled = set(read(scope / "cgroup.subtree_control").split())
+        evidence["enabled_controllers"] = sorted(enabled)
+        if not {"memory", "pids"} <= enabled:
             raise Unavailable("controller enablement not established")
     except OSError as exc:
-        raise Unavailable("cannot enable delegated controllers") from exc
+        raise Unavailable(f"{check} failed (errno {exc.errno})") from exc
     return scope
 
 
@@ -319,11 +379,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
+    evidence = {"platform": sys.platform, "python": sys.version.split()[0]}
+    if sys.platform == "linux":
+        evidence["kernel_release"] = os.uname().release
+        evidence["effective_uid"] = os.geteuid()
     try:
-        scope = delegated_scope()
+        scope = delegated_scope(evidence)
         result = qualify(scope)
     except Unavailable as exc:
         result = {"status": "OPEN", "reason": str(exc), "production_admission": False}
+    result["host_evidence"] = evidence
     args.report.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(result, sort_keys=True))
     return 0 if result["status"] == "PASS" else 77
