@@ -145,13 +145,15 @@ def decode_receipt(binding,identity,raw):
 
 class RuntimeJournal:
     """Host-only coordinator. Use a dedicated private journal directory."""
+    _journal_type=Journal
+
     def __init__(self,directory,binding,authorize,dispatch,verify_result,*,create=False):
         if type(binding) is not Binding or not all(callable(x) for x in (authorize,dispatch,verify_result)):
             refuse("authority_required","Trusted host binding and callbacks required")
         self._binding=binding
         self._dispatch=dispatch
         self._verify=verify_result
-        self._journal=Journal(directory,lambda i,a: binding.matches(i) and authorize(i,a) is True,create=create)
+        self._journal=self._journal_type(directory,lambda i,a: binding.matches(i) and authorize(i,a) is True,create=create)
 
     def execute(self,identity,packet,*,expected_generation):
         if (not self._binding.matches(identity) or type(packet) is not bytes
@@ -162,6 +164,9 @@ class RuntimeJournal:
         # RUNNING is durable before dispatch. Any exception, cancellation or
         # failed evidence remains unresolved; never retry or refund on restart.
         observation=self._dispatch(identity,packet)
+        return self._finish(identity,packet,observation)
+
+    def _finish(self,identity,packet,observation):
         raw=checked_receipt(self._binding,identity,observation)
         if self._verify(identity,packet,observation.result) is not True:
             refuse("result_rejected","Independent result oracle refused")
