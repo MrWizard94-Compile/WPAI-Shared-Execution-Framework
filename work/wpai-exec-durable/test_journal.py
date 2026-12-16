@@ -1,4 +1,5 @@
 """S3a real process interruption tests and fail-closed negative controls."""
+from contextlib import closing
 from dataclasses import replace
 import json
 import os
@@ -82,12 +83,24 @@ class DurableTests(unittest.TestCase):
     def test_corrupt_result_or_missing_pair_refused(self):
         self.committed()
         path=self.root/"execution-v1.sqlite3"
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db, db:
             db.execute("UPDATE results SET payload=?",(b"tampered",))
         self.refusal("corrupt_record",lambda:self.journal.inspect(IDENTITY))
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db, db:
             db.execute("DELETE FROM results")
         self.refusal("corrupt_record",lambda:self.journal.inspect(IDENTITY))
+
+    def test_private_store_handles_close_after_each_operation(self):
+        # Windows cannot remove an open database. Explicitly remove the
+        # private store after a full lifecycle and a cold inspection.
+        self.committed()
+        self.journal.acknowledge(IDENTITY,digest(RESULT))
+        self.journal.retire(IDENTITY)
+        self.assertEqual(Journal(self.root,authority).inspect(IDENTITY).result,RESULT)
+        path=self.root/"execution-v1.sqlite3"
+        path.unlink()
+        self.assertFalse(path.exists())
+        self.assertFalse((self.root/"execution-v1.sqlite3-journal").exists())
 
     def test_six_process_exit_windows_and_two_cold_reads(self):
         expected={
@@ -112,7 +125,7 @@ class DurableTests(unittest.TestCase):
                 self.assertEqual(cold[0],cold[1])
                 self.assertEqual((cold[0]["disposition"],cold[0]["state"]),(disposition,state))
                 self.assertEqual(cold[0]["result_sha256"],digest(RESULT) if disposition=="VERIFIED_RESULT" else None)
-                with sqlite3.connect(root/"execution-v1.sqlite3") as db:
+                with closing(sqlite3.connect(root/"execution-v1.sqlite3")) as db:
                     self.assertEqual(db.execute("SELECT COUNT(*) FROM results").fetchone()[0],
                                      int(disposition=="VERIFIED_RESULT"))
 
