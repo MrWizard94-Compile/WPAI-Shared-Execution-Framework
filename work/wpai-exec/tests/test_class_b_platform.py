@@ -58,6 +58,23 @@ class ClassBPlatformAdmissionTests(unittest.TestCase):
             with self.subTest(active=active, memory=memory):
                 self.assert_refused(lambda: b._validate_job_limits(active, memory), code)
 
+    def test_catalog_filters_unsupported_workflows_without_launching(self):
+        import wpai_exec as app
+        from execution_policy import PolicyViolationError
+        for platform in ("linux", "darwin", "freebsd"):
+            with self.subTest(platform=platform), patch.object(b.sys, "platform", platform), patch.object(b.subprocess, "Popen") as launch:
+                workflows = app.CATALOG.list_workflows(policy="sef_readonly_v1")
+                self.assertEqual([row["public_name"] for row in workflows], ["repo_health_v1"])
+                tools = app.CATALOG.mcp_tools_list(policy="sef_readonly_v1")
+                self.assertIn("repo_health_v1", [row["name"] for row in tools])
+                self.assertNotIn("release_integrity_v1", [row["name"] for row in tools])
+                self.assertEqual(app.CATALOG.list_workflows(policy="sef_local_offline_v1"), [])
+                with self.assertRaises(PolicyViolationError) as refusal:
+                    app.CATALOG.inspect_capability("release_integrity_v1", policy="sef_readonly_v1")
+                self.assertEqual(refusal.exception.code, "unauthorized_workflow")
+                self.assert_refused(lambda: b.BackendRegistry().resolve("class_b_constrained_subprocess"))
+                launch.assert_not_called()
+
     def test_actual_host_admission(self):
         if sys.platform == "win32":
             self.assertIsInstance(b.BackendRegistry().resolve("class_b_constrained_subprocess"), b.ManagedSubprocessBackend)

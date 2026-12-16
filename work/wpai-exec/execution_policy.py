@@ -9,6 +9,7 @@ import re
 from types import MappingProxyType
 from typing import Any
 
+from execution_backends import BackendRefusalError
 from execution_contracts import (
     CAPABILITY_RE,
     CONTROL_CLASSIFICATIONS,
@@ -599,5 +600,6 @@ class PolicyEngine:
                 is_declarative_plan=False,
             )
             return True
-        except PolicyViolationError:
+        except (PolicyViolationError, BackendRefusalError):
+            # Discovery filters unavailable backends; it does not admit execution.
             return False

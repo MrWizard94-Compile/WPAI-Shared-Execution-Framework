@@ -42,7 +42,10 @@ jobs:
           python -m zipfile -e "$RUNNER_TEMP/wpai-exec-linux.zip" "$RUNNER_TEMP/sef-linux-install"
           cd "$RUNNER_TEMP/sef-linux-install/wpai-exec"
           sha256sum --check MANIFEST.sha256
-          python -B -W error wpai_exec.py catalog list --profile sef_readonly_v1
+          python -B -W error wpai_exec.py catalog list --profile sef_readonly_v1 > "$RUNNER_TEMP/sef-linux-catalog.json"
+          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert [x["public_name"] for x in r["workflows"]]==["repo_health_v1"]' "$RUNNER_TEMP/sef-linux-catalog.json"
+          cat "$RUNNER_TEMP/sef-linux-catalog.json"
+          python -B -W error -m unittest discover -s tests -p test_class_b_platform.py -v
       - name: Real kernel probe in an explicitly delegated user scope
         shell: bash
         run: |
