@@ -73,6 +73,9 @@ def qualify_durable_graph(session,work,gate,vm,artifact,execute,describe,referen
     cold.retire(identity)
     retired=cold.inspect(identity)
     require(retired["state"]=="RETIRED" and len(calls)==1,"exactly one fixture invocation")
+    from crash_graph import qualify_crashes
+    crashes=qualify_crashes(work,packet,expected,session._scope)
     return {"status":"PASS","native_invocations":len(calls),"reference_equal":True,
             "cold_reopen_equal":True,"duplicate_refused":True,"revoked_authority_refused":True,
-            "receipt_sha256":receipt,"receipt":retired["receipt"],"state":retired["state"]}
+            "receipt_sha256":receipt,"receipt":retired["receipt"],"state":retired["state"],
+            "crash_candidate":crashes}

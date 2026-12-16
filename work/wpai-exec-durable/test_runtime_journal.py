@@ -76,6 +76,21 @@ class RuntimeTests(unittest.TestCase):
         self.refusal("result_rejected",lambda:j.execute(IDENTITY,PACKET,expected_generation=0))
         self.assertEqual(j.inspect(IDENTITY)["state"],"RUNNING")
 
+    def test_revocation_after_dispatch_does_not_commit_or_refund(self):
+        def dispatch(identity,packet):
+            self.calls.append(identity)
+            self.allowed=False
+            return OBS
+        j=RuntimeJournal(self.root,BINDING,lambda *_:self.allowed,dispatch,lambda *_:True,create=True)
+        self.refusal("authority_denied",lambda:j.execute(IDENTITY,PACKET,expected_generation=0))
+        self.allowed=True
+        record=j.inspect(IDENTITY)
+        self.assertEqual(record["state"],"RUNNING")
+        self.assertEqual(record["reservation_disposition"],"UNRESOLVED")
+        self.assertNotIn("receipt",record)
+        self.refusal("duplicate_delivery",lambda:j.execute(IDENTITY,PACKET,expected_generation=0))
+        self.assertEqual(len(self.calls),1)
+
     def test_revoked_authority_and_legacy_result(self):
         j=self.coordinator()
         self.allowed=False
