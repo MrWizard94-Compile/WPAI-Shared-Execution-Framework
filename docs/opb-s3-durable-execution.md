@@ -1,0 +1,15 @@
+# OPB S3a — Private durable execution identity and result journal
+
+Status: candidate, fresh native CI required. Base fcc0d2856c23226cb5aa474653ac39261f7fab48 integrated after all four exact staging workflows passed, including actual clean-installed OPB Linux parity (run 49833672089). S2 reviewed-host technical foundation accepted for this private-store increment; broader S2/G1 claims remain open. See [S2 record](opb-s2c-linux-delegation.md).
+
+## Boundary and design
+
+SQLite rollback journal, synchronous=FULL, explicit transactions, foreign keys, versioned schema. Trusted host provisions a private directory and current authorization callback; no request-controlled paths, registry change, automatic scheduling, external effects or authority from a cached receipt. Durable identity binds owner, execution ID, operation/version, exact artifact, policy/grant/input SHA-256 and positive generation. Every operation checks fresh host authority, including recovery. Generation compare-and-set rejects duplicate and stale intent; advancement requires previous retired generation. Intent then running, atomic private result and COMMITTED state, digest-bound ACKNOWLEDGED, RETIRED. INTENT may be cancelled or refused before dispatch. Running cancellation is deliberately not reported as clean; INTENT/RUNNING cold recovery is UNRESOLVED. Inspection never dispatches. Result bytes are the only transactional effect in S3a; application semantics and runtime cleanup are not inferred from SQLite. No malicious database-writer protection, distributed exactly-once guarantee, power-loss hardware qualification or arbitrary external-effect transaction. No package/production integration yet.
+
+## Qualification
+
+Actual separate Python processes exit abruptly before intent, after intent, inside the uncommitted result transaction, after commit, after acknowledgment, after retirement. Two cold inspection processes per window; exact disposition and result digest, no extra committed result. Race two processes at intent and commit, stale generation and duplicate delivery, substituted identity, fresh authorization denial, digest corruption, missing paired result, pre-start cancellation/refusal and bounded result rejection. Linux and Windows, Python 3.10.11 and 3.14.3. No local execution asserted. Record actual CI before acceptance.
+
+## Remaining S3 work
+
+Bind the host-reviewed operation and result evidence to an actual SEF execution context, independently validate result and resource cleanup before commit, model durable reservation/cleanup dispositions and cancellation while running without false completion, qualify legacy read-only receipts and a real OPB-compatible transactional workload. S4 explicit continuation only after S3 gate. Keep existing default W1/W2 read-only, Class C NO-GO and live provider gates closed. Constitutional source observed 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6; full local mirror/SOP/gate checks remain unverified. No constitutional amendment or production authority expansion.
