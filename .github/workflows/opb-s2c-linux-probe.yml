@@ -44,8 +44,8 @@ jobs:
             echo '::warning::OPEN — delegated kernel prerequisites unavailable; production Linux remains refused'
             echo 'S2c kernel qualification: OPEN (see report)' >> "$GITHUB_STEP_SUMMARY"
           elif [ "$rc" -eq 0 ]; then
-            python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["status"]=="PASS" and len(r["sef_context_candidate"])==9 and not r["production_admission"]' "$report"
-            echo 'S2c kernel fixtures and SEF-context candidate: PASS (not production admission)' >> "$GITHUB_STEP_SUMMARY"
+            python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["status"]=="PASS" and len(r["sef_context_candidate"])==9 and len(r["owner_loss_candidate"]["cases"])==4 and not r["production_admission"]' "$report"
+            echo 'S2c kernel, SEF-context and owner-loss fixtures: PASS (not production admission)' >> "$GITHUB_STEP_SUMMARY"
           else
             exit "$rc"
           fi
