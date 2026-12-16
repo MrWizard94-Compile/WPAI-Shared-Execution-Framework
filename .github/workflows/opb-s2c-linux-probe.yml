@@ -1,0 +1,51 @@
+name: OPB S2c Linux delegation probe
+
+on:
+  push:
+    branches: [main, staging]
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14.3'
+      - name: Portable negative controls
+        working-directory: work/benchmarks/opb-s2c
+        run: python -B -W error -m unittest discover -s . -p 'test_*.py' -v
+      - name: Real kernel probe in an explicitly delegated user scope
+        shell: bash
+        run: |
+          report="$RUNNER_TEMP/sef-s2c-report.json"
+          if ! systemctl --user show-environment >/dev/null 2>&1; then
+            echo '::warning::OPEN — no accessible systemd user manager; positive kernel tests not executed'
+            echo 'S2c kernel qualification: OPEN (no user manager)' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          set +e
+          systemd-run --user --scope --quiet --property=Delegate=yes --unit="sef-s2c-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.scope" "$(command -v python)" -B -W error work/benchmarks/opb-s2c/probe.py --report "$report"
+          rc=$?
+          set -e
+          if [ ! -f "$report" ]; then
+            echo '::error::Scope launch or qualification failed before reporting'
+            exit 1
+          fi
+          cat "$report"
+          if [ "$rc" -eq 77 ]; then
+            python -c 'import json,sys; assert json.load(open(sys.argv[1]))["status"]=="OPEN"' "$report"
+            echo '::warning::OPEN — delegated kernel prerequisites unavailable; production Linux remains refused'
+            echo 'S2c kernel qualification: OPEN (see report)' >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$rc" -eq 0 ]; then
+            python -c 'import json,sys; assert json.load(open(sys.argv[1]))["status"]=="PASS"' "$report"
+            echo 'S2c kernel fixture qualification: PASS (not production admission)' >> "$GITHUB_STEP_SUMMARY"
+          else
+            exit "$rc"
+          fi
