@@ -14,6 +14,7 @@ import os
 import signal
 import subprocess
 import sys
+import threading
 import time
 from unittest.mock import patch
 
@@ -46,11 +47,13 @@ PHASES = {
 
 def fixture(work, directory):
     gate=(work/"readonly-gate").read_bytes()
-    vm=(work/("s3c-active-vm" if directory.name=="crash-active-native" else "vm")).read_bytes()
+    fixture_ids={"crash-active-native":"wpai.test.native.active",
+                 "cancel-active-native":"wpai.test.native.cancel"}
+    vm=(work/("s3c-active-vm" if directory.name in fixture_ids else "vm")).read_bytes()
     artifact=(work/"extended.aeth").read_bytes()
     packet=(work/"s3c-packet").read_bytes()
     expected=(work/"s3c-expected").read_bytes()
-    binding=Binding("wpai.test.native.active" if directory.name=="crash-active-native" else "wpai.opb.network","1.0.0",digest(artifact),digest(vm),digest(gate),
+    binding=Binding(fixture_ids.get(directory.name,"wpai.opb.network"),"1.0.0",digest(artifact),digest(vm),digest(gate),
                     "network",digest(b"qualification-policy-v1"),digest(b"search-granted"),512*MIB,8,256)
     identity=ExecutionIdentity("qualification",directory.name,binding.operation_id,binding.operation_version,
                 binding.artifact_sha256,binding.policy_sha256,binding.grant_sha256,digest(packet),1)
@@ -79,6 +82,9 @@ def worker(phase,work,directory):
         print(json.dumps(j.inspect(identity),sort_keys=True))
         return 0
 
+    cancellation=threading.Event() if phase=="cancel_native" else None
+    cancel_witness={}
+
     def dispatch(i,data):
         if phase=="after_start":
             os._exit(73)
@@ -91,7 +97,7 @@ def worker(phase,work,directory):
             workflow_version=i.operation_version,host_id="qualification",caller_context={"adapter":"test"},
             budget=WorkflowBudget(deadline_seconds=20,command_deadline_seconds=10,
                                   max_subprocesses=1,max_capture_bytes=4096),
-            clock=time.monotonic,wall_clock=utc_now,external_cancellation=None,process_factory=lambda _:None,
+            clock=time.monotonic,wall_clock=utc_now,external_cancellation=cancellation,process_factory=lambda _:None,
             host_reserve_subprocess=reserve,host_release_subprocess=lambda:slots.append("release"))
         relative=membership()
         require(relative.endswith("/supervisor"),"scope supervisor membership")
@@ -115,6 +121,41 @@ def worker(phase,work,directory):
             with patch.object(linux_lifecycle._LinuxCandidateSession,"_read",staticmethod(observe_active)):
                 session.invoke(ctx,"network",data)
             raise AssertionError("active fixture returned instead of being interrupted")
+        if phase=="cancel_native":
+            original_read=linux_lifecycle._LinuxCandidateSession._read
+            def observe_and_cancel(selector,stream,streams):
+                original_read(selector,stream,streams)
+                if bytes(streams[stream][0])==b"S3C-ACTIVE\n" and not cancellation.is_set():
+                    jobs=list(scope.parent.glob("job-*"))
+                    require(len(jobs)==1,"exact cancellation job")
+                    job=jobs[0]
+                    members=linux_job.read(job/"cgroup.procs").split()
+                    require(len(members)==1 and
+                            membership(int(members[0]))=="/"+job.relative_to(MOUNT).as_posix() and
+                            linux_job.counters(job/"cgroup.events")["populated"]==1,
+                            "live native process before cancellation")
+                    cancel_witness["live_before_request"]=True
+                    cancellation.set()
+            with patch.object(linux_lifecycle._LinuxCandidateSession,"_read",staticmethod(observe_and_cancel)):
+                outcome=session.invoke(ctx,"network",data)
+            observation=observe_linux(outcome,ctx.process_tracker,slots)
+            require(cancellation.is_set() and cancel_witness.get("live_before_request") is True,
+                    "native cancellation boundary reached")
+            require(outcome.reason=="cancelled" and outcome.returncode==-signal.SIGKILL,
+                    "real cancellation termination")
+            require(outcome.stdout==b"S3C-ACTIVE\n" and not outcome.stderr
+                    and not outcome.stdout_truncated and not outcome.stderr_truncated,
+                    "native marker capture")
+            require(outcome.verified_tree_cleanup and outcome.kernel["populated"] is False
+                    and outcome.kernel["pids_current"]==0 and not list(scope.parent.glob("job-*")),
+                    "cancelled job cleanup")
+            require(slots==["reserve","release"] and observation.launches==1 and observation.active==0
+                    and observation.unverified==0 and not ctx.process_tracker.has_unverified_work(),
+                    "cancelled job reservation and tracker")
+            cancel_witness.update({"reason":outcome.reason,"returncode":outcome.returncode,
+                "kernel":outcome.kernel,"reservation":slots,"launches":observation.launches,
+                "active":observation.active,"unverified":observation.unverified})
+            return observation
         outcome=session.invoke(ctx,"network",data)
         require(not ctx.process_tracker.has_unverified_work(),"tracker cleanup")
         observation=observe_linux(outcome,ctx.process_tracker,slots)
@@ -147,6 +188,19 @@ def worker(phase,work,directory):
         with patch.object(Journal,"commit_result",interrupt_commit):
             j.execute(identity,packet,expected_generation=0)
         raise AssertionError("commit interruption not reached")
+    if phase=="cancel_native":
+        try:
+            j.execute(identity,packet,expected_generation=0)
+        except JournalRefusal as exc:
+            require(exc.code=="invalid_runtime_evidence" and cancel_witness.get("reason")=="cancelled",
+                    "cancelled observation cannot become a success receipt")
+        else:
+            raise AssertionError("cancelled workload committed a successful receipt")
+        record=j.inspect(identity)
+        require(record=={"state":"RUNNING","disposition":"UNRESOLVED",
+                         "reservation_disposition":"UNRESOLVED"},"conservative cancellation recovery")
+        print(json.dumps({"status":"PASS","witness":cancel_witness,"recovery":record},sort_keys=True))
+        return 0
     receipt=j.execute(identity,packet,expected_generation=0)
     if phase=="after_commit":
         os._exit(73)
@@ -308,6 +362,31 @@ def _qualify_active_native(work,scope,installed):
                     os.close(fd)
 
 
+def qualify_running_cancellation(work,scope,installed):
+    # Reuse the exact fixed native marker binary from the preceding loss case.
+    # The operation identity is distinct; this is not an OPB graph cancellation.
+    directory=work/"cancel-active-native"
+    directory.mkdir()
+    _,_,_,_,_,binding,identity=fixture(work,directory)
+    Journal(directory,lambda i,a:i==identity,create=True)
+    args=[sys.executable,"-B","-W","error",str(Path(__file__).resolve()),
+          "--installed-root",str(installed),str(work),str(directory)]
+    require(not list(scope.glob("job-*")),"cancellation fixture requires empty scope")
+    proc=subprocess.run(args+["cancel_native"],capture_output=True,timeout=30)
+    require(proc.returncode==0,"cancel worker failed: "+proc.stderr.decode(errors="replace")[:2000])
+    report=json.loads(proc.stdout)
+    require(report["status"]=="PASS","cancel worker result")
+    cold=[json.loads(subprocess.run(args+["inspect"],capture_output=True,timeout=15,check=True).stdout)
+          for _ in range(2)]
+    require(cold[0]==cold[1]==report["recovery"],"cold cancellation journal mismatch")
+    subprocess.run(args+["duplicate"],capture_output=True,timeout=15,check=True)
+    require(not (directory/"native-witness").exists() and not list(scope.glob("job-*")),
+            "cancelled workload must not commit or leave an active group")
+    report.update({"cold_reads":2,"duplicate_refused":True,"real_opb_graph":False,
+                   "durable_refund":False,"durable_cancelled_state":False})
+    return report
+
+
 def qualify_crashes(work,packet,expected,scope):
     (work/"s3c-packet").write_bytes(packet)
     (work/"s3c-expected").write_bytes(expected)
@@ -345,7 +424,9 @@ def qualify_crashes(work,packet,expected,scope):
         cases[phase]={"exit":proc.returncode,"cold_reads":2,"native_completion_witness":invocations,
                       "duplicate_refused":state is not None,"recovery":record}
     active=qualify_active_native(work,scope,installed)
-    return {"status":"PASS","cases":cases,"active_native_fixture":active,"whole_owner_loss_qualified":False,
+    cancellation=qualify_running_cancellation(work,scope,installed)
+    return {"status":"PASS","cases":cases,"active_native_fixture":active,
+            "running_cancellation_fixture":cancellation,"whole_owner_loss_qualified":False,
             "active_workload_crash_qualified":False,"production_admission":False}
 
 
