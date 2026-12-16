@@ -390,6 +390,8 @@ def main():
         result["sef_context_candidate"] = qualify_candidate(scope)
         from owner_loss import qualify_owner_loss
         result["owner_loss_candidate"] = qualify_owner_loss(scope)
+        from readonly_boundary import qualify_readonly
+        result["readonly_boundary_candidate"] = qualify_readonly(scope)
     except Unavailable as exc:
         result = {"status": "OPEN", "reason": str(exc), "production_admission": False}
     result["host_evidence"] = evidence
