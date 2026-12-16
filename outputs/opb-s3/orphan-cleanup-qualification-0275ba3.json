@@ -1,0 +1,722 @@
+{
+  "source_commit": "0275ba3e2fb82f92947050a86a1b98265418bb9a",
+  "workflow_run": 49866086812,
+  "workflow_job": 153663570464,
+  "reviewed_graph_candidate": {
+    "aether_sha": "a8d9ec541bdff26c697c367536490dfbc7afc8b2",
+    "artifact_sha256": "2f90a6ffe45b9c5e7f963646ed8402c47037caf29066f83ea0917f3e86b77ba6",
+    "build": [
+      "8787876bec49e008fa063c8d1f0c2468ead92f593f00e935e39eba78cfea08cf",
+      "b9220f220a6b39a92760b604a5bff847d2f78bd7a222d11c62514c3efb950363",
+      "2f90a6ffe45b9c5e7f963646ed8402c47037caf29066f83ea0917f3e86b77ba6"
+    ],
+    "calls": [
+      {
+        "entry": "network",
+        "input_sha256": "768c448e37fe1f6d542cbbc74de6ce76496620546f5885162f930fa237ca06a0",
+        "kernel": {
+          "memory_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_max": 536870912,
+          "memory_peak": 1282048,
+          "pids_current": 0,
+          "pids_events": {
+            "max": 0
+          },
+          "populated": false,
+          "tasks_max": 8
+        },
+        "output_bytes": 30,
+        "output_sha256": "0ef05b1f505ffcb6487c10a2aec1e86a3b7e77c5afbe467853af2a40326d1434",
+        "reservation": [
+          "reserve",
+          "release"
+        ]
+      },
+      {
+        "entry": "network",
+        "input_sha256": "5e40eefcdd77be451731b44133b3506a16c58f44ada8cca20b9a7048f8403d4a",
+        "kernel": {
+          "memory_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_max": 536870912,
+          "memory_peak": 1282048,
+          "pids_current": 0,
+          "pids_events": {
+            "max": 0
+          },
+          "populated": false,
+          "tasks_max": 8
+        },
+        "output_bytes": 42,
+        "output_sha256": "7641e749bd884f5b291d7e7733ef1b5f5c7ccff8ece0072a85305826a18be174",
+        "reservation": [
+          "reserve",
+          "release"
+        ]
+      },
+      {
+        "entry": "network",
+        "input_sha256": "38f3ef609b50037a1302634d062813d37bcebaaa59ce82f303cabea8f13e567e",
+        "kernel": {
+          "memory_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_max": 536870912,
+          "memory_peak": 1282048,
+          "pids_current": 0,
+          "pids_events": {
+            "max": 0
+          },
+          "populated": false,
+          "tasks_max": 8
+        },
+        "output_bytes": 10,
+        "output_sha256": "5d09b2ad2764a87395e0ef81bf5cb07a0e19b4b87ea19865b177fed3338b9bf4",
+        "reservation": [
+          "reserve",
+          "release"
+        ]
+      },
+      {
+        "entry": "network",
+        "input_sha256": "60de9877e967d5813b0fe2ca699c8837020405d8ff419c385fbd0006cf6117ad",
+        "kernel": {
+          "memory_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_max": 536870912,
+          "memory_peak": 1282048,
+          "pids_current": 0,
+          "pids_events": {
+            "max": 0
+          },
+          "populated": false,
+          "tasks_max": 8
+        },
+        "output_bytes": 30,
+        "output_sha256": "7a2912d0d9c37b5595c4d66fd9fd4035a6242dff9d31ea08361efce09c03d950",
+        "reservation": [
+          "reserve",
+          "release"
+        ]
+      },
+      {
+        "entry": "network",
+        "input_sha256": "52676e0861e987642d651a01775ec99f447635f06a23727e0531206da6a286ae",
+        "kernel": {
+          "memory_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_max": 536870912,
+          "memory_peak": 1282048,
+          "pids_current": 0,
+          "pids_events": {
+            "max": 0
+          },
+          "populated": false,
+          "tasks_max": 8
+        },
+        "output_bytes": 42,
+        "output_sha256": "e4f574dbf08047b0e56a0be2dcb3c7ab6c98bb679ea3e9fa38167482e79c65ce",
+        "reservation": [
+          "reserve",
+          "release"
+        ]
+      },
+      {
+        "entry": "network",
+        "input_sha256": "bd0f07c0a85e9977215aac8502f0be3247ca3bd3831882cf9c9c87dcc9c0052a",
+        "kernel": {
+          "memory_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_max": 536870912,
+          "memory_peak": 1282048,
+          "pids_current": 0,
+          "pids_events": {
+            "max": 0
+          },
+          "populated": false,
+          "tasks_max": 8
+        },
+        "output_bytes": 10,
+        "output_sha256": "02e00767370f47f60e63589e2fa89e035e5faea93a28dd8684027f488b67c808",
+        "reservation": [
+          "reserve",
+          "release"
+        ]
+      },
+      {
+        "entry": "network",
+        "input_sha256": "a204e062df5ff0486e1742470a4f6ee4a6420715b457ebda2e033ed289092feb",
+        "kernel": {
+          "memory_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_max": 536870912,
+          "memory_peak": 1282048,
+          "pids_current": 0,
+          "pids_events": {
+            "max": 0
+          },
+          "populated": false,
+          "tasks_max": 8
+        },
+        "output_bytes": 14,
+        "output_sha256": "d448899d7ad4750a9a9d629409e926328ef4ba215c8e2e9ab0a3a007822bb1b0",
+        "reservation": [
+          "reserve",
+          "release"
+        ]
+      },
+      {
+        "entry": "network",
+        "input_sha256": "3976ad0884fd292820cedbb7013781ab2af1b9646383da1ce0a922d4332dfafd",
+        "kernel": {
+          "memory_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_max": 536870912,
+          "memory_peak": 1282048,
+          "pids_current": 0,
+          "pids_events": {
+            "max": 0
+          },
+          "populated": false,
+          "tasks_max": 8
+        },
+        "output_bytes": 30,
+        "output_sha256": "088eabbefa38fcb6044ebe499fc6cdc3444025f56c6d465527f3fedb57cc9878",
+        "reservation": [
+          "reserve",
+          "release"
+        ]
+      }
+    ],
+    "clean_installed_addon": true,
+    "direct_command_refused": true,
+    "durable_runtime_candidate": {
+      "cold_reopen_equal": true,
+      "crash_candidate": {
+        "active_native_fixture": {
+          "adopted_child_reaped": true,
+          "child_exit_signal": 9,
+          "cold_reads": 3,
+          "duplicate_refused": true,
+          "durable_kernel_retirement": false,
+          "durable_refund": false,
+          "fixture_vm_sha256": "a29f0b1b5c598af457a377aa7d00064717dfff626f1ac3489ccb3faa18199f48",
+          "independent_pidfd_exit": true,
+          "kernel_cleanup": {
+            "members": "",
+            "populated": 0,
+            "tasks": 0
+          },
+          "kernel_empty_and_removed": true,
+          "live_native_marker": true,
+          "native_survived_supervisor_loss": true,
+          "real_opb_graph": false,
+          "recovery": {
+            "disposition": "UNRESOLVED",
+            "reservation_disposition": "UNRESOLVED",
+            "state": "RUNNING"
+          },
+          "status": "PASS",
+          "supervisor_exit": -9,
+          "whole_owner_loss_qualified": false
+        },
+        "active_workload_crash_qualified": false,
+        "cases": {
+          "after_ack": {
+            "cold_reads": 2,
+            "duplicate_refused": true,
+            "exit": 73,
+            "native_completion_witness": 1,
+            "recovery": {
+              "disposition": "VERIFIED_RESULT",
+              "receipt": {
+                "binding_sha256": "4835bdf85c3857d75bb4d70b46f5511d62928b402f13743ba6bf31a12d6ae4dd",
+                "contract": "wpai.execution.runtime-receipt.v1",
+                "evidence": {
+                  "active": 0,
+                  "launches": 1,
+                  "live_tasks": 0,
+                  "memory_max": 536870912,
+                  "memory_peak": 1282048,
+                  "oom_kills": 0,
+                  "populated": false,
+                  "reason": "exit",
+                  "reservations": [
+                    "reserve",
+                    "release"
+                  ],
+                  "returncode": 0,
+                  "stderr_empty": true,
+                  "task_denials": 0,
+                  "tasks_max": 8,
+                  "truncated": false,
+                  "unverified": 0,
+                  "verified_cleanup": true
+                },
+                "identity_sha256": "a1c8bb78e2200dc83844b09256b66db0ce6f9639a62691d55327a005e7bc76c1",
+                "result_hex": "000502020100010101000303010004050220050601050605010507070105",
+                "result_sha256": "0ef05b1f505ffcb6487c10a2aec1e86a3b7e77c5afbe467853af2a40326d1434"
+              },
+              "receipt_sha256": "c4dcd6432473e3e08f0b808cc357976ce8b053d5ec535d44beee2bd2fc8b1cb2",
+              "reservation_disposition": "VERIFIED_RELEASE",
+              "state": "ACKNOWLEDGED"
+            }
+          },
+          "after_commit": {
+            "cold_reads": 2,
+            "duplicate_refused": true,
+            "exit": 73,
+            "native_completion_witness": 1,
+            "recovery": {
+              "disposition": "VERIFIED_RESULT",
+              "receipt": {
+                "binding_sha256": "4835bdf85c3857d75bb4d70b46f5511d62928b402f13743ba6bf31a12d6ae4dd",
+                "contract": "wpai.execution.runtime-receipt.v1",
+                "evidence": {
+                  "active": 0,
+                  "launches": 1,
+                  "live_tasks": 0,
+                  "memory_max": 536870912,
+                  "memory_peak": 1282048,
+                  "oom_kills": 0,
+                  "populated": false,
+                  "reason": "exit",
+                  "reservations": [
+                    "reserve",
+                    "release"
+                  ],
+                  "returncode": 0,
+                  "stderr_empty": true,
+                  "task_denials": 0,
+                  "tasks_max": 8,
+                  "truncated": false,
+                  "unverified": 0,
+                  "verified_cleanup": true
+                },
+                "identity_sha256": "9e446a3d271f372d051fc783cca88b3275f7065c0e5efd0a7a60bfbd4c23ff23",
+                "result_hex": "000502020100010101000303010004050220050601050605010507070105",
+                "result_sha256": "0ef05b1f505ffcb6487c10a2aec1e86a3b7e77c5afbe467853af2a40326d1434"
+              },
+              "receipt_sha256": "95dee39e058b89afe8ad3ed647f236ab7596c3aeb5ca0a11121b5e0a260a8334",
+              "reservation_disposition": "VERIFIED_RELEASE",
+              "state": "COMMITTED"
+            }
+          },
+          "after_intent": {
+            "cold_reads": 2,
+            "duplicate_refused": true,
+            "exit": 73,
+            "native_completion_witness": 0,
+            "recovery": {
+              "disposition": "UNRESOLVED",
+              "reservation_disposition": "UNRESOLVED",
+              "state": "INTENT"
+            }
+          },
+          "after_reserve": {
+            "cold_reads": 2,
+            "duplicate_refused": true,
+            "exit": 73,
+            "native_completion_witness": 0,
+            "recovery": {
+              "disposition": "UNRESOLVED",
+              "reservation_disposition": "UNRESOLVED",
+              "state": "RUNNING"
+            }
+          },
+          "after_retirement": {
+            "cold_reads": 2,
+            "duplicate_refused": true,
+            "exit": 73,
+            "native_completion_witness": 1,
+            "recovery": {
+              "disposition": "VERIFIED_RESULT",
+              "receipt": {
+                "binding_sha256": "4835bdf85c3857d75bb4d70b46f5511d62928b402f13743ba6bf31a12d6ae4dd",
+                "contract": "wpai.execution.runtime-receipt.v1",
+                "evidence": {
+                  "active": 0,
+                  "launches": 1,
+                  "live_tasks": 0,
+                  "memory_max": 536870912,
+                  "memory_peak": 1282048,
+                  "oom_kills": 0,
+                  "populated": false,
+                  "reason": "exit",
+                  "reservations": [
+                    "reserve",
+                    "release"
+                  ],
+                  "returncode": 0,
+                  "stderr_empty": true,
+                  "task_denials": 0,
+                  "tasks_max": 8,
+                  "truncated": false,
+                  "unverified": 0,
+                  "verified_cleanup": true
+                },
+                "identity_sha256": "68bc88c2072492a20bd4b72ebb201116811ad8aea031d2c6ab554c3213d7fa6a",
+                "result_hex": "000502020100010101000303010004050220050601050605010507070105",
+                "result_sha256": "0ef05b1f505ffcb6487c10a2aec1e86a3b7e77c5afbe467853af2a40326d1434"
+              },
+              "receipt_sha256": "d794041a98e6f23f107584b197a54b4b2f2c25b5a1260bd0d61faf7fec642626",
+              "reservation_disposition": "VERIFIED_RELEASE",
+              "state": "RETIRED"
+            }
+          },
+          "after_start": {
+            "cold_reads": 2,
+            "duplicate_refused": true,
+            "exit": 73,
+            "native_completion_witness": 0,
+            "recovery": {
+              "disposition": "UNRESOLVED",
+              "reservation_disposition": "UNRESOLVED",
+              "state": "RUNNING"
+            }
+          },
+          "before_commit": {
+            "cold_reads": 2,
+            "duplicate_refused": true,
+            "exit": 73,
+            "native_completion_witness": 1,
+            "recovery": {
+              "disposition": "UNRESOLVED",
+              "reservation_disposition": "UNRESOLVED",
+              "state": "RUNNING"
+            }
+          },
+          "before_intent": {
+            "cold_reads": 2,
+            "duplicate_refused": false,
+            "exit": 73,
+            "native_completion_witness": 0,
+            "recovery": {
+              "disposition": "ABSENT",
+              "reservation_disposition": "NOT_ESTABLISHED",
+              "state": null
+            }
+          }
+        },
+        "durable_local_cleanup_fixture": {
+          "cold_reads": 2,
+          "duplicate_refused": true,
+          "durable_cancelled_state": false,
+          "durable_local_cleanup": true,
+          "durable_refund": false,
+          "real_opb_graph": false,
+          "recovery": {
+            "cleanup": {
+              "binding_sha256": "bdb47b8b999c77d131b054392093a7c44730ff603e7d916581e18b195ee86c04",
+              "contract": "wpai.execution.local-cleanup.v1",
+              "evidence": {
+                "active": 0,
+                "launches": 1,
+                "live_tasks": 0,
+                "memory_max": 536870912,
+                "memory_peak": 262144,
+                "oom_kills": 0,
+                "populated": false,
+                "reason": "cancelled",
+                "reservations": [
+                  "reserve",
+                  "release"
+                ],
+                "returncode": -9,
+                "stderr_empty": true,
+                "task_denials": 0,
+                "tasks_max": 8,
+                "truncated": false,
+                "unverified": 0,
+                "verified_cleanup": true
+              },
+              "identity_sha256": "c9335d595b8005ae9308757e1e9ff1da4db1300591dfe8b96520d7b660132d3c"
+            },
+            "cleanup_sha256": "bbf0cfa89ca54e93dd85bb5f6792a0236a3a5bac403a4e568a317f03bff64d5a",
+            "disposition": "UNRESOLVED",
+            "reservation_disposition": "VERIFIED_LOCAL_RELEASE",
+            "state": "RUNNING"
+          },
+          "status": "PASS",
+          "witness": {
+            "active": 0,
+            "kernel": {
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_max": 536870912,
+              "memory_peak": 262144,
+              "pids_current": 0,
+              "pids_events": {
+                "max": 0
+              },
+              "populated": false,
+              "tasks_max": 8
+            },
+            "launches": 1,
+            "live_before_request": true,
+            "reason": "cancelled",
+            "reservation": [
+              "reserve",
+              "release"
+            ],
+            "returncode": -9,
+            "unverified": 0
+          }
+        },
+        "durable_orphan_cleanup_fixture": {
+          "adopted_child_reaped": true,
+          "child_exit_signal": 9,
+          "cold_reads": 4,
+          "duplicate_refused": true,
+          "durable_kernel_retirement": true,
+          "durable_refund": false,
+          "fixture_vm_sha256": "a29f0b1b5c598af457a377aa7d00064717dfff626f1ac3489ccb3faa18199f48",
+          "independent_pidfd_exit": true,
+          "kernel_cleanup": {
+            "members": "",
+            "populated": 0,
+            "tasks": 0
+          },
+          "kernel_empty_and_removed": true,
+          "live_native_marker": true,
+          "native_survived_supervisor_loss": true,
+          "real_opb_graph": false,
+          "recovery": {
+            "cleanup": {
+              "binding_sha256": "80d2ce7246d6a3998858dd81bf24f365ece9468f242e82f94900fd8de4f3213e",
+              "contract": "wpai.execution.orphan-kernel-retirement.v1",
+              "evidence": {
+                "child_exit_signal": 9,
+                "child_pidfd_exit": true,
+                "child_reaped": true,
+                "group_removed": true,
+                "identity_sha256": "762e64da21dd413150c89edcaa802ba9cfeb4d222c9b5e3a8fe6878e488b12d5",
+                "job_id": "job-b4397ca0615b4a278d557d43f4095b4b",
+                "live_tasks": 0,
+                "members_empty": true,
+                "membership_verified": true,
+                "memory_max": 536870912,
+                "native_pid": 3076,
+                "populated": false,
+                "scope_sha256": "a9c9a2608c7dbb811d145105e11bd327c99dd476e0e95fd14b490776fbf0c655",
+                "supervisor_pid": 3073,
+                "supervisor_returncode": -9,
+                "survived_supervisor_loss": true,
+                "tasks_max": 8
+              },
+              "identity_sha256": "762e64da21dd413150c89edcaa802ba9cfeb4d222c9b5e3a8fe6878e488b12d5"
+            },
+            "cleanup_sha256": "bd599e375533ba7c094ab7e75c5c73bf90d7b1b097e7e84025bff73610ed76af",
+            "disposition": "UNRESOLVED",
+            "reservation_disposition": "UNRESOLVED",
+            "resource_cleanup_disposition": "VERIFIED_KERNEL_RETIREMENT",
+            "state": "RUNNING"
+          },
+          "status": "PASS",
+          "supervisor_exit": -9,
+          "whole_owner_loss_qualified": false
+        },
+        "production_admission": false,
+        "running_cancellation_fixture": {
+          "cold_reads": 2,
+          "duplicate_refused": true,
+          "durable_cancelled_state": false,
+          "durable_local_cleanup": false,
+          "durable_refund": false,
+          "real_opb_graph": false,
+          "recovery": {
+            "disposition": "UNRESOLVED",
+            "reservation_disposition": "UNRESOLVED",
+            "state": "RUNNING"
+          },
+          "status": "PASS",
+          "witness": {
+            "active": 0,
+            "kernel": {
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_max": 536870912,
+              "memory_peak": 262144,
+              "pids_current": 0,
+              "pids_events": {
+                "max": 0
+              },
+              "populated": false,
+              "tasks_max": 8
+            },
+            "launches": 1,
+            "live_before_request": true,
+            "reason": "cancelled",
+            "reservation": [
+              "reserve",
+              "release"
+            ],
+            "returncode": -9,
+            "unverified": 0
+          }
+        },
+        "status": "PASS",
+        "whole_owner_loss_qualified": false
+      },
+      "duplicate_refused": true,
+      "native_invocations": 1,
+      "receipt": {
+        "binding_sha256": "4835bdf85c3857d75bb4d70b46f5511d62928b402f13743ba6bf31a12d6ae4dd",
+        "contract": "wpai.execution.runtime-receipt.v1",
+        "evidence": {
+          "active": 0,
+          "launches": 1,
+          "live_tasks": 0,
+          "memory_max": 536870912,
+          "memory_peak": 1282048,
+          "oom_kills": 0,
+          "populated": false,
+          "reason": "exit",
+          "reservations": [
+            "reserve",
+            "release"
+          ],
+          "returncode": 0,
+          "stderr_empty": true,
+          "task_denials": 0,
+          "tasks_max": 8,
+          "truncated": false,
+          "unverified": 0,
+          "verified_cleanup": true
+        },
+        "identity_sha256": "61982bab3cfdf163b8ab931ebfe2835ffcea9f69445db3d1eaad8f6c8ab5df64",
+        "result_hex": "000502020100010101000303010004050220050601050605010507070105",
+        "result_sha256": "0ef05b1f505ffcb6487c10a2aec1e86a3b7e77c5afbe467853af2a40326d1434"
+      },
+      "receipt_sha256": "12438a6d8b584ae03b7fd839afcdd6d4da8e027e1e8581f10c1824c0e7b476b5",
+      "reference_equal": true,
+      "revoked_authority_refused": true,
+      "state": "RETIRED",
+      "status": "PASS"
+    },
+    "entry_refused": true,
+    "gate_sha256": "93677240da7ece03f93a0ab3eba694c54ecccce180b01bab7f68a67d4d4b71de",
+    "opb_sha": "6ce7124e922831e841533d1cae693ba8a723b01e",
+    "production_admission": false,
+    "rows": [
+      {
+        "goal": 0,
+        "graph": "retry",
+        "reference_equal": true,
+        "result_hex": "000502020100010101000303010004050220050601050605010507070105"
+      },
+      {
+        "goal": 0,
+        "graph": "branch",
+        "reference_equal": true,
+        "result_hex": "00050202010001010100030301000504011006050220040502200707022008060105090501050a070105"
+      },
+      {
+        "goal": 0,
+        "graph": "solve",
+        "reference_equal": true,
+        "result_hex": "00050108010502050105"
+      },
+      {
+        "goal": 1,
+        "graph": "retry",
+        "reference_equal": true,
+        "result_hex": "000002020100010101000303010004050100050603200605052007070100"
+      },
+      {
+        "goal": 1,
+        "graph": "branch",
+        "reference_equal": true,
+        "result_hex": "00000202010001010100030301000504011006050110040501000707010008060320090505200a070100"
+      },
+      {
+        "goal": 1,
+        "graph": "solve",
+        "reference_equal": true,
+        "result_hex": "00000108010002050100"
+      },
+      {
+        "control": "task_budget",
+        "reference_equal": true,
+        "result_hex": "4720020201000101010003030100"
+      },
+      {
+        "control": "grant_denied",
+        "reference_equal": true,
+        "result_hex": "452002020100010101000303010004050220050604200605052007070220"
+      }
+    ],
+    "status": "PASS",
+    "vm_sha256": "93a42d612ce238382bc7c06d258c04754f964136d6f5a00d780ebf5bf62f4b4e"
+  }
+}
