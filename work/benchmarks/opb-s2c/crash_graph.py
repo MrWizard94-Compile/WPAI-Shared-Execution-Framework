@@ -282,11 +282,11 @@ def qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=Fal
 
 
 def _qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=False):
-    """Separate reviewed native fixture, NOT the real OPB graph or whole-owner loss.
+    """Qualify supervisor loss of a synthetic or instruction-stopped real graph.
 
-    A fixed C workload emits a marker then stays alive. The outer owner
-    observes the actual kernel membership and holds pidfds for both processes.
-    The journal must remain unresolved even after independently verified cleanup.
+    The synthetic fixture emits a marker and stays alive; the instrumented
+    pinned VM stops at an actual instruction boundary. The surviving owner
+    verifies membership and holds both pidfds. Whole-owner loss is not tested.
     """
     require(not list(scope.glob("job-*")),"active fixture requires empty owned scope")
     source=work/"s3c-active.c"
@@ -578,6 +578,9 @@ def qualify_crashes(work,packet,expected,scope):
     graph_build=build_stopping_graph_vm(work)
     graph_control=qualify_graph_resume_control(work,scope,installed)
     graph_loss=qualify_active_native(work,scope,installed,reconciled=True,real_graph=True)
+    require(graph_loss["fixture_vm_sha256"]==graph_build["instrumented_vm_sha256"]
+            and graph_loss["vm_instruction_stop_witness"] and graph_control["status"]=="PASS",
+            "instrumented graph identity and resumed oracle parity")
     return {"status":"PASS","cases":cases,"active_native_fixture":active,
             "instrumented_graph_interruption":{"status":"PASS","build":graph_build,"resume_control":graph_control,"loss":graph_loss},
             "durable_orphan_cleanup_fixture":orphan,
