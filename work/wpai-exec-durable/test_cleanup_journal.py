@@ -3,7 +3,10 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from dataclasses import replace
 from pathlib import Path
+import json
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -143,6 +146,67 @@ class CleanupTests(unittest.TestCase):
             self.assertEqual(results["cleanup"],"invalid_transition")
             self.assertEqual(record.state,"COMMITTED")
             self.assertIsNone(cleanup)
+
+
+    def test_real_process_exit_before_and_after_cleanup_commit(self):
+        worker = """
+import os,sys,json
+from pathlib import Path
+from journal import digest
+from cleanup_journal import CleanupJournal,CleanupRuntimeJournal,checked_cleanup
+from test_cleanup_journal import BINDING,IDENTITY,CANCEL
+root=Path(sys.argv[1])
+phase=sys.argv[2]
+def authority(i,a):
+    return i==IDENTITY
+if phase=="inspect":
+    def forbidden(*args):
+        raise AssertionError("cold inspection dispatched")
+    j=CleanupRuntimeJournal(root,BINDING,authority,forbidden,forbidden)
+    print(json.dumps(j.inspect(IDENTITY),sort_keys=True))
+else:
+    store=CleanupJournal(root,authority)
+    raw=checked_cleanup(BINDING,IDENTITY,CANCEL)
+    if phase=="before_commit":
+        with store._transaction() as db:
+            store._schema(db)
+            store._authority(IDENTITY,"reconcile_cleanup")
+            state,_=store._row(db,IDENTITY)
+            if state!="RUNNING":
+                raise AssertionError("unexpected state")
+            db.execute("INSERT INTO cleanups VALUES (?,?,?,?,?)",(*store._key(IDENTITY),raw,digest(raw)))
+            os._exit(73)
+    elif phase=="after_commit":
+        store.record_cleanup(IDENTITY,raw)
+        os._exit(73)
+    raise AssertionError("unexpected worker phase")
+"""
+        def run(root,phase):
+            return subprocess.run([sys.executable,"-B","-W","error","-c",worker,str(root),phase],
+                                  cwd=str(Path(__file__).resolve().parent),capture_output=True,timeout=20)
+        for phase in ("before_commit","after_commit"):
+            root=self.root/phase
+            root.mkdir()
+            store=CleanupJournal(root,lambda *_:True,create=True)
+            store.admit(IDENTITY,expected_generation=0)
+            store.start(IDENTITY)
+            result=run(root,phase)
+            self.assertEqual(result.returncode,73,result.stderr.decode(errors="replace"))
+            reads=[]
+            for _ in range(2):
+                result=run(root,"inspect")
+                self.assertEqual(result.returncode,0,result.stderr.decode(errors="replace"))
+                reads.append(json.loads(result.stdout))
+            self.assertEqual(reads[0],reads[1])
+            self.assertEqual(reads[0]["state"],"RUNNING")
+            self.assertEqual(reads[0]["disposition"],"UNRESOLVED")
+            self.assertNotIn("receipt",reads[0])
+            if phase=="before_commit":
+                self.assertEqual(reads[0]["reservation_disposition"],"UNRESOLVED")
+                self.assertNotIn("cleanup",reads[0])
+            else:
+                self.assertEqual(reads[0]["reservation_disposition"],"VERIFIED_LOCAL_RELEASE")
+                self.assertEqual(reads[0]["cleanup_sha256"],digest(checked_cleanup(BINDING,IDENTITY,CANCEL)))
 
 
 if __name__=="__main__":
