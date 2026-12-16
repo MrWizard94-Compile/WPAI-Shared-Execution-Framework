@@ -14,10 +14,15 @@ import sys
 import time
 from unittest.mock import patch
 
+# probe bootstraps the explicit clean-installed root before candidate imports.
+# Fresh worker processes do not inherit the parent interpreter's sys.path.
+# Regression: run 49851220519 failed before the first intended exit boundary.
+from probe import require, MIB, membership, MOUNT
 from candidate import ExecutionContext, WorkflowBudget, utc_now
 from linux_reviewed import ReviewedAetherBinding, ReviewedLinuxSession
 import linux_reviewed
-from probe import require, MIB, membership, MOUNT
+import linux_lifecycle
+import linux_job
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"wpai-exec-durable"))
 from journal import Journal, ExecutionIdentity, JournalRefusal, digest
@@ -177,4 +182,8 @@ def qualify_crashes(work,packet,expected,scope):
 if __name__=="__main__":
     if len(sys.argv)!=6 or sys.argv[1]!="--installed-root":
         raise SystemExit("fixed qualification worker arguments required")
+    installed = Path(sys.argv[2]).resolve(strict=True)
+    for module in (linux_job, linux_lifecycle, linux_reviewed):
+        require(Path(module.__file__).resolve().parent == installed,
+                "worker did not load clean-installed module: " + module.__name__)
     raise SystemExit(worker(sys.argv[5],Path(sys.argv[3]),Path(sys.argv[4])))
