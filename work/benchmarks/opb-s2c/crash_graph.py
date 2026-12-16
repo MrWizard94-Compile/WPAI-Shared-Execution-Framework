@@ -52,7 +52,9 @@ def fixture(work, directory):
                  "cancel-active-native":"wpai.test.native.cancel",
                  "cancel-reconciled-native":"wpai.test.native.cancel.reconciled",
                  "crash-reconciled-native":"wpai.test.native.orphan.reconciled"}
-    vm=(work/("s3c-active-vm" if directory.name in fixture_ids else "vm")).read_bytes()
+    graph_fixture=directory.name in ("crash-real-graph","resume-real-graph")
+    vm_name="s3d-graph-vm" if graph_fixture else ("s3c-active-vm" if directory.name in fixture_ids else "vm")
+    vm=(work/vm_name).read_bytes()
     artifact=(work/"extended.aeth").read_bytes()
     packet=(work/"s3c-packet").read_bytes()
     expected=(work/"s3c-expected").read_bytes()
@@ -67,7 +69,7 @@ def worker(phase,work,directory):
     from runtime_journal import observe_linux
     gate,vm,artifact,packet,expected,binding,identity=fixture(work,directory)
     reconciled=directory.name=="cancel-reconciled-native"
-    coordinator_type=CleanupRuntimeJournal if reconciled or directory.name=="crash-reconciled-native" else RuntimeJournal
+    coordinator_type=CleanupRuntimeJournal if reconciled or directory.name in ("crash-reconciled-native","crash-real-graph","resume-real-graph") else RuntimeJournal
     def authority(i,action):
         return i==identity and action!="reconcile_orphan_cleanup"
     def oracle(i,data,result):
@@ -274,12 +276,12 @@ def wait_kernel_empty(job):
         time.sleep(.01)
 
 
-def qualify_active_native(work,scope,installed,*,reconciled=False):
+def qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=False):
     with orphan_reaper():
-        return _qualify_active_native(work,scope,installed,reconciled=reconciled)
+        return _qualify_active_native(work,scope,installed,reconciled=reconciled,real_graph=real_graph)
 
 
-def _qualify_active_native(work,scope,installed,*,reconciled=False):
+def _qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=False):
     """Separate reviewed native fixture, NOT the real OPB graph or whole-owner loss.
 
     A fixed C workload emits a marker then stays alive. The outer owner
@@ -296,7 +298,7 @@ def _qualify_active_native(work,scope,installed,*,reconciled=False):
     subprocess.run(["/usr/bin/cc","-std=c11","-O2","-Wall","-Wextra","-Werror",
                     str(source),"-o",str(vm)],
                    env={"PATH":"/usr/bin:/bin","LC_ALL":"C"},timeout=30,check=True)
-    directory=work/("crash-reconciled-native" if reconciled else "crash-active-native")
+    directory=work/("crash-real-graph" if real_graph else ("crash-reconciled-native" if reconciled else "crash-active-native"))
     directory.mkdir()
     _,_,_,_,_,binding,identity=fixture(work,directory)
     store_type=CleanupJournal if reconciled else Journal
@@ -307,16 +309,21 @@ def _qualify_active_native(work,scope,installed,*,reconciled=False):
     pid=None
     reaped=False
     try:
-        proc=subprocess.Popen(args+["active_native"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        proc=subprocess.Popen(args+["after_commit" if real_graph else "active_native"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
         owner_fd=os.pidfd_open(proc.pid)
         witness=directory/"active-witness"
-        wait_for(lambda: witness.exists() and witness.read_bytes()==b"S3C-ACTIVE\n",8)
+        if real_graph:
+            stopped=wait_stopped_graph(scope,work,proc)
+        else:
+            wait_for(lambda: witness.exists() and witness.read_bytes()==b"S3C-ACTIVE\n",8)
         jobs=list(scope.glob("job-*"))
         require(len(jobs)==1,"exact active job")
         job=jobs[0]
         pids=linux_job.read(job/"cgroup.procs").split()
         require(len(pids)==1,"exact live native process")
         pid=int(pids[0])
+        if real_graph:
+            require(pid==stopped,"stopped graph identity")
         child_fd=os.pidfd_open(pid)
         require(membership(pid)=="/"+job.relative_to(MOUNT).as_posix(),"native membership")
         require(linux_job.counters(job/"cgroup.events")["populated"]==1,"native job populated")
@@ -373,14 +380,15 @@ def _qualify_active_native(work,scope,installed,*,reconciled=False):
         subprocess.run(args+["duplicate"],capture_output=True,timeout=15,check=True)
         require(not (directory/"native-witness").exists() and not list(scope.glob("job-*")),
                 "no committed native result or residual group")
-        return {"status":"PASS","fixture_vm_sha256":digest(vm.read_bytes()),
-                "supervisor_exit":proc.returncode,"live_native_marker":True,
+        return {"status":"PASS","fixture_vm_sha256":binding.vm_sha256,
+                "supervisor_exit":proc.returncode,"live_native_marker":not real_graph,
+                "vm_instruction_stop_witness":real_graph,
                 "native_survived_supervisor_loss":True,"independent_pidfd_exit":True,
                 "kernel_empty_and_removed":True,"adopted_child_reaped":True,
                 "child_exit_signal":os.WTERMSIG(status),"kernel_cleanup":cleanup,
                 "cold_reads":cold_reads,"duplicate_refused":True,
                 "recovery":expected,"durable_kernel_retirement":reconciled,
-                "real_opb_graph":False,"durable_refund":False,
+                "real_opb_graph":real_graph,"durable_refund":False,
                 "whole_owner_loss_qualified":False}
     finally:
         try:
@@ -404,6 +412,98 @@ def _qualify_active_native(work,scope,installed,*,reconciled=False):
                 job.rmdir()
         finally:
             for fd in (owner_fd,child_fd):
+                if fd is not None:
+                    os.close(fd)
+
+
+GRAPH_VM_SOURCE_SHA="07353d61c2e36bb328239aae52fff0bac4eb21b0a9cbab14338258112dbeef61"
+GRAPH_STOP_AFTER=32
+
+
+def build_stopping_graph_vm(work):
+    """Pinned source plus one qualification-only instruction-boundary hook."""
+    source=(work/"vm.c").read_bytes()
+    require(digest(source)==GRAPH_VM_SOURCE_SHA,"pinned VM source")
+    anchor=b"    while (fuel > 0) {\n        fuel--;"
+    require(source.count(anchor)==1,"unique VM instruction loop")
+    hook=(b"    while (fuel > 0) {\n"
+          +f"        if (fuel == MAX_FUEL - {GRAPH_STOP_AFTER}u) {{ if (raise(SIGSTOP) != 0) goto fail_vm; }}\n".encode("ascii")
+          +b"        fuel--;")
+    # Only the instruction boundary is instrumented, not the graph or artifact.
+    modified=b"#include <signal.h>\n"+source.replace(anchor,hook)
+    path=work/"s3d-graph-vm.c"
+    path.write_bytes(modified)
+    vm=work/"s3d-graph-vm"
+    subprocess.run(["/usr/bin/cc","-std=c99","-O2","-Wall","-Wextra","-Werror",str(path),"-o",str(vm)],
+                   env={"PATH":"/usr/bin:/bin","LC_ALL":"C"},timeout=60,check=True)
+    return {"original_source_sha256":digest(source),"instrumented_source_sha256":digest(modified),
+            "instrumented_vm_sha256":digest(vm.read_bytes()),
+            "artifact_sha256":digest((work/"extended.aeth").read_bytes()),
+            "input_sha256":digest((work/"s3c-packet").read_bytes()),
+            "completed_instructions_before_stop":GRAPH_STOP_AFTER}
+
+
+def wait_stopped_graph(scope,work,proc):
+    expected=digest((work/"s3d-graph-vm").read_bytes())
+    deadline=time.monotonic()+8
+    while time.monotonic()<deadline:
+        require(proc.poll() is None,"graph supervisor exited before instruction stop")
+        jobs=list(scope.glob("job-*"))
+        if len(jobs)==1:
+            try:
+                pids=linux_job.read(jobs[0]/"cgroup.procs").split()
+                if len(pids)==1:
+                    pid=int(pids[0])
+                    status=Path(f"/proc/{pid}/status").read_text()
+                    state=next(line for line in status.splitlines() if line.startswith("State:")).split()[1]
+                    if state=="T":
+                        require(membership(pid)=="/"+jobs[0].relative_to(MOUNT).as_posix(),"stopped graph membership")
+                        require(digest(Path(f"/proc/{pid}/exe").read_bytes())==expected,"stopped executable identity")
+                        return pid
+            except (FileNotFoundError,ProcessLookupError):
+                pass
+        time.sleep(.01)
+    raise AssertionError("no stopped graph instruction boundary observed")
+
+
+def qualify_graph_resume_control(work,scope,installed):
+    directory=work/"resume-real-graph"
+    directory.mkdir()
+    _,_,_,_,expected,_,identity=fixture(work,directory)
+    CleanupJournal(directory,lambda i,a:i==identity,create=True)
+    args=[sys.executable,"-B","-W","error",str(Path(__file__).resolve()),
+          "--installed-root",str(installed),str(work),str(directory)]
+    require(not list(scope.glob("job-*")),"graph control requires empty scope")
+    with orphan_reaper():
+        proc=subprocess.Popen(args+["after_commit"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        fd=None
+        try:
+            pid=wait_stopped_graph(scope,work,proc)
+            fd=os.pidfd_open(pid)
+            signal.pidfd_send_signal(fd,signal.SIGCONT)
+            _,err=proc.communicate(timeout=20)
+            require(proc.returncode==73,"resumed graph failed: "+err.decode(errors="replace")[:1000])
+            wait_readable(fd,3)
+            require(not list(scope.glob("job-*")),"resumed graph group not retired")
+            require((directory/"native-witness").read_bytes()==expected,"resumed graph oracle parity")
+            cold=json.loads(subprocess.run(args+["inspect"],capture_output=True,timeout=15,check=True).stdout)
+            require(cold["state"]=="COMMITTED" and cold["receipt"]["result_hex"]==expected.hex(),
+                    "resumed graph committed result parity")
+            return {"status":"PASS","result_sha256":digest(expected),"receipt_sha256":cold["receipt_sha256"]}
+        finally:
+            try:
+                if proc.poll() is None:
+                    proc.kill()
+                proc.communicate(timeout=3)
+                for job in scope.glob("job-*"):
+                    members={int(p) for p in linux_job.read(job/"cgroup.procs").split()}
+                    if linux_job.counters(job/"cgroup.events")["populated"]:
+                        linux_job.write(job/"cgroup.kill","1")
+                    for member in members:
+                        reap_native(member)
+                    wait_kernel_empty(job)
+                    job.rmdir()
+            finally:
                 if fd is not None:
                     os.close(fd)
 
@@ -475,7 +575,11 @@ def qualify_crashes(work,packet,expected,scope):
     cancellation=qualify_running_cancellation(work,scope,installed)
     cleanup=qualify_running_cancellation(work,scope,installed,reconciled=True)
     orphan=qualify_active_native(work,scope,installed,reconciled=True)
+    graph_build=build_stopping_graph_vm(work)
+    graph_control=qualify_graph_resume_control(work,scope,installed)
+    graph_loss=qualify_active_native(work,scope,installed,reconciled=True,real_graph=True)
     return {"status":"PASS","cases":cases,"active_native_fixture":active,
+            "instrumented_graph_interruption":{"status":"PASS","build":graph_build,"resume_control":graph_control,"loss":graph_loss},
             "durable_orphan_cleanup_fixture":orphan,
             "running_cancellation_fixture":cancellation,"durable_local_cleanup_fixture":cleanup,"whole_owner_loss_qualified":False,
             "active_workload_crash_qualified":False,"production_admission":False}
