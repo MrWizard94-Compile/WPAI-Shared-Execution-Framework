@@ -5,13 +5,15 @@ fresh private directory; neither reader accepts the other's schema. Execution
 identity and successful-result encoding are unchanged. Cleanup evidence and
 result commitment are mutually exclusive in the same SQLite transaction.
 """
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 import json
+import re
 
 from journal import DDL, MAX_RESULT, Journal, digest, refuse
 from runtime_journal import Binding, Observation, RuntimeJournal, canonical
 
 CLEANUP_CONTRACT = "wpai.execution.local-cleanup.v1"
+ORPHAN_CONTRACT = "wpai.execution.orphan-kernel-retirement.v1"
 SCHEMA_V2 = 2
 CLEANUP_DDL = """CREATE TABLE cleanups (
     owner TEXT NOT NULL, execution_id TEXT NOT NULL, generation INTEGER NOT NULL,
@@ -48,16 +50,78 @@ def checked_cleanup(binding, identity, observation):
                       "evidence":evidence})
 
 
+@dataclass(frozen=True)
+class OrphanObservation:
+    """Surviving trusted scope owner's observations, never request JSON.
+
+    The owner must retain exclusive control and bind the known invocation to
+    its actual job before supervisor loss. This is not a discovery protocol,
+    hostile-host attestation, or proof of an allocator refund.
+    """
+    identity_sha256: str
+    scope_sha256: str
+    job_id: str
+    supervisor_pid: int
+    native_pid: int
+    supervisor_returncode: int
+    child_exit_signal: int
+    membership_verified: bool
+    survived_supervisor_loss: bool
+    child_pidfd_exit: bool
+    child_reaped: bool
+    group_removed: bool
+    populated: bool
+    members_empty: bool
+    live_tasks: int
+    memory_max: int
+    tasks_max: int
+
+
+def checked_orphan_cleanup(binding,identity,observation):
+    if (type(binding) is not Binding or not binding.matches(identity)
+            or type(observation) is not OrphanObservation):
+        refuse("invalid_cleanup_evidence","Orphan binding or observation mismatch")
+    o=observation
+    if (o.identity_sha256!=digest(identity.canonical())
+            or type(o.scope_sha256) is not str or not re.fullmatch(r"[0-9a-f]{64}",o.scope_sha256)
+            or type(o.job_id) is not str or not re.fullmatch(r"job-[0-9a-f]{32}",o.job_id)):
+        refuse("invalid_cleanup_evidence","Orphan identity or scope witness")
+    for name in ("supervisor_pid","native_pid"):
+        if type(getattr(o,name)) is not int or not 1<=getattr(o,name)<=2**31-1:
+            refuse("invalid_cleanup_evidence",name)
+    if (o.supervisor_pid==o.native_pid
+            or type(o.supervisor_returncode) is not int or o.supervisor_returncode!=-9
+            or type(o.child_exit_signal) is not int or o.child_exit_signal!=9):
+        refuse("invalid_cleanup_evidence","Process exit identity")
+    for name in ("membership_verified","survived_supervisor_loss","child_pidfd_exit",
+                 "child_reaped","group_removed","members_empty"):
+        if getattr(o,name) is not True:
+            refuse("invalid_cleanup_evidence",name)
+    if (o.populated is not False or type(o.live_tasks) is not int or o.live_tasks!=0
+            or type(o.memory_max) is not int or o.memory_max!=binding.memory_max
+            or type(o.tasks_max) is not int or o.tasks_max!=binding.tasks_max):
+        refuse("invalid_cleanup_evidence","Kernel retirement or limits mismatch")
+    return canonical({"contract":ORPHAN_CONTRACT,
+                      "identity_sha256":digest(identity.canonical()),
+                      "binding_sha256":binding.policy_sha256,
+                      "evidence":asdict(o)})
+
+
 def decode_cleanup(binding,identity,raw):
     from journal import JournalRefusal
     try:
         item=json.loads(raw)
         evidence=dict(item["evidence"])
-        if type(evidence["reservations"]) is not list:
-            refuse("invalid_cleanup_evidence","Noncanonical reservations")
-        evidence["reservations"]=tuple(evidence["reservations"])
-        o=Observation(result=b"",**evidence)
-        if checked_cleanup(binding,identity,o)!=raw:
+        if item["contract"]==ORPHAN_CONTRACT:
+            expected=checked_orphan_cleanup(binding,identity,OrphanObservation(**evidence))
+        elif item["contract"]==CLEANUP_CONTRACT:
+            if type(evidence["reservations"]) is not list:
+                refuse("invalid_cleanup_evidence","Noncanonical reservations")
+            evidence["reservations"]=tuple(evidence["reservations"])
+            expected=checked_cleanup(binding,identity,Observation(result=b"",**evidence))
+        else:
+            refuse("invalid_cleanup_evidence","Unknown cleanup contract")
+        if expected!=raw:
             refuse("invalid_cleanup_evidence","Noncanonical or substituted cleanup")
     except (ValueError,TypeError,KeyError,UnicodeError) as exc:
         raise JournalRefusal("corrupt_cleanup_evidence","Cleanup witness verification failed") from exc
@@ -114,12 +178,18 @@ class CleanupJournal(Journal):
         Journal._change(db,identity,expected,target)
 
     def record_cleanup(self,identity,raw):
-        self._authority(identity,"reconcile_cleanup")
+        return self._record_cleanup(identity,raw,"reconcile_cleanup")
+
+    def record_orphan_cleanup(self,identity,raw):
+        return self._record_cleanup(identity,raw,"reconcile_orphan_cleanup")
+
+    def _record_cleanup(self,identity,raw,action):
+        self._authority(identity,action)
         if type(raw) is not bytes or not 1<=len(raw)<=MAX_RESULT:
             refuse("invalid_cleanup_evidence","Bounded immutable cleanup witness required")
         with self._transaction() as db:
             self._schema(db)
-            self._authority(identity,"reconcile_cleanup")
+            self._authority(identity,action)
             state,_=self._row(db,identity)
             if state!="RUNNING":
                 refuse("invalid_transition","Only unresolved RUNNING can record cleanup")
@@ -154,11 +224,22 @@ class CleanupRuntimeJournal(RuntimeJournal):
             refuse("execution_cancelled","Verified local cleanup recorded; application outcome unresolved")
         return super()._finish(identity,packet,observation)
 
+    def reconcile_orphan(self,identity,observation):
+        """Explicit host-only action after independently verified retirement."""
+        raw=checked_orphan_cleanup(self._binding,identity,observation)
+        return self._journal.record_orphan_cleanup(identity,raw)
+
     def inspect(self,identity):
         item=self._journal.inspect_cleanup(identity)
         if item is None:
             return super().inspect(identity)
         raw,checksum=item
-        return {"state":"RUNNING","disposition":"UNRESOLVED",
+        cleanup=decode_cleanup(self._binding,identity,raw)
+        record={"state":"RUNNING","disposition":"UNRESOLVED",
                 "reservation_disposition":"VERIFIED_LOCAL_RELEASE",
-                "cleanup_sha256":checksum,"cleanup":decode_cleanup(self._binding,identity,raw)}
+                "cleanup_sha256":checksum,"cleanup":cleanup}
+        if cleanup["contract"]==ORPHAN_CONTRACT:
+            # The lost supervisor did not witness its local release callback.
+            record["reservation_disposition"]="UNRESOLVED"
+            record["resource_cleanup_disposition"]="VERIFIED_KERNEL_RETIREMENT"
+        return record
