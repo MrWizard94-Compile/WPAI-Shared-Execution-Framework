@@ -7,6 +7,8 @@ occurs after verified native cleanup, inside the uncommitted SQLite write.
 Active workload/whole-owner loss is not qualified by these cases.
 """
 from pathlib import Path
+from contextlib import contextmanager
+import ctypes
 import json
 import os
 import signal
@@ -157,7 +159,54 @@ def worker(phase,work,directory):
     raise AssertionError("unknown phase")
 
 
+@contextmanager
+def orphan_reaper():
+    # Linux child subreaper is process-local; scope it to this serial fixture.
+    # Adopt the killed supervisor's child instead of relying on runner PID 1.
+    libc=ctypes.CDLL(None,use_errno=True)
+    previous=ctypes.c_int()
+    def prctl(option,arg):
+        if libc.prctl(option,arg,0,0,0)!=0:
+            raise OSError(ctypes.get_errno(),"child subreaper prctl")
+    prctl(37,ctypes.byref(previous))  # PR_GET_CHILD_SUBREAPER
+    prctl(36,1)                     # PR_SET_CHILD_SUBREAPER
+    try:
+        yield
+    finally:
+        prctl(36,previous.value)
+
+
+def reap_native(pid):
+    deadline=time.monotonic()+3
+    while True:
+        got,status=os.waitpid(pid,os.WNOHANG)
+        if got==pid:
+            return status
+        if time.monotonic()>=deadline:
+            raise RuntimeError("adopted native process was not reaped")
+        time.sleep(.01)
+
+
+def wait_kernel_empty(job):
+    # Population and task-charge retirement are distinct observations.
+    deadline=time.monotonic()+3
+    while True:
+        sample={"populated":linux_job.counters(job/"cgroup.events")["populated"],
+                "members":linux_job.read(job/"cgroup.procs"),
+                "tasks":int(linux_job.read(job/"pids.current"))}
+        if sample=={"populated":0,"members":"","tasks":0}:
+            return sample
+        if time.monotonic()>=deadline:
+            raise RuntimeError("kernel cleanup unresolved: "+repr(sample))
+        time.sleep(.01)
+
+
 def qualify_active_native(work,scope,installed):
+    with orphan_reaper():
+        return _qualify_active_native(work,scope,installed)
+
+
+def _qualify_active_native(work,scope,installed):
     """Separate reviewed native fixture, NOT the real OPB graph or whole-owner loss.
 
     A fixed C workload emits a marker then stays alive. The outer owner
@@ -181,6 +230,8 @@ def qualify_active_native(work,scope,installed):
     args=[sys.executable,"-B","-W","error",str(Path(__file__).resolve()),
           "--installed-root",str(installed),str(work),str(directory)]
     proc=owner_fd=child_fd=None
+    pid=None
+    reaped=False
     try:
         proc=subprocess.Popen(args+["active_native"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
         owner_fd=os.pidfd_open(proc.pid)
@@ -209,9 +260,13 @@ def qualify_active_native(work,scope,installed):
                 "live orphan must remain unresolved")
         linux_job.write(job/"cgroup.kill","1")
         wait_readable(child_fd,3)
-        wait_for(lambda: linux_job.counters(job/"cgroup.events")["populated"]==0,3)
-        require(linux_job.read(job/"cgroup.procs")=="" and linux_job.read(job/"pids.current")=="0",
-                "independently verified kernel cleanup")
+        # pidfd readiness proves exit, not waitpid retirement. The independent
+        # owner is now the child's adoptive parent and must reap it explicitly.
+        status=reap_native(pid)
+        reaped=True
+        require(os.WIFSIGNALED(status) and os.WTERMSIG(status)==signal.SIGKILL,
+                "adopted child kill status")
+        cleanup=wait_kernel_empty(job)
         job.rmdir()
         after=[json.loads(subprocess.run(args+["inspect"],capture_output=True,timeout=15,check=True).stdout)
                for _ in range(2)]
@@ -222,7 +277,9 @@ def qualify_active_native(work,scope,installed):
         return {"status":"PASS","fixture_vm_sha256":digest(vm.read_bytes()),
                 "supervisor_exit":proc.returncode,"live_native_marker":True,
                 "native_survived_supervisor_loss":True,"independent_pidfd_exit":True,
-                "kernel_empty_and_removed":True,"cold_reads":3,"duplicate_refused":True,
+                "kernel_empty_and_removed":True,"adopted_child_reaped":True,
+                "child_exit_signal":os.WTERMSIG(status),"kernel_cleanup":cleanup,
+                "cold_reads":3,"duplicate_refused":True,
                 "recovery":before,"real_opb_graph":False,"durable_refund":False,
                 "whole_owner_loss_qualified":False}
     finally:
@@ -234,11 +291,16 @@ def qualify_active_native(work,scope,installed):
             # The outer probe owns this dedicated scope and began with no jobs.
             # Clean up on failure, but never convert failed evidence to a pass.
             for job in scope.glob("job-*"):
+                members={int(p) for p in linux_job.read(job/"cgroup.procs").split()}
+                if pid is not None and not reaped:
+                    members.add(pid)
                 if linux_job.counters(job/"cgroup.events")["populated"]:
                     linux_job.write(job/"cgroup.kill","1")
-                wait_for(lambda: linux_job.counters(job/"cgroup.events")["populated"]==0,3)
-                require(linux_job.read(job/"cgroup.procs")=="" and linux_job.read(job/"pids.current")=="0",
-                        "failure cleanup unresolved")
+                for member in members:
+                    reap_native(member)
+                    if member==pid:
+                        reaped=True
+                wait_kernel_empty(job)
                 job.rmdir()
         finally:
             for fd in (owner_fd,child_fd):
