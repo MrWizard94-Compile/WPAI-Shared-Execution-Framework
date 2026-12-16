@@ -9,6 +9,7 @@ Active workload/whole-owner loss is not qualified by these cases.
 from pathlib import Path
 import json
 import os
+import signal
 import subprocess
 import sys
 import time
@@ -27,6 +28,7 @@ import linux_job
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"wpai-exec-durable"))
 from journal import Journal, ExecutionIdentity, JournalRefusal, digest
 from runtime_journal import Binding, RuntimeJournal
+from owner_loss import wait_for, wait_readable
 
 PHASES = {
     "before_intent": ("ABSENT", None, "NOT_ESTABLISHED", 0),
@@ -42,7 +44,7 @@ PHASES = {
 
 def fixture(work, directory):
     gate=(work/"readonly-gate").read_bytes()
-    vm=(work/"vm").read_bytes()
+    vm=(work/("s3c-active-vm" if directory.name=="crash-active-native" else "vm")).read_bytes()
     artifact=(work/"extended.aeth").read_bytes()
     packet=(work/"s3c-packet").read_bytes()
     expected=(work/"s3c-expected").read_bytes()
@@ -95,6 +97,22 @@ def worker(phase,work,directory):
         native_binding=ReviewedAetherBinding(binding.operation_id,binding.operation_version,
             binding.gate_sha256,binding.vm_sha256,binding.artifact_sha256,binding.entry,218,256)
         session=ReviewedLinuxSession(scope.parent,work,native_binding,gate=gate,vm=vm,artifact=artifact)
+        if phase=="active_native":
+            # Read the actual managed child's stdout using the installed engine.
+            # Pause only the disposable supervisor after observing the marker.
+            original_read=linux_lifecycle._LinuxCandidateSession._read
+            def observe_active(selector,stream,streams):
+                original_read(selector,stream,streams)
+                if bytes(streams[stream][0])==b"S3C-ACTIVE\n":
+                    with (directory/"active-witness").open("xb") as f:
+                        f.write(b"S3C-ACTIVE\n")
+                        f.flush()
+                        os.fsync(f.fileno())
+                    time.sleep(20)
+                    raise AssertionError("outer owner failed to interrupt supervisor")
+            with patch.object(linux_lifecycle._LinuxCandidateSession,"_read",staticmethod(observe_active)):
+                session.invoke(ctx,"network",data)
+            raise AssertionError("active fixture returned instead of being interrupted")
         outcome=session.invoke(ctx,"network",data)
         require(not ctx.process_tracker.has_unverified_work(),"tracker cleanup")
         observation=observe_linux(outcome,ctx.process_tracker,slots)
@@ -139,6 +157,95 @@ def worker(phase,work,directory):
     raise AssertionError("unknown phase")
 
 
+def qualify_active_native(work,scope,installed):
+    """Separate reviewed native fixture, NOT the real OPB graph or whole-owner loss.
+
+    A fixed C workload emits a marker then stays alive. The outer owner
+    observes the actual kernel membership and holds pidfds for both processes.
+    The journal must remain unresolved even after independently verified cleanup.
+    """
+    require(not list(scope.glob("job-*")),"active fixture requires empty owned scope")
+    source=work/"s3c-active.c"
+    source.write_text(
+        '#include <unistd.h>\n'
+        'int main(void) { if (write(1, "S3C-ACTIVE\\n", 11) != 11) return 2; '
+        'for (;;) pause(); }\n',encoding="ascii")
+    vm=work/"s3c-active-vm"
+    subprocess.run(["/usr/bin/cc","-std=c11","-O2","-Wall","-Wextra","-Werror",
+                    str(source),"-o",str(vm)],
+                   env={"PATH":"/usr/bin:/bin","LC_ALL":"C"},timeout=30,check=True)
+    directory=work/"crash-active-native"
+    directory.mkdir()
+    _,_,_,_,_,binding,identity=fixture(work,directory)
+    Journal(directory,lambda i,a:i==identity,create=True)
+    args=[sys.executable,"-B","-W","error",str(Path(__file__).resolve()),
+          "--installed-root",str(installed),str(work),str(directory)]
+    proc=owner_fd=child_fd=None
+    try:
+        proc=subprocess.Popen(args+["active_native"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        owner_fd=os.pidfd_open(proc.pid)
+        witness=directory/"active-witness"
+        wait_for(lambda: witness.exists() and witness.read_bytes()==b"S3C-ACTIVE\n",8)
+        jobs=list(scope.glob("job-*"))
+        require(len(jobs)==1,"exact active job")
+        job=jobs[0]
+        pids=linux_job.read(job/"cgroup.procs").split()
+        require(len(pids)==1,"exact live native process")
+        pid=int(pids[0])
+        child_fd=os.pidfd_open(pid)
+        require(membership(pid)=="/"+job.relative_to(MOUNT).as_posix(),"native membership")
+        require(linux_job.counters(job/"cgroup.events")["populated"]==1,"native job populated")
+        require(linux_job.read(job/"memory.max")==str(binding.max_job_memory_bytes)
+                and linux_job.read(job/"pids.max")==str(binding.max_active_processes),"native job caps")
+        signal.pidfd_send_signal(owner_fd,signal.SIGKILL)
+        wait_readable(owner_fd,3)
+        proc.communicate(timeout=3)
+        require(proc.returncode==-signal.SIGKILL,"supervisor death witnessed")
+        require(linux_job.counters(job/"cgroup.events")["populated"]==1
+                and linux_job.read(job/"cgroup.procs").split()==[str(pid)],"native survived supervisor death")
+        before=json.loads(subprocess.run(args+["inspect"],capture_output=True,timeout=15,check=True).stdout)
+        require(before["state"]=="RUNNING" and before["disposition"]=="UNRESOLVED"
+                and before["reservation_disposition"]=="UNRESOLVED" and "receipt" not in before,
+                "live orphan must remain unresolved")
+        linux_job.write(job/"cgroup.kill","1")
+        wait_readable(child_fd,3)
+        wait_for(lambda: linux_job.counters(job/"cgroup.events")["populated"]==0,3)
+        require(linux_job.read(job/"cgroup.procs")=="" and linux_job.read(job/"pids.current")=="0",
+                "independently verified kernel cleanup")
+        job.rmdir()
+        after=[json.loads(subprocess.run(args+["inspect"],capture_output=True,timeout=15,check=True).stdout)
+               for _ in range(2)]
+        require(before==after[0]==after[1],"cleanup must not invent durable result or refund")
+        subprocess.run(args+["duplicate"],capture_output=True,timeout=15,check=True)
+        require(not (directory/"native-witness").exists() and not list(scope.glob("job-*")),
+                "no committed native result or residual group")
+        return {"status":"PASS","fixture_vm_sha256":digest(vm.read_bytes()),
+                "supervisor_exit":proc.returncode,"live_native_marker":True,
+                "native_survived_supervisor_loss":True,"independent_pidfd_exit":True,
+                "kernel_empty_and_removed":True,"cold_reads":3,"duplicate_refused":True,
+                "recovery":before,"real_opb_graph":False,"durable_refund":False,
+                "whole_owner_loss_qualified":False}
+    finally:
+        try:
+            if proc is not None:
+                if proc.poll() is None:
+                    proc.kill()
+                proc.communicate(timeout=3)
+            # The outer probe owns this dedicated scope and began with no jobs.
+            # Clean up on failure, but never convert failed evidence to a pass.
+            for job in scope.glob("job-*"):
+                if linux_job.counters(job/"cgroup.events")["populated"]:
+                    linux_job.write(job/"cgroup.kill","1")
+                wait_for(lambda: linux_job.counters(job/"cgroup.events")["populated"]==0,3)
+                require(linux_job.read(job/"cgroup.procs")=="" and linux_job.read(job/"pids.current")=="0",
+                        "failure cleanup unresolved")
+                job.rmdir()
+        finally:
+            for fd in (owner_fd,child_fd):
+                if fd is not None:
+                    os.close(fd)
+
+
 def qualify_crashes(work,packet,expected,scope):
     (work/"s3c-packet").write_bytes(packet)
     (work/"s3c-expected").write_bytes(expected)
@@ -175,7 +282,8 @@ def qualify_crashes(work,packet,expected,scope):
         require(witness.exists()==bool(invocations),"recovery launched native workload")
         cases[phase]={"exit":proc.returncode,"cold_reads":2,"native_completion_witness":invocations,
                       "duplicate_refused":state is not None,"recovery":record}
-    return {"status":"PASS","cases":cases,"whole_owner_loss_qualified":False,
+    active=qualify_active_native(work,scope,installed)
+    return {"status":"PASS","cases":cases,"active_native_fixture":active,"whole_owner_loss_qualified":False,
             "active_workload_crash_qualified":False,"production_admission":False}
 
 
