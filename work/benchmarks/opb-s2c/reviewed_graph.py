@@ -132,10 +132,17 @@ def qualify_reviewed_graph(scope, opb_root, aether_root):
             else:
                 raise AssertionError("direct command admitted")
             require(len(session.calls)==8,"refusal launched workload")
+            # Capture the exact packet using the existing OPB adapter, not a
+            # reimplementation of its wire format. Execute the same reviewed
+            # workload once through the durable coordinator.
+            from durable_graph import qualify_durable_graph
+            durable = qualify_durable_graph(session.session, work, gate, vm, artifact,
+                                            execute, describe, reference, GRAPHS, goal, rules)
             require(not list(scope.glob("job-*")),"unretired graph jobs")
             return {"status":"PASS","opb_sha":OPB_SHA,"aether_sha":AETHER_SHA,
                     "build":build,"gate_sha256":digest(gate),"vm_sha256":digest(vm),
                     "artifact_sha256":digest(artifact),"rows":rows,"calls":session.calls,
-                    "entry_refused":True,"direct_command_refused":True,"production_admission":False}
+                    "entry_refused":True,"direct_command_refused":True,"production_admission":False,
+                    "durable_runtime_candidate":durable}
     finally:
         sys.path.pop(0)
