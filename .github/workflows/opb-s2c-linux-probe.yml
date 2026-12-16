@@ -33,6 +33,16 @@ jobs:
       - name: Portable negative controls
         working-directory: work/benchmarks/opb-s2c
         run: python -B -W error -m unittest discover -s . -p 'test_*.py' -v
+      - name: Build and extract deterministic Linux add-on
+        shell: bash
+        run: |
+          python -B -W error work/wpai-exec-linux/build_addon.py --output "$RUNNER_TEMP/wpai-exec-linux.zip"
+          python -B -W error work/wpai-exec-linux/build_addon.py --output "$RUNNER_TEMP/wpai-exec-linux-repeat.zip"
+          cmp "$RUNNER_TEMP/wpai-exec-linux.zip" "$RUNNER_TEMP/wpai-exec-linux-repeat.zip"
+          python -m zipfile -e "$RUNNER_TEMP/wpai-exec-linux.zip" "$RUNNER_TEMP/sef-linux-install"
+          cd "$RUNNER_TEMP/sef-linux-install/wpai-exec"
+          sha256sum --check MANIFEST.sha256
+          python -B -W error wpai_exec.py catalog list --profile sef_readonly_v1
       - name: Real kernel probe in an explicitly delegated user scope
         shell: bash
         run: |
@@ -43,7 +53,7 @@ jobs:
             exit 0
           fi
           set +e
-          systemd-run --user --scope --quiet --property=Delegate=yes --unit="sef-s2c-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.scope" "$(command -v python)" -B -W error work/benchmarks/opb-s2c/probe.py --report "$report" --opb-root "$GITHUB_WORKSPACE/s2c-opb-source" --aether-root "$GITHUB_WORKSPACE/s2c-aether-source"
+          systemd-run --user --scope --quiet --property=Delegate=yes --unit="sef-s2c-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.scope" "$(command -v python)" -B -W error work/benchmarks/opb-s2c/probe.py --report "$report" --installed-root "$RUNNER_TEMP/sef-linux-install/wpai-exec" --opb-root "$GITHUB_WORKSPACE/s2c-opb-source" --aether-root "$GITHUB_WORKSPACE/s2c-aether-source"
           rc=$?
           set -e
           if [ ! -f "$report" ]; then
@@ -56,7 +66,7 @@ jobs:
             echo '::warning::OPEN — delegated kernel prerequisites unavailable; production Linux remains refused'
             echo 'S2c kernel qualification: OPEN (see report)' >> "$GITHUB_STEP_SUMMARY"
           elif [ "$rc" -eq 0 ]; then
-            python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["status"]=="PASS" and len(r["sef_context_candidate"])==9 and len(r["owner_loss_candidate"]["cases"])==4 and r["readonly_boundary_candidate"]["status"] in ("PASS","OPEN") and r["reviewed_graph_candidate"]["status"] in ("PASS","OPEN") and (r["reviewed_graph_candidate"]["status"]=="OPEN" or len(r["reviewed_graph_candidate"]["rows"])==8) and not r["production_admission"]' "$report"
+            python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["status"]=="PASS" and len(r["sef_context_candidate"])==9 and len(r["owner_loss_candidate"]["cases"])==4 and r["readonly_boundary_candidate"]["status"] in ("PASS","OPEN") and r["reviewed_graph_candidate"]["status"] in ("PASS","OPEN") and (r["reviewed_graph_candidate"]["status"]=="OPEN" or (len(r["reviewed_graph_candidate"]["rows"])==8 and r["reviewed_graph_candidate"]["clean_installed_addon"])) and not r["production_admission"]' "$report"
             echo 'S2c kernel, SEF-context and owner-loss fixtures: PASS (not production admission)' >> "$GITHUB_STEP_SUMMARY"
             python -c 'import json,sys; print("S2c3a read-only mutation boundary: "+json.load(open(sys.argv[1]))["readonly_boundary_candidate"]["status"])' "$report" >> "$GITHUB_STEP_SUMMARY"
             python -c 'import json,sys; print("S2c3b reviewed OPB graph: "+json.load(open(sys.argv[1]))["reviewed_graph_candidate"]["status"])' "$report" >> "$GITHUB_STEP_SUMMARY"

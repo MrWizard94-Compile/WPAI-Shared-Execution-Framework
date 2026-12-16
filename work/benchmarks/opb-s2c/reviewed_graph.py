@@ -6,9 +6,6 @@ The managed job receives only sealed files and bounded standard streams.
 """
 from __future__ import annotations
 
-from contextlib import ExitStack, contextmanager
-from dataclasses import replace
-import fcntl
 from hashlib import sha256
 import os
 from pathlib import Path
@@ -16,15 +13,14 @@ import subprocess
 import sys
 import tempfile
 import time
-from types import MappingProxyType
 
-from candidate import _LinuxCandidateSession, ManagedCommandSpec, ExecutionContext, WorkflowBudget, BackendRefusalError, utc_now
+from candidate import ExecutionContext, WorkflowBudget, BackendRefusalError, utc_now
+from linux_reviewed import ReviewedAetherBinding, ReviewedLinuxSession
 from probe import require, MIB
 
 OPB_SHA = "6ce7124e922831e841533d1cae693ba8a723b01e"
 AETHER_SHA = "a8d9ec541bdff26c697c367536490dfbc7afc8b2"
 ENV = {"PATH": "/usr/bin:/bin", "LC_ALL": "C"}
-SEALS = fcntl.F_SEAL_SEAL | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_GROW | fcntl.F_SEAL_WRITE
 
 
 def digest(data):
@@ -41,86 +37,45 @@ def verify_checkout(root, expected):
     require(not status, "source checkout dirty")
 
 
-@contextmanager
-def sealed_file(data, executable=False):
-    if type(data) is not bytes or not 0 < len(data) <= 16*MIB:
-        raise ValueError("sealed artifact size")
-    fd = os.memfd_create("sef-reviewed", os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING)
-    try:
-        with os.fdopen(os.dup(fd), "wb") as stream:
-            stream.write(data)
-        os.fchmod(fd, 0o500 if executable else 0o400)
-        fcntl.fcntl(fd, fcntl.F_ADD_SEALS, SEALS)
-        require(fcntl.fcntl(fd, fcntl.F_GET_SEALS) & SEALS == SEALS, "artifact seals")
-        os.lseek(fd, 0, os.SEEK_SET)
-        require(digest(os.pread(fd, len(data), 0)) == digest(data), "sealed digest")
-        yield fd
-    finally:
-        os.close(fd)
-
-
-def fd_path(fd):
-    return Path(f"/proc/self/fd/{fd}")
-
-
-class _SealedGraphSession(_LinuxCandidateSession):
+class _SealedGraphSession:
     def __init__(self, scope, cwd, gate, vm, artifact):
-        self._cwd = cwd
-        self._gate, self._vm, self._artifact = gate, vm, artifact
-        self._bound = None
-        self._fds = ()
         self.calls = []
-        super().__init__(scope)
+        binding = ReviewedAetherBinding("wpai.opb.network","1.0.0",digest(gate),digest(vm),
+                                        "2f90a6ffe45b9c5e7f963646ed8402c47037caf29066f83ea0917f3e86b77ba6",
+                                        "network",218,256)
+        self.session = ReviewedLinuxSession(scope,cwd,binding,gate=gate,vm=vm,artifact=artifact)
+        # Substituted bytes must refuse before reaching any scope operation.
+        for key, bad in (("gate",gate+b"x"),("vm",vm+b"x"),("artifact",artifact+b"x")):
+            blobs={"gate":gate,"vm":vm,"artifact":artifact}
+            blobs[key]=bad
+            try:
+                ReviewedLinuxSession(scope,cwd,binding,**blobs)
+            except BackendRefusalError as exc:
+                require(exc.code=="reviewed_identity_required","identity refusal")
+            else:
+                raise AssertionError("substituted bytes admitted")
 
-    def _launch_args(self, spec, gate_r):
-        if spec is not self._bound:
-            raise BackendRefusalError("reviewed_identity_required", "Only the internally bound native graph command is admitted")
-        for fd in self._fds:
-            if fcntl.fcntl(fd, fcntl.F_GET_SEALS) & SEALS != SEALS:
-                raise BackendRefusalError("reviewed_identity_required", "Sealed identity missing")
-        return ([str(fd_path(self._fds[0])), str(gate_r), str(spec.executable), *spec.args],
-                (gate_r, *self._fds))
+    def run(self,ctx,spec):
+        return self.session.run(ctx,spec)
 
-    def run(self, ctx, spec):
-        if spec is not self._bound or self._bound is None:
-            raise BackendRefusalError("reviewed_identity_required", "Direct command selection denied")
-        return super().run(ctx, spec)
-
-    def native(self, entry, packet):
-        if entry != "network" or type(packet) is not bytes or not 163 <= len(packet) <= 218:
-            raise BackendRefusalError("reviewed_identity_required", "Only bounded network packets admitted")
-        slots = []
-        ctx = ExecutionContext(
-            run_id="s2c3b", workflow_id="wpai.opb.reviewed.graph", workflow_version="1.0.0",
-            host_id="test", caller_context={"adapter":"test"},
-            budget=WorkflowBudget(deadline_seconds=20, command_deadline_seconds=10,
-                                  max_subprocesses=1, max_capture_bytes=4096),
-            clock=time.monotonic, wall_clock=utc_now, external_cancellation=None,
+    def native(self,entry,packet):
+        if type(packet) is not bytes or not 163<=len(packet)<=218:
+            raise BackendRefusalError("reviewed_identity_required","Invalid OPB packet shape")
+        slots=[]
+        ctx=ExecutionContext(
+            run_id="s2c4",workflow_id="wpai.opb.reviewed.graph",workflow_version="1.0.0",
+            host_id="test",caller_context={"adapter":"test"},
+            budget=WorkflowBudget(deadline_seconds=20,command_deadline_seconds=10,
+                                  max_subprocesses=1,max_capture_bytes=4096),
+            clock=time.monotonic,wall_clock=utc_now,external_cancellation=None,
             process_factory=lambda _:None,
             host_reserve_subprocess=lambda:slots.append("reserve"),
             host_release_subprocess=lambda:slots.append("release"))
-        with ExitStack() as stack:
-            gate = stack.enter_context(sealed_file(self._gate, True))
-            vm = stack.enter_context(sealed_file(self._vm, True))
-            artifact = stack.enter_context(sealed_file(self._artifact))
-            input_fd = stack.enter_context(sealed_file(packet))
-            self._fds = (gate, vm, artifact, input_fd)
-            self._bound = ManagedCommandSpec(
-                executable=fd_path(vm), args=("call",str(fd_path(artifact)),entry,str(fd_path(input_fd))),
-                cwd=self._cwd, env_profile_name="reviewed_opb_graph",
-                env=MappingProxyType(ENV), startup_timeout_seconds=4,
-                runtime_timeout_seconds=10, shutdown_grace_seconds=2,
-                max_job_memory_bytes=512*MIB, max_active_processes=8)
-            try:
-                result = self.run(ctx, self._bound)
-            finally:
-                self._bound = None
-                self._fds = ()
-        require(result.reason == "exit" and result.returncode == 0 and not result.stderr,
-                "native graph execution failed")
-        require(1 <= len(result.stdout) <= 256 and not result.stdout_truncated, "native response bound")
-        require(result.verified_tree_cleanup and slots == ["reserve","release"]
-                and not ctx.process_tracker.has_unverified_work(), "verified accounting")
+        result=self.session.invoke(ctx,entry,packet)
+        require(result.reason=="exit" and result.returncode==0 and not result.stderr,"native graph execution")
+        require(1<=len(result.stdout)<=256 and not result.stdout_truncated,"native response bound")
+        require(result.verified_tree_cleanup and slots==["reserve","release"]
+                and not ctx.process_tracker.has_unverified_work(),"verified accounting")
         self.calls.append({"entry":entry,"input_sha256":digest(packet),"output_sha256":digest(result.stdout),
                            "output_bytes":len(result.stdout),"reservation":slots,"kernel":result.kernel})
         return result.stdout
