@@ -35,6 +35,8 @@ def terminal_digest(identity,state):
 
 class QuotaJournal(CleanupJournal):
     _schema_version=3
+    _quota_contract="wpai.execution.quota.v1"
+    _result_decoder=staticmethod(decode_receipt)
     _extra_ddl=()
     _extra_tables=()
 
@@ -43,7 +45,7 @@ class QuotaJournal(CleanupJournal):
             refuse("invalid_quota","Fixed reviewed binding and 1–64 slots required")
         self._binding=binding
         self._slots=slots
-        self._policy=canonical({"contract":"wpai.execution.quota.v1",
+        self._policy=canonical({"contract":self._quota_contract,
             "binding_sha256":binding.policy_sha256,"slots":slots})
         super().__init__(directory,authorize,create=create)
 
@@ -120,7 +122,7 @@ class QuotaJournal(CleanupJournal):
             return terminal_digest(identity,state)
         if mode in ("local","audit") and state in RESULT_STATES:
             raw,checksum=result
-            decode_receipt(self._binding,identity,raw)
+            self._result_decoder(self._binding,identity,raw)
             return checksum
         if state=="RUNNING":
             item=self._cleanup_row(db,identity)
