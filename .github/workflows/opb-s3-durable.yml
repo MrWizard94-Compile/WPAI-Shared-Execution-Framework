@@ -26,3 +26,7 @@ jobs:
       - name: Real crash and concurrent delivery controls
         working-directory: work/wpai-exec-durable
         run: python -B -W error -m unittest discover -s . -p 'test_*.py' -v
+      - name: Require actual native Windows receipt qualification
+        if: runner.os == 'Windows'
+        working-directory: work/wpai-exec-durable
+        run: python -B -W error -c "import sys,unittest; from test_windows_runtime_journal import NativeWindowsReceiptTests; suite=unittest.defaultTestLoader.loadTestsFromTestCase(NativeWindowsReceiptTests); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(0 if result.wasSuccessful() and result.testsRun==1 and not result.skipped else 1)"
