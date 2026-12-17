@@ -5,7 +5,9 @@ Intent and slot charge share a transaction. A separately authorized release
 requires durable verified result or local cancellation evidence. Unknown
 work, including independently retired orphans, remains charged.
 """
-from journal import DDL, Journal, RESULT_STATES, digest, refuse
+import json
+
+from journal import DDL, ExecutionIdentity, RESULT_STATES, digest, refuse
 from runtime_journal import Binding, canonical, decode_receipt
 from cleanup_journal import (CLEANUP_DDL, CLEANUP_CONTRACT, CleanupJournal,
                              CleanupRuntimeJournal, decode_cleanup)
@@ -64,12 +66,31 @@ class QuotaJournal(CleanupJournal):
             "OR q.state NOT IN ('HELD','RELEASED') LIMIT 1").fetchone()
         if bad:
             refuse("corrupt_quota","Release evidence mismatch")
+        # A matching stored checksum alone cannot authorize reuse of capacity.
+        for raw,checksum,evidence in db.execute(
+                "SELECT e.identity,e.identity_sha256,q.evidence_sha256 FROM quota q "
+                "JOIN executions e USING(owner,execution_id,generation) WHERE q.state='RELEASED'"):
+            try:
+                fields=json.loads(raw)
+                fields.pop("schema")
+                identity=ExecutionIdentity(**fields)
+                if identity.canonical()!=raw or digest(raw)!=checksum or not self._binding.matches(identity):
+                    refuse("corrupt_quota","Released identity mismatch")
+            except (ValueError,TypeError,KeyError,UnicodeError,RecursionError):
+                refuse("corrupt_quota","Malformed released identity")
+            if self._verified_release(db,identity)!=evidence:
+                refuse("corrupt_quota","Released witness mismatch")
         if db.execute("SELECT count(*) FROM quota WHERE state='HELD'").fetchone()[0]>self._slots:
             refuse("corrupt_quota","Capacity exceeded")
 
     def _reserve_intent(self,db,identity):
         if not self._binding.matches(identity):
             refuse("identity_mismatch","Quota binding mismatch")
+        if identity.generation>1:
+            prior=db.execute("SELECT state FROM quota WHERE owner=? AND execution_id=? AND generation=?",
+                             (identity.owner,identity.execution_id,identity.generation-1)).fetchone()
+            if prior!=("RELEASED",):
+                refuse("quota_unreleased","Previous generation charge must be released")
         held=db.execute("SELECT count(*) FROM quota WHERE state='HELD'").fetchone()[0]
         if held>=self._slots:
             refuse("quota_exhausted","No durable logical capacity available")
