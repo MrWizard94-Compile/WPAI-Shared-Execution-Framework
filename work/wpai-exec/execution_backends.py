@@ -399,8 +399,10 @@ def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcess
         if ctx.host_release_subprocess is not None:
             ctx.host_release_subprocess()
         raise BackendRefusalError("job_guard_unavailable", "Failed to create configured Win32 Job Object") from exc
-    # CREATE_SUSPENDED (0x4) | CREATE_NO_WINDOW: assign before resuming the child.
-    creationflags = 0x00000004 | getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    # Start suspended and detach from the console; managed payloads use only
+    # the explicit pipes below. A hidden console launch could add a second
+    # Job Object member even for the directly compiled one-process fixture.
+    creationflags = 0x00000004 | subprocess.DETACHED_PROCESS
 
     proc: subprocess.Popen[bytes] | None = None
     pumps: list[threading.Thread] = []

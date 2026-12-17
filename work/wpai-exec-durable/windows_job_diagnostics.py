@@ -167,7 +167,7 @@ def calibrate(backend,executable,directory,env):
     def launch():
         return _winapi.CreateProcess(str(executable),
             subprocess.list2cmdline([str(executable),"--probe-noop"]),
-            None,None,False,0x00000004|subprocess.CREATE_NO_WINDOW,
+            None,None,False,0x00000004|subprocess.DETACHED_PROCESS,
             dict(env),str(directory),subprocess.STARTUPINFO())
 
     for mode in ("one_root","denied_second_association"):
