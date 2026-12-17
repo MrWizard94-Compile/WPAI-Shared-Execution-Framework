@@ -125,7 +125,10 @@ class NativeWindowsReceiptTests(unittest.TestCase):
             from windows_job_diagnostics import calibrate, trace_backend
             reports=[]
             with tempfile.TemporaryDirectory() as td:
-                calibrate(backend,executable,Path(td).resolve(),env)
+                # A calibration failure must fail the test, but must not hide
+                # the original backend lifecycle trace.
+                with self.subTest(control="independent_native_calibration"):
+                    calibrate(backend,executable,Path(td).resolve(),env)
                 for label,packet in (("success",b"native-windows-input"),("failure",b"reject")):
                     directory=Path(td).resolve()/label
                     directory.mkdir()
