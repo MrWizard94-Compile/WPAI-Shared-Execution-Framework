@@ -23,6 +23,18 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: ${{ matrix.python }}
+      - name: Compile direct native Windows receipt fixture
+        if: runner.os == 'Windows'
+        shell: cmd
+        working-directory: work/wpai-exec-durable
+        run: |
+          set "VSROOT="
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
+          if not defined VSROOT exit /b 1
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cl.exe /nologo /W4 /WX /O2 /MT /TC /Fo:"%RUNNER_TEMP%\wpai-receipt-helper.obj" /Fe:"%RUNNER_TEMP%\wpai-receipt-helper.exe" windows_receipt_helper.c bcrypt.lib || exit /b 1
+          if not exist "%RUNNER_TEMP%\wpai-receipt-helper.exe" exit /b 1
+          echo WPAI_WINDOWS_RECEIPT_HELPER=%RUNNER_TEMP%\wpai-receipt-helper.exe>>"%GITHUB_ENV%"
       - name: Real crash and concurrent delivery controls
         working-directory: work/wpai-exec-durable
         run: python -B -W error -m unittest discover -s . -p 'test_*.py' -v
