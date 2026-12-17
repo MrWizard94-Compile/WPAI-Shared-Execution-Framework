@@ -73,9 +73,49 @@ def qualify_durable_graph(session,work,gate,vm,artifact,execute,describe,referen
     cold.retire(identity)
     retired=cold.inspect(identity)
     require(retired["state"]=="RETIRED" and len(calls)==1,"exactly one fixture invocation")
+    from quota_journal import QuotaRuntimeJournal
+    quota_dir=work/"quota-journal"
+    quota_dir.mkdir()
+    quota_identity=ExecutionIdentity("qualification","quota-graph",binding.operation_id,binding.operation_version,
+        binding.artifact_sha256,binding.policy_sha256,binding.grant_sha256,digest(packet),1)
+    def quota_authorize(i,action):
+        return i==quota_identity
+    def quota_oracle(i,data,result):
+        return i==quota_identity and data==packet and result==expected
+    def quota_cold():
+        return QuotaRuntimeJournal(quota_dir,binding,quota_authorize,no_dispatch,quota_oracle,slots=1)
+    def quota_dispatch(i,data):
+        charge=quota_cold().inspect_quota(i)
+        require(charge["charge"]=="HELD" and charge["available"]==0,
+                "durable capacity must be charged before native dispatch")
+        return dispatch(i,data)
+    quota=QuotaRuntimeJournal(quota_dir,binding,quota_authorize,quota_dispatch,quota_oracle,slots=1,create=True)
+    quota_receipt=quota.execute(quota_identity,packet,expected_generation=0)
+    cold_quota=quota_cold()
+    require(cold_quota.inspect(quota_identity)["receipt"]["result_hex"]==expected.hex(),"quota graph parity")
+    held=cold_quota.inspect_quota(quota_identity)
+    require(held["charge"]=="HELD" and held["available"]==0,"receipt alone cannot release quota")
+    cold_quota.release_quota(quota_identity,quota_receipt)
+    released=quota_cold().inspect_quota(quota_identity)
+    require(released["charge"]=="RELEASED" and released["available"]==1
+            and released["release_evidence_sha256"]==quota_receipt
+            and quota_cold().inspect_quota(quota_identity)==released,"durable quota release")
+    for operation,code in ((lambda:cold_quota.release_quota(quota_identity,quota_receipt),"quota_already_released"),
+                           (lambda:cold_quota.execute(quota_identity,packet,expected_generation=0),"duplicate_delivery")):
+        try:
+            operation()
+        except JournalRefusal as exc:
+            require(exc.code==code,"quota refusal")
+        else:
+            raise AssertionError("unexpected quota operation")
+    require(calls==[identity.execution_id,quota_identity.execution_id],"exactly one additional quota graph invocation")
+    quota_report={"status":"PASS","receipt_sha256":quota_receipt,"before_release":held,
+                  "after_release":released,"native_invocations":1,"reference_equal":True,
+                  "duplicate_refused":True,"double_release_refused":True}
     from crash_graph import qualify_crashes
     crashes=qualify_crashes(work,packet,expected,session._scope)
-    return {"status":"PASS","native_invocations":len(calls),"reference_equal":True,
+    return {"status":"PASS","native_invocations":1,"reference_equal":True,
+            "durable_quota_candidate":quota_report,
             "cold_reopen_equal":True,"duplicate_refused":True,"revoked_authority_refused":True,
             "receipt_sha256":receipt,"receipt":retired["receipt"],"state":retired["state"],
             "crash_candidate":crashes}
