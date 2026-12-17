@@ -32,6 +32,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"wpai-exec-durable"))
 from journal import Journal, ExecutionIdentity, JournalRefusal, digest
 from runtime_journal import Binding, RuntimeJournal
 from cleanup_journal import CleanupJournal, CleanupRuntimeJournal, OrphanObservation
+from quota_journal import QuotaJournal, QuotaRuntimeJournal
 from owner_loss import wait_for, wait_readable
 
 PHASES = {
@@ -52,7 +53,7 @@ def fixture(work, directory):
                  "cancel-active-native":"wpai.test.native.cancel",
                  "cancel-reconciled-native":"wpai.test.native.cancel.reconciled",
                  "crash-reconciled-native":"wpai.test.native.orphan.reconciled"}
-    graph_fixture=directory.name in ("crash-real-graph","resume-real-graph")
+    graph_fixture=directory.name in ("crash-real-graph","resume-real-graph","crash-quota-real-graph")
     vm_name="s3d-graph-vm" if graph_fixture else ("s3c-active-vm" if directory.name in fixture_ids else "vm")
     vm=(work/vm_name).read_bytes()
     artifact=(work/"extended.aeth").read_bytes()
@@ -70,14 +71,17 @@ def worker(phase,work,directory):
     gate,vm,artifact,packet,expected,binding,identity=fixture(work,directory)
     reconciled=directory.name=="cancel-reconciled-native"
     coordinator_type=CleanupRuntimeJournal if reconciled or directory.name in ("crash-reconciled-native","crash-real-graph","resume-real-graph") else RuntimeJournal
+    if directory.name=="crash-quota-real-graph":
+        def coordinator_type(*args,**kwargs):
+            return QuotaRuntimeJournal(*args,slots=1,**kwargs)
     def authority(i,action):
-        return i==identity and action!="reconcile_orphan_cleanup"
+        return i==identity and action not in ("reconcile_orphan_cleanup","release_orphan_quota")
     def oracle(i,data,result):
         return i==identity and data==packet and result==expected
     def forbidden(*args):
         raise AssertionError("recovery dispatched a workload")
 
-    if phase in ("inspect","duplicate"):
+    if phase in ("inspect","duplicate","inspect_quota"):
         j=coordinator_type(directory,binding,authority,forbidden,oracle)
         if phase=="duplicate":
             try:
@@ -86,7 +90,8 @@ def worker(phase,work,directory):
                 require(exc.code=="duplicate_delivery","duplicate refusal")
                 return 0
             raise AssertionError("duplicate admitted")
-        print(json.dumps(j.inspect(identity),sort_keys=True))
+        record=j.inspect_quota(identity) if phase=="inspect_quota" else j.inspect(identity)
+        print(json.dumps(record,sort_keys=True))
         return 0
 
     cancellation=threading.Event() if phase=="cancel_native" else None
@@ -276,12 +281,12 @@ def wait_kernel_empty(job):
         time.sleep(.01)
 
 
-def qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=False):
+def qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=False,quota=False):
     with orphan_reaper():
-        return _qualify_active_native(work,scope,installed,reconciled=reconciled,real_graph=real_graph)
+        return _qualify_active_native(work,scope,installed,reconciled=reconciled,real_graph=real_graph,quota=quota)
 
 
-def _qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=False):
+def _qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=False,quota=False):
     """Qualify supervisor loss of a synthetic or instruction-stopped real graph.
 
     The synthetic fixture emits a marker and stays alive; the instrumented
@@ -298,11 +303,15 @@ def _qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=Fa
     subprocess.run(["/usr/bin/cc","-std=c11","-O2","-Wall","-Wextra","-Werror",
                     str(source),"-o",str(vm)],
                    env={"PATH":"/usr/bin:/bin","LC_ALL":"C"},timeout=30,check=True)
-    directory=work/("crash-real-graph" if real_graph else ("crash-reconciled-native" if reconciled else "crash-active-native"))
+    require(not quota or (real_graph and reconciled),"quota case requires real reconciled graph")
+    directory=work/("crash-quota-real-graph" if quota else ("crash-real-graph" if real_graph else ("crash-reconciled-native" if reconciled else "crash-active-native")))
     directory.mkdir()
     _,_,_,_,_,binding,identity=fixture(work,directory)
-    store_type=CleanupJournal if reconciled else Journal
-    store_type(directory,lambda i,a:i==identity,create=True)
+    if quota:
+        QuotaJournal(directory,lambda i,a:i==identity,binding=binding,slots=1,create=True)
+    else:
+        store_type=CleanupJournal if reconciled else Journal
+        store_type(directory,lambda i,a:i==identity,create=True)
     args=[sys.executable,"-B","-W","error",str(Path(__file__).resolve()),
           "--installed-root",str(installed),str(work),str(directory)]
     proc=owner_fd=child_fd=None
@@ -342,6 +351,11 @@ def _qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=Fa
         require(before["state"]=="RUNNING" and before["disposition"]=="UNRESOLVED"
                 and before["reservation_disposition"]=="UNRESOLVED" and "receipt" not in before,
                 "live orphan must remain unresolved")
+        if quota:
+            def cold_quota():
+                return json.loads(subprocess.run(args+["inspect_quota"],capture_output=True,timeout=15,check=True).stdout)
+            live_charge=cold_quota()
+            require(live_charge["charge"]=="HELD" and live_charge["available"]==0,"live orphan holds capacity")
         linux_job.write(job/"cgroup.kill","1")
         wait_readable(child_fd,3)
         # pidfd readiness proves exit, not waitpid retirement. The independent
@@ -353,6 +367,7 @@ def _qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=Fa
         cleanup=wait_kernel_empty(job)
         job.rmdir()
         expected=before
+        settlement=None
         cold_reads=3
         if reconciled:
             prior=json.loads(subprocess.run(args+["inspect"],capture_output=True,timeout=15,check=True).stdout)
@@ -360,9 +375,13 @@ def _qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=Fa
             cold_reads+=1
             def forbidden(*args):
                 raise AssertionError("independent reconciliation dispatched")
-            owner=CleanupRuntimeJournal(directory,binding,
-                lambda i,a:i==identity and a in ("inspect","reconcile_orphan_cleanup"),
-                forbidden,forbidden)
+            def owner_authority(i,a):
+                return i==identity and a in ("inspect","reconcile_orphan_cleanup","release_orphan_quota","release_quota")
+            if quota:
+                owner=QuotaRuntimeJournal(directory,binding,owner_authority,forbidden,forbidden,slots=1)
+                require(cold_quota()==live_charge,"kernel retirement alone must not release quota")
+            else:
+                owner=CleanupRuntimeJournal(directory,binding,owner_authority,forbidden,forbidden)
             observation=OrphanObservation(digest(identity.canonical()),scope_identity,job.name,
                 proc.pid,pid,proc.returncode,os.WTERMSIG(status),True,True,True,reaped,
                 not job.exists(),bool(cleanup["populated"]),cleanup["members"]=="",
@@ -374,6 +393,29 @@ def _qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=Fa
                     and expected["resource_cleanup_disposition"]=="VERIFIED_KERNEL_RETIREMENT"
                     and expected["cleanup_sha256"]==checksum and "receipt" not in expected,
                     "independent cleanup must not invent callback release or application success")
+            if quota:
+                require(cold_quota()==live_charge,"durable orphan witness alone must not release quota")
+                try:
+                    owner.release_quota(identity,checksum)
+                except JournalRefusal as exc:
+                    require(exc.code=="release_unverified","generic release must refuse orphan evidence")
+                else:
+                    raise AssertionError("generic release accepted orphan evidence")
+                owner.release_orphan_quota(identity,checksum)
+                released=cold_quota()
+                require(released["charge"]=="RELEASED" and released["available"]==1
+                        and released["release_evidence_sha256"]==checksum and cold_quota()==released,
+                        "explicit orphan logical release survived cold processes")
+                require(owner.inspect(identity)==expected,"quota settlement changed application or reservation")
+                try:
+                    owner.release_orphan_quota(identity,checksum)
+                except JournalRefusal as exc:
+                    require(exc.code=="quota_already_released","double orphan release refusal")
+                else:
+                    raise AssertionError("double orphan release admitted")
+                settlement={"status":"PASS","held":live_charge,"released":released,
+                            "generic_release_refused":True,"double_release_refused":True,
+                            "callback_reservation_unresolved":True}
         after=[json.loads(subprocess.run(args+["inspect"],capture_output=True,timeout=15,check=True).stdout)
                for _ in range(2)]
         require(expected==after[0]==after[1],"cold recovery evidence mismatch")
@@ -386,7 +428,7 @@ def _qualify_active_native(work,scope,installed,*,reconciled=False,real_graph=Fa
                 "native_survived_supervisor_loss":True,"independent_pidfd_exit":True,
                 "kernel_empty_and_removed":True,"adopted_child_reaped":True,
                 "child_exit_signal":os.WTERMSIG(status),"kernel_cleanup":cleanup,
-                "cold_reads":cold_reads,"duplicate_refused":True,
+                "cold_reads":cold_reads,"duplicate_refused":True,"quota_settlement":settlement,
                 "recovery":expected,"durable_kernel_retirement":reconciled,
                 "real_opb_graph":real_graph,"durable_refund":False,
                 "whole_owner_loss_qualified":False}
@@ -581,7 +623,10 @@ def qualify_crashes(work,packet,expected,scope):
     require(graph_loss["fixture_vm_sha256"]==graph_build["instrumented_vm_sha256"]
             and graph_loss["vm_instruction_stop_witness"] and graph_control["status"]=="PASS",
             "instrumented graph identity and resumed oracle parity")
+    quota_loss=qualify_active_native(work,scope,installed,reconciled=True,real_graph=True,quota=True)
+    require(quota_loss["quota_settlement"]["status"]=="PASS" and quota_loss["fixture_vm_sha256"]==graph_build["instrumented_vm_sha256"],"actual graph orphan quota settlement")
     return {"status":"PASS","cases":cases,"active_native_fixture":active,
+            "orphan_quota_settlement":quota_loss,
             "instrumented_graph_interruption":{"status":"PASS","build":graph_build,"resume_control":graph_control,"loss":graph_loss},
             "durable_orphan_cleanup_fixture":orphan,
             "running_cancellation_fixture":cancellation,"durable_local_cleanup_fixture":cleanup,"whole_owner_loss_qualified":False,
