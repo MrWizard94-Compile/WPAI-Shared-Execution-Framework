@@ -226,6 +226,10 @@ class Journal:
             payload = identity.canonical()
             db.execute("INSERT INTO executions VALUES (?,?,?,?,?,?)",
                        (*self._key(identity), payload, digest(payload), "INTENT"))
+            self._reserve_intent(db,identity)
+
+    def _reserve_intent(self,db,identity):
+        """Opt-in subclasses may reserve capacity in the admission transaction."""
 
     def _transition(self, identity, expected, target, action):
         self._authority(identity, action)
