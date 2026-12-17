@@ -2,6 +2,7 @@
 from dataclasses import asdict, replace
 from hashlib import sha256
 from pathlib import Path
+import os
 import sys
 import tempfile
 import unittest
@@ -107,14 +108,20 @@ class NativeWindowsReceiptTests(unittest.TestCase):
             from shared_primitives import minimal_process_environment, utc_now
             self.assertEqual(Path(backend.__file__).resolve().parent,root.resolve())
             self.assertTrue(backend.IS_WINDOWS)
-            script=("import hashlib,sys; data=sys.stdin.buffer.read(); "
-                    "sys.exit(3) if data==b'reject' else sys.stdout.buffer.write(hashlib.sha256(data).digest())")
-            executable=Path(sys.executable).resolve()
+            # A Python launcher may introduce a second native process. Use a
+            # directly compiled fixture instead of changing receipt semantics.
+            source=Path(__file__).resolve().with_name("windows_receipt_helper.c")
+            helper=os.environ.get("WPAI_WINDOWS_RECEIPT_HELPER")
+            self.assertTrue(helper,"Native fixture must be compiled by qualification workflow")
+            executable=Path(helper).resolve(strict=True)
+            self.assertEqual(executable.name,"wpai-receipt-helper.exe")
+            self.assertNotEqual(executable,Path(sys.executable).resolve())
+            self.assertEqual(executable.read_bytes()[:2],b"MZ")
             env=MappingProxyType(minimal_process_environment())
-            binding=Binding("wpai.test.windows.receipt","1.0.0",digest(script.encode()),
+            binding=Binding("wpai.test.windows.receipt","1.0.0",digest(source.read_bytes()),
                 digest(executable.read_bytes()),digest(Path(backend.__file__).read_bytes()),
                 "sha256",digest(b"qualification-windows-single-process-v1"),digest(b"test-grant"),
-                128*1024**2,8,256)
+                128*1024**2,1,256)
             reports=[]
             with tempfile.TemporaryDirectory() as td:
                 for label,packet in (("success",b"native-windows-input"),("failure",b"reject")):
@@ -134,7 +141,7 @@ class NativeWindowsReceiptTests(unittest.TestCase):
                     def dispatch(i,data):
                         self.assertEqual(cold().inspect_quota(i)["available"],0)
                         self.assertEqual(digest(executable.read_bytes()),binding.vm_sha256)
-                        self.assertEqual(digest(script.encode()),binding.artifact_sha256)
+                        self.assertEqual(digest(source.read_bytes()),binding.artifact_sha256)
                         self.assertEqual(digest(Path(backend.__file__).read_bytes()),binding.gate_sha256)
                         slots=[]
                         ctx=ExecutionContext(run_id=i.execution_id,workflow_id=i.operation_id,
@@ -145,8 +152,8 @@ class NativeWindowsReceiptTests(unittest.TestCase):
                             host_reserve_subprocess=lambda:slots.append("reserve"),
                             host_release_subprocess=lambda:slots.append("release"))
                         spec=backend.ManagedCommandSpec(executable=executable,
-                            args=("-I","-S","-B","-c",script),cwd=directory,
-                            env_profile_name="python_isolated_helper",env=env,stdin_bytes=data,
+                            args=(),cwd=directory,
+                            env_profile_name="native_receipt_helper",env=env,stdin_bytes=data,
                             runtime_timeout_seconds=10.0,max_output_bytes=binding.output_max,
                             max_active_processes=binding.tasks_max,max_job_memory_bytes=binding.memory_max)
                         outcome=backend.run_managed_subprocess(ctx,spec)
@@ -156,7 +163,7 @@ class NativeWindowsReceiptTests(unittest.TestCase):
                         evidence=asdict(calls[-1])
                         evidence["result"]=evidence["result"].hex()
                         print("WINDOWS_NATIVE_OBSERVATION "+json.dumps(
-                            {"case":label,"evidence":evidence},sort_keys=True),flush=True)
+                            {"case":label,"artifact_sha256":binding.artifact_sha256,"executable_sha256":binding.vm_sha256,"evidence":evidence},sort_keys=True),flush=True)
                         return calls[-1]
                     j=WindowsRuntimeJournal(directory,binding,authority,dispatch,oracle,slots=1,create=True)
                     if label=="success":
@@ -175,6 +182,8 @@ class NativeWindowsReceiptTests(unittest.TestCase):
                             j.execute(identity,packet,expected_generation=0)
                         self.assertEqual(exc.exception.code,"invalid_runtime_evidence")
                         self.assertEqual(calls[0].returncode,3)
+                        self.assertEqual(calls[0].job_total_processes,1)
+                        self.assertEqual(calls[0].job_final_active_processes,0)
                         self.assertTrue(calls[0].verified_tree_cleanup)
                         self.assertEqual(cold().inspect(identity)["state"],"RUNNING")
                         self.assertEqual(cold().inspect_quota(identity)["available"],0)
