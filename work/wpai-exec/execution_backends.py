@@ -355,24 +355,6 @@ def _join_pumps(pumps: list[threading.Thread], grace: float) -> bool:
     return not any(pump.is_alive() for pump in pumps)
 
 
-def _retire_after_root_exit(job: _WindowsJobGuard, grace: float) -> bool:
-    """Retire a finished root's job without mistaking lagging root accounting for a child.
-
-    A job that has ever admitted another process takes the immediate forced
-    cleanup path whenever active processes remain. Only a kernel-reported
-    single-process job can wait for natural accounting retirement, bounded by
-    the existing shutdown grace. Ambiguous or persistent activity still takes
-    the forced path, and the caller must independently verify final emptiness.
-    """
-    active, total = job.active_and_total()
-    if active == 0:
-        return False
-    if active == 1 and total == 1 and job.wait_empty(grace):
-        return False
-    job.terminate(FORCED_JOB_EXIT_CODE)
-    return True
-
-
 def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcessOutcome:
     """Execute a Class B constrained subprocess with OS Job Object ownership, bounded pipes, and verified tree cleanup."""
     # Before touching context, reserving capacity or launching any child.
@@ -509,8 +491,9 @@ def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcess
         # The root's exit is not proof of tree exit. Terminate surviving descendants
         # before waiting on inherited pipes. Never wait for their voluntary exit.
         descendant_cleanup_required = False
-        if proc.poll() is not None:
-            descendant_cleanup_required = _retire_after_root_exit(job, grace)
+        if proc.poll() is not None and job.active_and_total()[0] > 0:
+            descendant_cleanup_required = True
+            job.terminate(FORCED_JOB_EXIT_CODE)
 
         wait_res = _WaitForSingleObject(int(proc._handle), int(grace * 1000))  # type: ignore[attr-defined]
         proc_signaled = wait_res == WAIT_OBJECT_0
