@@ -1,0 +1,40 @@
+{
+  "changes": [
+    {
+      "path": ".github/workflows/aether-rename-pilot.yml",
+      "kinds": [
+        "gate-line-removed"
+      ],
+      "reason": "Retarget the same mandatory byte-for-byte package verification command to the new S3f1 archive containing the detached Windows launch correction. No condition, verifier, OS matrix, historical check, or failure handling is removed.",
+      "evidence": "Exact staging 0b64501 exposed the stale S2c4 package via six GitHub failures while both strict Windows native receipts passed. Python 3.10.11 and 3.14.3 built identical S3f1 ZIP aa5be0cddd58d04bfabb60b15f0f1283d5f734b139e19306a028b07e5a5511d8 and verified clean-install catalog and manifest. Historical S2c4 hash is unchanged. Fresh exact staging checks are required.",
+      "approved_by": "Human Director staging-only correction and verification scope; approval Sentinel_4623072337e08191917b6556cdd8d5a8. No test relaxation authorized."
+    },
+    {
+      "path": ".github/workflows/aether-sef-rebuild.yml",
+      "kinds": [
+        "gate-line-removed"
+      ],
+      "reason": "Retarget the same mandatory byte-for-byte package verification command to the new S3f1 archive containing the detached Windows launch correction. No condition, verifier, OS matrix, historical check, or failure handling is removed.",
+      "evidence": "Exact staging 0b64501 exposed the stale S2c4 package via six GitHub failures while both strict Windows native receipts passed. Python 3.10.11 and 3.14.3 built identical S3f1 ZIP aa5be0cddd58d04bfabb60b15f0f1283d5f734b139e19306a028b07e5a5511d8 and verified clean-install catalog and manifest. Historical S2c4 hash is unchanged. Fresh exact staging checks are required.",
+      "approved_by": "Human Director staging-only correction and verification scope; approval Sentinel_4623072337e08191917b6556cdd8d5a8. No test relaxation authorized."
+    },
+    {
+      "path": ".github/workflows/staging-tests.yml",
+      "kinds": [
+        "gate-line-removed"
+      ],
+      "reason": "Retarget the same mandatory byte-for-byte package verification command to the new S3f1 archive containing the detached Windows launch correction. No condition, verifier, OS matrix, historical check, or failure handling is removed.",
+      "evidence": "Exact staging 0b64501 exposed the stale S2c4 package via six GitHub failures while both strict Windows native receipts passed. Python 3.10.11 and 3.14.3 built identical S3f1 ZIP aa5be0cddd58d04bfabb60b15f0f1283d5f734b139e19306a028b07e5a5511d8 and verified clean-install catalog and manifest. Historical S2c4 hash is unchanged. Fresh exact staging checks are required.",
+      "approved_by": "Human Director staging-only correction and verification scope; approval Sentinel_4623072337e08191917b6556cdd8d5a8. No test relaxation authorized."
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "kinds": [
+        "gate-line-removed"
+      ],
+      "reason": "Retarget the same mandatory byte-for-byte package verification command to the new S3f1 archive containing the detached Windows launch correction. No condition, verifier, OS matrix, historical check, or failure handling is removed.",
+      "evidence": "Exact staging 0b64501 exposed the stale S2c4 package via six GitHub failures while both strict Windows native receipts passed. Python 3.10.11 and 3.14.3 built identical S3f1 ZIP aa5be0cddd58d04bfabb60b15f0f1283d5f734b139e19306a028b07e5a5511d8 and verified clean-install catalog and manifest. Historical S2c4 hash is unchanged. Fresh exact staging checks are required.",
+      "approved_by": "Human Director staging-only correction and verification scope; approval Sentinel_4623072337e08191917b6556cdd8d5a8. No test relaxation authorized."
+    }
+  ]
+}

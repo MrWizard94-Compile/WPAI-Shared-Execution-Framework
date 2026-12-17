@@ -38,9 +38,9 @@ It enables AI agents and human operators to discover approved read-only capabili
 
 ## 3. Clean Installation, Verification, and Upgrade Guide
 
-### Clean installation from `wpai-exec-s2c4.zip`
+### Clean installation from `wpai-exec-s3f1.zip`
 
-1. Verify the SHA-256 digest of `outputs/wpai-exec-s2c4.zip` before extraction. The Stage 2.7 archive is historical and must not be used for current Class B admission.
+1. Verify the SHA-256 digest of `outputs/wpai-exec-s3f1.zip` before extraction. The S2c4 and Stage 2.7 archives are historical and must not be used for current Class B admission.
 2. Extract the archive into a clean target directory (for example `C:\WPAI\Tools\wpai-exec-1.0.0`). All files extract under `wpai-exec\`.
 3. Verify embedded file integrity from PowerShell inside `wpai-exec\`:
    ```powershell
@@ -136,8 +136,8 @@ py -3.10 -B -W error -m unittest discover -s tests -v
 py -3.14 -B -W error -m unittest discover -s tests -v
 
 # Build and verify deterministic Stage 2.7 package (do NOT overwrite frozen stage-1*.zip archives)
-py -3.10 -B -W error build_package.py --output ..\..\outputs\wpai-exec-s2c4.zip
-py -3.10 -B -W error build_package.py --verify ..\..\outputs\wpai-exec-s2c4.zip
+py -3.10 -B -W error build_package.py --output ..\..\outputs\wpai-exec-s3f1.zip
+py -3.10 -B -W error build_package.py --verify ..\..\outputs\wpai-exec-s3f1.zip
 ```
 
 ### Known limitations and deferred Phase 3 gates
