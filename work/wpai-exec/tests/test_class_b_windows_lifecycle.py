@@ -11,7 +11,7 @@ import threading
 import time
 from types import MappingProxyType
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import execution_backends as b
 from execution_core import ExecutionContext, WorkflowBudget
@@ -56,6 +56,49 @@ class WindowsLifecycleTests(unittest.TestCase):
             self.assertEqual(b._WaitForSingleObject(handle, 0), b.WAIT_OBJECT_0)
         finally:
             b._CloseHandle(handle)
+
+    def test_root_exit_accounting_lag_is_not_descendant_cleanup(self):
+        # Deterministically exercise the accounting race without depending on
+        # the timing of Win32 process-handle and Job Object notifications.
+        job = Mock(spec=b._WindowsJobGuard)
+        job.active_and_total.return_value = (1, 1)
+        job.wait_empty.return_value = True
+        self.assertFalse(b._retire_after_root_exit(job, 1.0))
+        job.wait_empty.assert_called_once_with(1.0)
+        job.terminate.assert_not_called()
+
+    def test_root_exit_persistent_or_descendant_activity_forces_cleanup(self):
+        for counts in ((1, 1), (1, 2), (2, 2), (1, 0)):
+            with self.subTest(counts=counts):
+                job = Mock(spec=b._WindowsJobGuard)
+                job.active_and_total.return_value = counts
+                job.wait_empty.return_value = False
+                self.assertTrue(b._retire_after_root_exit(job, 1.0))
+                job.terminate.assert_called_once_with(b.FORCED_JOB_EXIT_CODE)
+                if counts == (1, 1):
+                    job.wait_empty.assert_called_once_with(1.0)
+                else:
+                    job.wait_empty.assert_not_called()
+        job = Mock(spec=b._WindowsJobGuard)
+        job.active_and_total.return_value = (0, 2)
+        self.assertFalse(b._retire_after_root_exit(job, 1.0))
+        job.wait_empty.assert_not_called()
+        job.terminate.assert_not_called()
+
+    def test_single_root_real_exit_does_not_report_descendants(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            for _ in range(5):
+                ctx = self.context()
+                outcome = b.run_managed_subprocess(ctx, self.spec(root, "print('single root', flush=True)"))
+                self.assertEqual(outcome.returncode, 0)
+                self.assertEqual(outcome.job_total_processes, 1)
+                self.assertEqual(outcome.job_final_active_processes, 0)
+                self.assertFalse(outcome.descendant_cleanup_required)
+                self.assertTrue(outcome.process_handle_signaled)
+                self.assertTrue(outcome.pipes_closed_cleanly)
+                self.assertTrue(outcome.verified_tree_cleanup)
+                self.assert_clean(ctx)
 
     def test_root_exit_terminates_pipe_holding_descendant(self):
         with tempfile.TemporaryDirectory() as td:
