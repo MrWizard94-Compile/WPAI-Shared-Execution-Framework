@@ -122,8 +122,10 @@ class NativeWindowsReceiptTests(unittest.TestCase):
                 digest(executable.read_bytes()),digest(Path(backend.__file__).read_bytes()),
                 "sha256",digest(b"qualification-windows-single-process-v1"),digest(b"test-grant"),
                 128*1024**2,1,256)
+            from windows_job_diagnostics import calibrate, trace_backend
             reports=[]
             with tempfile.TemporaryDirectory() as td:
+                calibrate(backend,executable,Path(td).resolve(),env)
                 for label,packet in (("success",b"native-windows-input"),("failure",b"reject")):
                     directory=Path(td).resolve()/label
                     directory.mkdir()
@@ -156,7 +158,8 @@ class NativeWindowsReceiptTests(unittest.TestCase):
                             env_profile_name="native_receipt_helper",env=env,stdin_bytes=data,
                             runtime_timeout_seconds=10.0,max_output_bytes=binding.output_max,
                             max_active_processes=binding.tasks_max,max_job_memory_bytes=binding.memory_max)
-                        outcome=backend.run_managed_subprocess(ctx,spec)
+                        with trace_backend(backend,label):
+                            outcome=backend.run_managed_subprocess(ctx,spec)
                         calls.append(observe_windows(outcome,ctx.process_tracker,slots))
                         # Preserve measured native counters even if receipt validation
                         # subsequently refuses. This is diagnostic evidence, not a pass.
