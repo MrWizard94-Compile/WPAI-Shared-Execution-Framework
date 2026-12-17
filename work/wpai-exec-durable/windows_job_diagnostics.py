@@ -37,6 +37,40 @@ def native_functions():
             bind("ResumeThread",[w.HANDLE],w.DWORD))
 
 
+def identify_member(job,pid):
+    """Read the image through a held process handle; never trust PID alone."""
+    k=c.WinDLL("kernel32",use_last_error=True)
+    def bind(name,args,result):
+        fn=getattr(k,name)
+        fn.argtypes=args
+        fn.restype=result
+        return fn
+    open_process=bind("OpenProcess",[w.DWORD,w.BOOL,w.DWORD],w.HANDLE)
+    close=bind("CloseHandle",[w.HANDLE],w.BOOL)
+    image=bind("QueryFullProcessImageNameW",[w.HANDLE,w.DWORD,w.LPWSTR,c.POINTER(w.DWORD)],w.BOOL)
+    _,get_pid,wait,member,_=native_functions()
+    handle=open_process(0x00101000,False,pid)  # SYNCHRONIZE | QUERY_LIMITED_INFORMATION
+    if not handle:
+        return {"pid":pid,"open_error":c.get_last_error()}
+    try:
+        in_job=w.BOOL()
+        if not member(handle,job,c.byref(in_job)):
+            return {"pid":pid,"membership_error":c.get_last_error()}
+        record={"pid":pid,"handle_pid":int(get_pid(handle)),"in_job":bool(in_job.value),
+                "wait_status":int(wait(handle,0))}
+        if record["handle_pid"]!=pid or not record["in_job"]:
+            return record
+        size=w.DWORD(32768)
+        buffer=c.create_unicode_buffer(size.value)
+        if image(handle,0,buffer,c.byref(size)):
+            record["image"]=buffer.value
+        else:
+            record["image_error"]=c.get_last_error()
+        return record
+    finally:
+        close(handle)
+
+
 def snapshot(job,phase,root_handle=None):
     query,pid,wait,member,_=native_functions()
     a=Accounting()
@@ -60,6 +94,8 @@ def snapshot(job,phase,root_handle=None):
             raise OSError(c.get_last_error(),"IsProcessInJob")
         record.update(root_pid=int(pid(root_handle)),root_in_job=bool(in_job.value),
                       root_wait_status=int(wait(root_handle,0)))
+        if any(p!=record["root_pid"] for p in record["pids"]):
+            record["other_members"]=[identify_member(job,p) for p in record["pids"] if p!=record["root_pid"]]
     return record
 
 
