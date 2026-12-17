@@ -146,6 +146,8 @@ def decode_receipt(binding,identity,raw):
 class RuntimeJournal:
     """Host-only coordinator. Use a dedicated private journal directory."""
     _journal_type=Journal
+    _encode_receipt=staticmethod(checked_receipt)
+    _decode_receipt=staticmethod(decode_receipt)
 
     def __init__(self,directory,binding,authorize,dispatch,verify_result,*,create=False):
         if type(binding) is not Binding or not all(callable(x) for x in (authorize,dispatch,verify_result)):
@@ -167,7 +169,7 @@ class RuntimeJournal:
         return self._finish(identity,packet,observation)
 
     def _finish(self,identity,packet,observation):
-        raw=checked_receipt(self._binding,identity,observation)
+        raw=self._encode_receipt(self._binding,identity,observation)
         if self._verify(identity,packet,observation.result) is not True:
             refuse("result_rejected","Independent result oracle refused")
         return self._journal.commit_result(identity,raw)
@@ -177,7 +179,7 @@ class RuntimeJournal:
         if record.disposition!="VERIFIED_RESULT":
             return {"disposition":record.disposition,"state":record.state,
                     "reservation_disposition":"UNRESOLVED" if record.disposition=="UNRESOLVED" else "NOT_ESTABLISHED"}
-        receipt=decode_receipt(self._binding,identity,record.result)
+        receipt=self._decode_receipt(self._binding,identity,record.result)
         return {"disposition":record.disposition,"state":record.state,
                 "reservation_disposition":"VERIFIED_RELEASE",
                 "receipt_sha256":record.result_sha256,"receipt":receipt}
