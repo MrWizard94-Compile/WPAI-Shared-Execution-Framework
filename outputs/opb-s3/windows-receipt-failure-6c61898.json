@@ -1,0 +1,140 @@
+{
+  "source_commit": "6c61898ebd2aff8cef198f9279ff78cd97f47bc8",
+  "failures": [
+    {
+      "run": 50071415306,
+      "job": 154367617264,
+      "observations": [],
+      "errors": [
+        "2026-12-17T14:09:19.7474949Z FAIL: test_single_root_real_exit_does_not_report_descendants (test_class_b_windows_lifecycle.WindowsLifecycleTests)",
+        "2026-12-17T14:09:19.7485127Z AssertionError: 2 != 1"
+      ]
+    },
+    {
+      "run": 50071415306,
+      "job": 154367617797,
+      "observations": [],
+      "errors": [
+        "2026-12-17T14:09:48.5226635Z FAIL: test_single_root_real_exit_does_not_report_descendants (test_class_b_windows_lifecycle.WindowsLifecycleTests.test_single_root_real_exit_does_not_report_descendants)",
+        "2026-12-17T14:09:48.5235684Z AssertionError: 2 != 1"
+      ]
+    },
+    {
+      "run": 50071415199,
+      "job": 154367617449,
+      "observations": [
+        {
+          "case": "success",
+          "evidence": {
+            "active": 0,
+            "cancelled": false,
+            "descendant_cleanup_required": true,
+            "job_active_process_limit": 8,
+            "job_final_active_processes": 0,
+            "job_memory_limit_bytes": 134217728,
+            "job_peak_memory_bytes": 5685248,
+            "job_total_processes": 2,
+            "launches": 1,
+            "pipes_closed_cleanly": true,
+            "process_handle_signaled": true,
+            "reservations": [
+              "reserve",
+              "release"
+            ],
+            "result": "6921dff1ef6030b6cde811540a7efef454a03343ffb571e6afa750c19bbb4c4c",
+            "returncode": 0,
+            "stderr_empty": true,
+            "stderr_truncated": false,
+            "stdout_truncated": false,
+            "timed_out": false,
+            "unverified": 0,
+            "verified_tree_cleanup": true
+          }
+        }
+      ],
+      "errors": [
+        "2026-12-17T14:08:50.6859228Z ERROR: test_real_windows_job_receipt_and_quota (test_windows_runtime_journal.NativeWindowsReceiptTests)",
+        "2026-12-17T14:08:50.6869194Z journal.JournalRefusal: descendant_cleanup_required"
+      ]
+    },
+    {
+      "run": 50071415199,
+      "job": 154367617563,
+      "observations": [
+        {
+          "case": "success",
+          "evidence": {
+            "active": 0,
+            "cancelled": false,
+            "descendant_cleanup_required": true,
+            "job_active_process_limit": 8,
+            "job_final_active_processes": 0,
+            "job_memory_limit_bytes": 134217728,
+            "job_peak_memory_bytes": 7471104,
+            "job_total_processes": 2,
+            "launches": 1,
+            "pipes_closed_cleanly": true,
+            "process_handle_signaled": true,
+            "reservations": [
+              "reserve",
+              "release"
+            ],
+            "result": "6921dff1ef6030b6cde811540a7efef454a03343ffb571e6afa750c19bbb4c4c",
+            "returncode": 0,
+            "stderr_empty": true,
+            "stderr_truncated": false,
+            "stdout_truncated": false,
+            "timed_out": false,
+            "unverified": 0,
+            "verified_tree_cleanup": true
+          }
+        }
+      ],
+      "errors": [
+        "2026-12-17T14:09:49.9123972Z ERROR: test_real_windows_job_receipt_and_quota (test_windows_runtime_journal.NativeWindowsReceiptTests.test_real_windows_job_receipt_and_quota)",
+        "2026-12-17T14:09:49.9140604Z journal.JournalRefusal: descendant_cleanup_required"
+      ]
+    },
+    {
+      "run": 50071415394,
+      "job": 154367619045,
+      "observations": [],
+      "errors": [
+        "2026-12-17T14:09:41.6012207Z FAIL: test_single_root_real_exit_does_not_report_descendants (test_class_b_windows_lifecycle.WindowsLifecycleTests)",
+        "2026-12-17T14:09:41.6021887Z AssertionError: 2 != 1"
+      ]
+    },
+    {
+      "run": 50071415394,
+      "job": 154367619392,
+      "observations": [],
+      "errors": [
+        "2026-12-17T14:09:58.9389882Z FAIL: test_single_root_real_exit_does_not_report_descendants (test_class_b_windows_lifecycle.WindowsLifecycleTests.test_single_root_real_exit_does_not_report_descendants)",
+        "2026-12-17T14:09:58.9408165Z AssertionError: 2 != 1"
+      ]
+    },
+    {
+      "run": 50071415443,
+      "job": 154367617851,
+      "observations": [],
+      "errors": [
+        "2026-12-17T14:12:23.7333786Z ValueError: Package archive does not reproduce byte-for-byte: outputs\\wpai-exec-s2c4.zip (actual=f7f6ab90d9c4e67640d2013500d9791e237cf80d1843b2f4444d2d03058971c6, expected=36a3efab4aabbab2943ed1ee64a0ff5658522f455c21506b42f9585ddd44a000)"
+      ]
+    },
+    {
+      "run": 50071415443,
+      "job": 154367618673,
+      "observations": [],
+      "errors": [
+        "2026-12-17T14:13:33.9736795Z ValueError: Package archive does not reproduce byte-for-byte: outputs\\wpai-exec-s2c4.zip (actual=f7f6ab90d9c4e67640d2013500d9791e237cf80d1843b2f4444d2d03058971c6, expected=36a3efab4aabbab2943ed1ee64a0ff5658522f455c21506b42f9585ddd44a000)"
+      ]
+    }
+  ],
+  "findings": [
+    "Both native receipt cases reported two total processes, verified cleanup, correct output and zero remaining active processes; strict receipt refused.",
+    "Four existing-package jobs failed the newly introduced one-process Python assumption.",
+    "Two rebuild jobs failed deterministic reproduction of the pinned package after backend and package-test source changes.",
+    "The additional process identity was not captured; Python redirection or launch behavior is a hypothesis, not a confirmed explanation."
+  ],
+  "correction": "Restore both package source blobs to qualified main; compile a separate direct native helper outside the pinned package, maintain strict validator, and use one-process cap."
+}
