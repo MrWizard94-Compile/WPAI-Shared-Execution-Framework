@@ -1,5 +1,5 @@
 """Portable Windows receipt controls and real Windows Job Object integration."""
-from dataclasses import replace
+from dataclasses import asdict, replace
 from hashlib import sha256
 from pathlib import Path
 import sys
@@ -151,6 +151,12 @@ class NativeWindowsReceiptTests(unittest.TestCase):
                             max_active_processes=binding.tasks_max,max_job_memory_bytes=binding.memory_max)
                         outcome=backend.run_managed_subprocess(ctx,spec)
                         calls.append(observe_windows(outcome,ctx.process_tracker,slots))
+                        # Preserve measured native counters even if receipt validation
+                        # subsequently refuses. This is diagnostic evidence, not a pass.
+                        evidence=asdict(calls[-1])
+                        evidence["result"]=evidence["result"].hex()
+                        print("WINDOWS_NATIVE_OBSERVATION "+json.dumps(
+                            {"case":label,"evidence":evidence},sort_keys=True),flush=True)
                         return calls[-1]
                     j=WindowsRuntimeJournal(directory,binding,authority,dispatch,oracle,slots=1,create=True)
                     if label=="success":
