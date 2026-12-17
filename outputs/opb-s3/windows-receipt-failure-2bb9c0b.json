@@ -1,0 +1,779 @@
+{
+  "source_commit": "2bb9c0b7e60dab8a7696c811b29a531f89c7de62",
+  "workflow_run": 50083004054,
+  "results": [
+    {
+      "job": 154408525398,
+      "records": [
+        {
+          "tag": "WINDOWS_JOB_CALIBRATION",
+          "payload": {
+            "mode": "one_root",
+            "samples": [
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "job_created",
+                "pids": [],
+                "total": 0
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "before_assign",
+                "pids": [],
+                "root_in_job": false,
+                "root_pid": 7552,
+                "root_wait_status": 258,
+                "total": 0
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_assign_before_resume",
+                "pids": [
+                  7552
+                ],
+                "root_in_job": true,
+                "root_pid": 7552,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_resume",
+                "pids": [
+                  7552
+                ],
+                "root_in_job": true,
+                "root_pid": 7552,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "root_signaled",
+                "pids": [
+                  8992
+                ],
+                "root_in_job": true,
+                "root_pid": 7552,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "before_root_handle_close",
+                "pids": [],
+                "root_in_job": true,
+                "root_pid": 7552,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "after_root_handle_close",
+                "pids": [],
+                "total": 2
+              },
+              {
+                "after_close": true,
+                "phase": "empty_checks",
+                "with_handle": true
+              }
+            ]
+          }
+        },
+        {
+          "tag": "WINDOWS_JOB_CALIBRATION",
+          "payload": {
+            "mode": "denied_second_association",
+            "samples": [
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "job_created",
+                "pids": [],
+                "total": 0
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "before_assign",
+                "pids": [],
+                "root_in_job": false,
+                "root_pid": 1036,
+                "root_wait_status": 258,
+                "total": 0
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_assign_before_resume",
+                "pids": [
+                  1036
+                ],
+                "root_in_job": true,
+                "root_pid": 1036,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "error": "[Errno 1816] AssignProcessToJobObject failed",
+                "phase": "second_assignment_refused"
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_refused_association",
+                "pids": [
+                  1036
+                ],
+                "root_in_job": true,
+                "root_pid": 1036,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_refused_handles_closed",
+                "pids": [
+                  1036
+                ],
+                "root_in_job": true,
+                "root_pid": 1036,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_resume",
+                "pids": [
+                  1036
+                ],
+                "root_in_job": true,
+                "root_pid": 1036,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "root_signaled",
+                "pids": [
+                  672
+                ],
+                "root_in_job": true,
+                "root_pid": 1036,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "before_root_handle_close",
+                "pids": [],
+                "root_in_job": true,
+                "root_pid": 1036,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "after_root_handle_close",
+                "pids": [],
+                "total": 2
+              },
+              {
+                "after_close": true,
+                "phase": "empty_checks",
+                "with_handle": true
+              }
+            ]
+          }
+        },
+        {
+          "tag": "WINDOWS_JOB_LIFECYCLE_TRACE",
+          "payload": {
+            "case": "success",
+            "samples": [
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "job_created",
+                "pids": [],
+                "total": 0
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "before_assign",
+                "pids": [],
+                "root_in_job": false,
+                "root_pid": 1208,
+                "root_wait_status": 258,
+                "total": 0
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_assign_before_resume",
+                "pids": [
+                  1208
+                ],
+                "root_in_job": true,
+                "root_pid": 1208,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "backend_accounting",
+                "pids": [
+                  2856
+                ],
+                "root_in_job": true,
+                "root_pid": 1208,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "before_terminate",
+                "pids": [
+                  2856
+                ],
+                "root_in_job": true,
+                "root_pid": 1208,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "after_terminate",
+                "pids": [],
+                "root_in_job": true,
+                "root_pid": 1208,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "before_close",
+                "pids": [],
+                "root_in_job": true,
+                "root_pid": 1208,
+                "root_wait_status": 0,
+                "total": 2
+              }
+            ]
+          }
+        },
+        {
+          "tag": "WINDOWS_NATIVE_OBSERVATION",
+          "payload": {
+            "artifact_sha256": "53bcb83cb05727b108e20341f41cf168f673ee7298a49d17c1eb6b6a3c5c3a9d",
+            "case": "success",
+            "evidence": {
+              "active": 0,
+              "cancelled": false,
+              "descendant_cleanup_required": true,
+              "job_active_process_limit": 1,
+              "job_final_active_processes": 0,
+              "job_memory_limit_bytes": 134217728,
+              "job_peak_memory_bytes": 1974272,
+              "job_total_processes": 2,
+              "launches": 1,
+              "pipes_closed_cleanly": true,
+              "process_handle_signaled": true,
+              "reservations": [
+                "reserve",
+                "release"
+              ],
+              "result": "6921dff1ef6030b6cde811540a7efef454a03343ffb571e6afa750c19bbb4c4c",
+              "returncode": 0,
+              "stderr_empty": true,
+              "stderr_truncated": false,
+              "stdout_truncated": false,
+              "timed_out": false,
+              "unverified": 0,
+              "verified_tree_cleanup": true
+            },
+            "executable_sha256": "ac97706fb54f3e07b1bff8f840ae7959131a0433818869762ac2bbd9f56d2cf8"
+          }
+        }
+      ],
+      "errors": [
+        "2026-12-17T15:06:56.3820378Z ERROR: test_real_windows_job_receipt_and_quota (test_windows_runtime_journal.NativeWindowsReceiptTests.test_real_windows_job_receipt_and_quota)",
+        "2026-12-17T15:06:56.3844753Z journal.JournalRefusal: descendant_cleanup_required"
+      ]
+    },
+    {
+      "job": 154408526040,
+      "records": [
+        {
+          "tag": "WINDOWS_JOB_CALIBRATION",
+          "payload": {
+            "mode": "one_root",
+            "samples": [
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "job_created",
+                "pids": [],
+                "total": 0
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "before_assign",
+                "pids": [],
+                "root_in_job": false,
+                "root_pid": 5636,
+                "root_wait_status": 258,
+                "total": 0
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_assign_before_resume",
+                "pids": [
+                  5636
+                ],
+                "root_in_job": true,
+                "root_pid": 5636,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_resume",
+                "pids": [
+                  5636
+                ],
+                "root_in_job": true,
+                "root_pid": 5636,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "root_signaled",
+                "pids": [
+                  7552
+                ],
+                "root_in_job": true,
+                "root_pid": 5636,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "before_root_handle_close",
+                "pids": [],
+                "root_in_job": true,
+                "root_pid": 5636,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "after_root_handle_close",
+                "pids": [],
+                "total": 2
+              },
+              {
+                "after_close": true,
+                "phase": "empty_checks",
+                "with_handle": true
+              }
+            ]
+          }
+        },
+        {
+          "tag": "WINDOWS_JOB_CALIBRATION",
+          "payload": {
+            "mode": "denied_second_association",
+            "samples": [
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "job_created",
+                "pids": [],
+                "total": 0
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "before_assign",
+                "pids": [],
+                "root_in_job": false,
+                "root_pid": 1372,
+                "root_wait_status": 258,
+                "total": 0
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_assign_before_resume",
+                "pids": [
+                  1372
+                ],
+                "root_in_job": true,
+                "root_pid": 1372,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "error": "[Errno 1816] AssignProcessToJobObject failed",
+                "phase": "second_assignment_refused"
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_refused_association",
+                "pids": [
+                  1372
+                ],
+                "root_in_job": true,
+                "root_pid": 1372,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_refused_handles_closed",
+                "pids": [
+                  1372
+                ],
+                "root_in_job": true,
+                "root_pid": 1372,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_resume",
+                "pids": [
+                  1372
+                ],
+                "root_in_job": true,
+                "root_pid": 1372,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "root_signaled",
+                "pids": [
+                  6328
+                ],
+                "root_in_job": true,
+                "root_pid": 1372,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "before_root_handle_close",
+                "pids": [],
+                "root_in_job": true,
+                "root_pid": 1372,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "after_root_handle_close",
+                "pids": [],
+                "total": 2
+              },
+              {
+                "after_close": true,
+                "phase": "empty_checks",
+                "with_handle": true
+              }
+            ]
+          }
+        },
+        {
+          "tag": "WINDOWS_JOB_LIFECYCLE_TRACE",
+          "payload": {
+            "case": "success",
+            "samples": [
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "job_created",
+                "pids": [],
+                "total": 0
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "before_assign",
+                "pids": [],
+                "root_in_job": false,
+                "root_pid": 8252,
+                "root_wait_status": 258,
+                "total": 0
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "after_assign_before_resume",
+                "pids": [
+                  8252
+                ],
+                "root_in_job": true,
+                "root_pid": 8252,
+                "root_wait_status": 258,
+                "total": 1
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "backend_accounting",
+                "pids": [
+                  3916
+                ],
+                "root_in_job": true,
+                "root_pid": 8252,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 1,
+                "assigned": 1,
+                "limit_terminated": 0,
+                "phase": "before_terminate",
+                "pids": [
+                  3916
+                ],
+                "root_in_job": true,
+                "root_pid": 8252,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "after_terminate",
+                "pids": [],
+                "root_in_job": true,
+                "root_pid": 8252,
+                "root_wait_status": 0,
+                "total": 2
+              },
+              {
+                "accounting_return_length": 48,
+                "accounting_size": 48,
+                "active": 0,
+                "assigned": 0,
+                "limit_terminated": 0,
+                "phase": "before_close",
+                "pids": [],
+                "root_in_job": true,
+                "root_pid": 8252,
+                "root_wait_status": 0,
+                "total": 2
+              }
+            ]
+          }
+        },
+        {
+          "tag": "WINDOWS_NATIVE_OBSERVATION",
+          "payload": {
+            "artifact_sha256": "53bcb83cb05727b108e20341f41cf168f673ee7298a49d17c1eb6b6a3c5c3a9d",
+            "case": "success",
+            "evidence": {
+              "active": 0,
+              "cancelled": false,
+              "descendant_cleanup_required": true,
+              "job_active_process_limit": 1,
+              "job_final_active_processes": 0,
+              "job_memory_limit_bytes": 134217728,
+              "job_peak_memory_bytes": 1945600,
+              "job_total_processes": 2,
+              "launches": 1,
+              "pipes_closed_cleanly": true,
+              "process_handle_signaled": true,
+              "reservations": [
+                "reserve",
+                "release"
+              ],
+              "result": "6921dff1ef6030b6cde811540a7efef454a03343ffb571e6afa750c19bbb4c4c",
+              "returncode": 0,
+              "stderr_empty": true,
+              "stderr_truncated": false,
+              "stdout_truncated": false,
+              "timed_out": false,
+              "unverified": 0,
+              "verified_tree_cleanup": true
+            },
+            "executable_sha256": "d4c65ef6a7a7bd9380e88ee0663c15ca9fb4a917e45088d7cd6eefcd3620bbb6"
+          }
+        }
+      ],
+      "errors": [
+        "2026-12-17T15:06:59.7592377Z ERROR: test_real_windows_job_receipt_and_quota (test_windows_runtime_journal.NativeWindowsReceiptTests)",
+        "2026-12-17T15:06:59.7617662Z journal.JournalRefusal: descendant_cleanup_required"
+      ]
+    }
+  ],
+  "findings": "Both independent no-op and actual backend runs show one expected root before resume and a distinct PID in the Job Object after root signals exit. The denied association control did not increment total while root was suspended. Identity of the later process remains unknown. No basis to accept it as normal or alter receipt requirements."
+}
