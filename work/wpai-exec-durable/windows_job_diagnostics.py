@@ -157,7 +157,7 @@ def trace_backend(backend,label):
 
 def calibrate(backend,executable,directory,env):
     """Independent suspended CreateProcess/ResumeThread calibration.
-    
+
     Use the same native binary in no-op mode, and explicitly test a rejected
     second association while the first root is suspended. Keep both process
     handles until the post-exit accounting snapshots have been taken.
