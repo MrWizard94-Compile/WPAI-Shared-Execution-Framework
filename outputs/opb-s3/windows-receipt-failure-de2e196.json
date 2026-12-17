@@ -1,0 +1,87 @@
+{
+  "source_commit": "de2e196198c39d9b9e7ab873c5a02c335dfc48ce",
+  "workflow_run": 50078488717,
+  "failures": [
+    {
+      "job": 154392473876,
+      "observations": [
+        {
+          "artifact_sha256": "f7b06fcaa967aa2fa0cd6023c0abb1b84923431a9aae7a02bb4d5a5a4d595646",
+          "case": "success",
+          "evidence": {
+            "active": 0,
+            "cancelled": false,
+            "descendant_cleanup_required": true,
+            "job_active_process_limit": 1,
+            "job_final_active_processes": 0,
+            "job_memory_limit_bytes": 134217728,
+            "job_peak_memory_bytes": 1998848,
+            "job_total_processes": 2,
+            "launches": 1,
+            "pipes_closed_cleanly": true,
+            "process_handle_signaled": true,
+            "reservations": [
+              "reserve",
+              "release"
+            ],
+            "result": "6921dff1ef6030b6cde811540a7efef454a03343ffb571e6afa750c19bbb4c4c",
+            "returncode": 0,
+            "stderr_empty": true,
+            "stderr_truncated": false,
+            "stdout_truncated": false,
+            "timed_out": false,
+            "unverified": 0,
+            "verified_tree_cleanup": true
+          },
+          "executable_sha256": "4267bf688b76d2fc790d948c3b914b649a30c2a2abd2a85ff33b52437ea65b4b"
+        }
+      ],
+      "errors": [
+        "2026-12-17T14:41:50.2315019Z ERROR: test_real_windows_job_receipt_and_quota (test_windows_runtime_journal.NativeWindowsReceiptTests.test_real_windows_job_receipt_and_quota)",
+        "2026-12-17T14:41:50.2328425Z journal.JournalRefusal: descendant_cleanup_required"
+      ]
+    },
+    {
+      "job": 154392474380,
+      "observations": [
+        {
+          "artifact_sha256": "f7b06fcaa967aa2fa0cd6023c0abb1b84923431a9aae7a02bb4d5a5a4d595646",
+          "case": "success",
+          "evidence": {
+            "active": 0,
+            "cancelled": false,
+            "descendant_cleanup_required": true,
+            "job_active_process_limit": 1,
+            "job_final_active_processes": 0,
+            "job_memory_limit_bytes": 134217728,
+            "job_peak_memory_bytes": 2011136,
+            "job_total_processes": 2,
+            "launches": 1,
+            "pipes_closed_cleanly": true,
+            "process_handle_signaled": true,
+            "reservations": [
+              "reserve",
+              "release"
+            ],
+            "result": "6921dff1ef6030b6cde811540a7efef454a03343ffb571e6afa750c19bbb4c4c",
+            "returncode": 0,
+            "stderr_empty": true,
+            "stderr_truncated": false,
+            "stdout_truncated": false,
+            "timed_out": false,
+            "unverified": 0,
+            "verified_tree_cleanup": true
+          },
+          "executable_sha256": "a0aa27d6608d766759d182e3435c85ded394c6422e73380a8f6e06a5de73de30"
+        }
+      ],
+      "errors": [
+        "2026-12-17T14:41:28.1289728Z ERROR: test_real_windows_job_receipt_and_quota (test_windows_runtime_journal.NativeWindowsReceiptTests)",
+        "2026-12-17T14:41:28.1305364Z journal.JournalRefusal: descendant_cleanup_required"
+      ]
+    }
+  ],
+  "findings": "Both compiled native helpers returned correct output and verified cleanup, but reported cumulative total=2 and forced cleanup at cap=1. Python-launcher explanation not sufficient. Microsoft documents cumulative counts may include refused associations; no cause established without lifecycle telemetry.",
+  "reference": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_accounting_information",
+  "decision": "Preserve strict receipt and original packaged backend; acquire direct native assignment and retirement calibration and real backend trace."
+}
