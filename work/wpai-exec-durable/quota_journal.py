@@ -34,6 +34,10 @@ def terminal_digest(identity,state):
 
 
 class QuotaJournal(CleanupJournal):
+    _schema_version=3
+    _extra_ddl=()
+    _extra_tables=()
+
     def __init__(self,directory,authorize,*,binding,slots,create=False):
         if type(binding) is not Binding or type(slots) is not int or not 1<=slots<=64:
             refuse("invalid_quota","Fixed reviewed binding and 1–64 slots required")
@@ -47,19 +51,21 @@ class QuotaJournal(CleanupJournal):
         with self._transaction(create=True) as db:
             objects=db.execute("SELECT name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").fetchall()
             if not objects:
-                db.execute("CREATE TABLE meta (schema_version INTEGER NOT NULL CHECK(schema_version=3), policy BLOB NOT NULL)")
+                db.execute(f"CREATE TABLE meta (schema_version INTEGER NOT NULL CHECK(schema_version={self._schema_version}), policy BLOB NOT NULL)")
                 for statement in DDL[1:]:
                     db.execute(statement)
                 db.execute(CLEANUP_DDL)
                 db.execute(QUOTA_DDL)
-                db.execute("INSERT INTO meta VALUES (3,?)",(self._policy,))
+                for statement in self._extra_ddl:
+                    db.execute(statement)
+                db.execute("INSERT INTO meta VALUES (?,?)",(self._schema_version,self._policy))
             self._schema(db)
 
     def _schema(self,db):
         objects=db.execute("SELECT name,type FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").fetchall()
-        if sorted(objects)!=[(n,"table") for n in ("cleanups","executions","meta","quota","results")]:
-            refuse("store_schema_mismatch","Expected explicit v3 quota schema")
-        if db.execute("SELECT schema_version,policy FROM meta LIMIT 2").fetchall()!=[(3,self._policy)]:
+        if sorted(objects)!=sorted((n,"table") for n in ("cleanups","executions","meta","quota","results",*self._extra_tables)):
+            refuse("store_schema_mismatch","Expected explicit quota schema")
+        if db.execute("SELECT schema_version,policy FROM meta LIMIT 2").fetchall()!=[(self._schema_version,self._policy)]:
             refuse("store_schema_mismatch","Fixed quota policy mismatch")
         # Every recorded execution must have exactly one charge, including
         # historical releases. Never count a missing/mismatched row as free.
@@ -168,8 +174,9 @@ class QuotaJournal(CleanupJournal):
 
 class QuotaRuntimeJournal(CleanupRuntimeJournal):
     """Host-selected v3 store. No implicit release on restart or dispatch."""
+    _quota_type=QuotaJournal
     def __init__(self,directory,binding,authorize,dispatch,verify_result,*,slots,create=False):
-        self._journal_type=lambda directory,auth,create=False:QuotaJournal(
+        self._journal_type=lambda directory,auth,create=False:self._quota_type(
             directory,auth,binding=binding,slots=slots,create=create)
         super().__init__(directory,binding,authorize,dispatch,verify_result,create=create)
 
