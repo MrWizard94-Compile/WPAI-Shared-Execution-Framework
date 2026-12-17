@@ -9,13 +9,20 @@
 #include <stdio.h>
 #include <string.h>
 
-int main(void)
+int main(int argc, char **argv)
 {
     unsigned char input[4097];
     unsigned char output[32];
     BCRYPT_ALG_HANDLE algorithm = NULL;
     NTSTATUS status;
     size_t count;
+
+    /* Independent lifecycle calibration: no I/O or computation needed.
+     * Normal receipt execution supplies no arguments. */
+    if (argc == 2 && strcmp(argv[1], "--probe-noop") == 0)
+        return 0;
+    if (argc != 1)
+        return 4;
 
     if (_setmode(_fileno(stdin), _O_BINARY) == -1 ||
         _setmode(_fileno(stdout), _O_BINARY) == -1)
