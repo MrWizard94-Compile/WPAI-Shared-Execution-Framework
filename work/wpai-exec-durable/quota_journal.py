@@ -3,13 +3,13 @@
 One private v3 store has a fixed reviewed binding and bounded slot capacity.
 Intent and slot charge share a transaction. A separately authorized release
 requires durable verified result or local cancellation evidence. Unknown
-work, including independently retired orphans, remains charged.
+work remains charged unless a distinct authorized settlement is supported.
 """
 import json
 
 from journal import DDL, ExecutionIdentity, RESULT_STATES, digest, refuse
 from runtime_journal import Binding, canonical, decode_receipt
-from cleanup_journal import (CLEANUP_DDL, CLEANUP_CONTRACT, CleanupJournal,
+from cleanup_journal import (CLEANUP_DDL, CLEANUP_CONTRACT, ORPHAN_CONTRACT, CleanupJournal,
                              CleanupRuntimeJournal, decode_cleanup)
 
 QUOTA_DDL="""CREATE TABLE quota (
@@ -21,6 +21,16 @@ QUOTA_DDL="""CREATE TABLE quota (
     CHECK(state IN ('HELD','RELEASED')),
     CHECK((state='HELD' AND evidence_sha256 IS NULL) OR
           (state='RELEASED' AND evidence_sha256 IS NOT NULL)))"""
+
+
+TERMINAL_STATES=frozenset({"CANCELLED","REFUSED"})
+
+
+def terminal_digest(identity,state):
+    if state not in TERMINAL_STATES:
+        refuse("invalid_transition","Pre-start terminal state required")
+    return digest(canonical({"contract":"wpai.execution.prestart-terminal.v1",
+                             "identity_sha256":digest(identity.canonical()),"state":state}))
 
 
 class QuotaJournal(CleanupJournal):
@@ -62,7 +72,8 @@ class QuotaJournal(CleanupJournal):
             "LEFT JOIN cleanups c USING(owner,execution_id,generation) "
             "WHERE (q.state='RELEASED' AND NOT ("
             "(e.state IN ('COMMITTED','ACKNOWLEDGED','RETIRED') AND r.result_sha256 IS NOT NULL AND q.evidence_sha256=r.result_sha256) "
-            "OR (e.state='RUNNING' AND c.cleanup_sha256 IS NOT NULL AND q.evidence_sha256=c.cleanup_sha256))) "
+            "OR (e.state='RUNNING' AND c.cleanup_sha256 IS NOT NULL AND q.evidence_sha256=c.cleanup_sha256) "
+            "OR (e.state IN ('CANCELLED','REFUSED') AND q.evidence_sha256 IS NOT NULL))) "
             "OR q.state NOT IN ('HELD','RELEASED') LIMIT 1").fetchone()
         if bad:
             refuse("corrupt_quota","Release evidence mismatch")
@@ -78,7 +89,7 @@ class QuotaJournal(CleanupJournal):
                     refuse("corrupt_quota","Released identity mismatch")
             except (ValueError,TypeError,KeyError,UnicodeError,RecursionError):
                 refuse("corrupt_quota","Malformed released identity")
-            if self._verified_release(db,identity)!=evidence:
+            if self._verified_release(db,identity,mode="audit")!=evidence:
                 refuse("corrupt_quota","Released witness mismatch")
         if db.execute("SELECT count(*) FROM quota WHERE state='HELD'").fetchone()[0]>self._slots:
             refuse("corrupt_quota","Capacity exceeded")
@@ -97,9 +108,11 @@ class QuotaJournal(CleanupJournal):
         db.execute("INSERT INTO quota VALUES (?,?,?,?,?,NULL)",
                    (*self._key(identity),digest(identity.canonical()),"HELD"))
 
-    def _verified_release(self,db,identity):
+    def _verified_release(self,db,identity,*,mode="local"):
         state,result=self._row(db,identity)
-        if state in RESULT_STATES:
+        if mode in ("terminal","audit") and state in TERMINAL_STATES:
+            return terminal_digest(identity,state)
+        if mode in ("local","audit") and state in RESULT_STATES:
             raw,checksum=result
             decode_receipt(self._binding,identity,raw)
             return checksum
@@ -107,16 +120,27 @@ class QuotaJournal(CleanupJournal):
             item=self._cleanup_row(db,identity)
             if item is not None:
                 raw,checksum=item
-                if decode_cleanup(self._binding,identity,raw)["contract"]==CLEANUP_CONTRACT:
+                contract=decode_cleanup(self._binding,identity,raw)["contract"]
+                if ((mode in ("local","audit") and contract==CLEANUP_CONTRACT)
+                        or (mode in ("orphan","audit") and contract==ORPHAN_CONTRACT)):
                     return checksum
-        refuse("release_unverified","No verified local release evidence")
+        refuse("release_unverified","No verified evidence for this release authority")
 
     def release(self,identity,expected_evidence_sha256):
-        self._authority(identity,"release_quota")
+        return self._release(identity,expected_evidence_sha256,"release_quota","local")
+
+    def release_terminal(self,identity,expected_evidence_sha256):
+        return self._release(identity,expected_evidence_sha256,"release_terminal_quota","terminal")
+
+    def release_orphan(self,identity,expected_evidence_sha256):
+        return self._release(identity,expected_evidence_sha256,"release_orphan_quota","orphan")
+
+    def _release(self,identity,expected_evidence_sha256,action,mode):
+        self._authority(identity,action)
         with self._transaction() as db:
             self._schema(db)
-            self._authority(identity,"release_quota")
-            checksum=self._verified_release(db,identity)
+            self._authority(identity,action)
+            checksum=self._verified_release(db,identity,mode=mode)
             if expected_evidence_sha256!=checksum:
                 refuse("result_mismatch","Exact durable evidence digest required")
             count=db.execute("UPDATE quota SET state='RELEASED',evidence_sha256=? "
@@ -134,7 +158,7 @@ class QuotaJournal(CleanupJournal):
             self._row(db,identity)
             row=db.execute("SELECT state,evidence_sha256 FROM quota "
                 "WHERE owner=? AND execution_id=? AND generation=?",self._key(identity)).fetchone()
-            if row is not None and row[0]=="RELEASED" and self._verified_release(db,identity)!=row[1]:
+            if row is not None and row[0]=="RELEASED" and self._verified_release(db,identity,mode="audit")!=row[1]:
                 refuse("corrupt_quota","Released evidence failed validation")
             held=db.execute("SELECT count(*) FROM quota WHERE state='HELD'").fetchone()[0]
             return {"charge":row[0] if row else "ABSENT",
@@ -151,6 +175,30 @@ class QuotaRuntimeJournal(CleanupRuntimeJournal):
 
     def release_quota(self,identity,expected_evidence_sha256):
         return self._journal.release(identity,expected_evidence_sha256)
+
+    def terminate_before_start(self,identity,disposition):
+        """Trusted host only; INTENT compare-and-set excludes started work."""
+        if disposition=="CANCELLED":
+            self._journal.cancel_before_start(identity)
+        elif disposition=="REFUSED":
+            self._journal.refuse_before_start(identity)
+        else:
+            refuse("invalid_transition","Expected CANCELLED or REFUSED")
+        return terminal_digest(identity,disposition)
+
+    def inspect_terminal(self,identity):
+        record=self._journal.inspect(identity)
+        if record.state not in TERMINAL_STATES:
+            refuse("invalid_transition","Pre-start terminal state required")
+        return {"state":record.state,"terminal_sha256":terminal_digest(identity,record.state),
+                "dispatch_started":False}
+
+    def release_terminal_quota(self,identity,expected_evidence_sha256):
+        return self._journal.release_terminal(identity,expected_evidence_sha256)
+
+    def release_orphan_quota(self,identity,expected_evidence_sha256):
+        """Release logical capacity only, not the lost supervisor's callback."""
+        return self._journal.release_orphan(identity,expected_evidence_sha256)
 
     def inspect_quota(self,identity):
         return self._journal.inspect_quota(identity)
