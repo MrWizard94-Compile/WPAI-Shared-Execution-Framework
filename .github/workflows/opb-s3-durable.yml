@@ -32,7 +32,9 @@ jobs:
           for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
           if not defined VSROOT exit /b 1
           call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
-          cl.exe /nologo /W4 /WX /O2 /MT /TC /Fo:"%RUNNER_TEMP%\wpai-receipt-helper.obj" /Fe:"%RUNNER_TEMP%\wpai-receipt-helper.exe" windows_receipt_helper.c bcrypt.lib || exit /b 1
+          cl.exe /nologo /W4 /WX /O2 /MT /TC /c /Fo:"%RUNNER_TEMP%\wpai-receipt-helper.obj" windows_receipt_helper.c || exit /b 1
+          if not exist "%RUNNER_TEMP%\wpai-receipt-helper.obj" exit /b 1
+          link.exe /NOLOGO /WX /SUBSYSTEM:CONSOLE /OUT:"%RUNNER_TEMP%\wpai-receipt-helper.exe" "%RUNNER_TEMP%\wpai-receipt-helper.obj" bcrypt.lib || exit /b 1
           if not exist "%RUNNER_TEMP%\wpai-receipt-helper.exe" exit /b 1
           echo WPAI_WINDOWS_RECEIPT_HELPER=%RUNNER_TEMP%\wpai-receipt-helper.exe>>"%GITHUB_ENV%"
       - name: Real crash and concurrent delivery controls
