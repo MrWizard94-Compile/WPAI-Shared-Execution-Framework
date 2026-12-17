@@ -8,9 +8,9 @@
 - **Revision 1.1 source baseline:** `main` / `6e4593fd0517b1c6ed7711598f19f390dc2b3c59`
 - **Original implementation baseline:** `a4ed508a6303cded3973e3d9cc250d9bf6c8eaff`
 - **Canonical WPAI Constitution verified across Stages 2.0–2.7:** `v6.25.0` / `8c5c2f48f0344f5e2dbbde265624704e4f891cc4`
-- **CGP architecture reference:** `main` / `35e061114be9b45c0615c0597e56f90aeea8d925`
+- **CMSP architecture reference:** `main` / `35e061114be9b45c0615c0597e56f90aeea8d925`
 
-This document is the end-to-end plan for moving SEF from a bounded single-operation prototype to a reusable, provider-neutral, controlled execution framework. It records the verified starting point, target architecture, CGP-informed design principles, implementation order, prerequisites, deliverables, tests, exit gates, risks, and future capabilities that remain separately gated.
+This document is the end-to-end plan for moving SEF from a bounded single-operation prototype to a reusable, provider-neutral, controlled execution framework. It records the verified starting point, target architecture, CMSP-informed design principles, implementation order, prerequisites, deliverables, tests, exit gates, risks, and future capabilities that remain separately gated.
 
 This roadmap is a plan, not a claim that future features already exist. Each implementation stage still requires a bounded objective, a verified baseline, explicit acceptance criteria, appropriate authorization, and an evidence-backed closeout. The Constitution SHA above records the law used for this revision; each later implementation invocation must resolve and verify the then-current accepted Constitution `main` rather than assuming this revision remains current. This document does not authorize provider sessions, write operations, destructive actions, third-party code execution, purchases, credential changes, or remote deployment.
 
@@ -419,37 +419,37 @@ flowchart TD
 
 ---
 
-## 5. CGP architecture to reuse
+## 5. CMSP architecture to reuse
 
-CGP is a separate project and remains a separate implementation. Its accepted architecture is a useful precedent because it has already confronted composition and execution problems SEF will also face.
+CMSP is a separate project and remains a separate implementation. Its accepted architecture is a useful precedent because it has already confronted composition and execution problems SEF will also face.
 
-The inspected CGP baseline is main commit 35e061114be9b45c0615c0597e56f90aeea8d925. Useful references include accepted [ADR 0002](https://github.com/MrWizard94-Compile/Composable-Game-Platform/blob/main/docs/adr/0002-manifest-slots-and-resolution.md), [ADR 0003](https://github.com/MrWizard94-Compile/Composable-Game-Platform/blob/main/docs/adr/0003-execution-trust-and-lifecycle.md), [ADR 0004](https://github.com/MrWizard94-Compile/Composable-Game-Platform/blob/main/docs/adr/0004-ordered-dispatch.md), [ADR 0010](https://github.com/MrWizard94-Compile/Composable-Game-Platform/blob/main/docs/adr/0010-execution-boundary.md), [ADR 0012](https://github.com/MrWizard94-Compile/Composable-Game-Platform/blob/main/docs/adr/0012-cross-backend-and-budgets.md), [ADR 0014](https://github.com/MrWizard94-Compile/Composable-Game-Platform/blob/main/docs/adr/0014-accounting-and-third-party-guests.md), [ADR 0015](https://github.com/MrWizard94-Compile/Composable-Game-Platform/blob/main/docs/adr/0015-deterministic-steps.md), and [ADR 0016](https://github.com/MrWizard94-Compile/Composable-Game-Platform/blob/main/docs/adr/0016-simulation-integrity.md), plus [current CGP status](https://github.com/MrWizard94-Compile/Composable-Game-Platform/blob/main/docs/STATUS.md) and the [package architecture synthesis](https://github.com/MrWizard94-Compile/Composable-Game-Platform/blob/main/docs/studies/synthesis/002-cgp-package-architecture-review-and-implementation-boundary.md).
+The inspected CMSP baseline is main commit 35e061114be9b45c0615c0597e56f90aeea8d925. Useful references include accepted [ADR 0002](https://github.com/MrWizard94-Compile/Composable-Modularized-Software-Platform/blob/main/docs/adr/0002-manifest-slots-and-resolution.md), [ADR 0003](https://github.com/MrWizard94-Compile/Composable-Modularized-Software-Platform/blob/main/docs/adr/0003-execution-trust-and-lifecycle.md), [ADR 0004](https://github.com/MrWizard94-Compile/Composable-Modularized-Software-Platform/blob/main/docs/adr/0004-ordered-dispatch.md), [ADR 0010](https://github.com/MrWizard94-Compile/Composable-Modularized-Software-Platform/blob/main/docs/adr/0010-execution-boundary.md), [ADR 0012](https://github.com/MrWizard94-Compile/Composable-Modularized-Software-Platform/blob/main/docs/adr/0012-cross-backend-and-budgets.md), [ADR 0014](https://github.com/MrWizard94-Compile/Composable-Modularized-Software-Platform/blob/main/docs/adr/0014-accounting-and-third-party-guests.md), [ADR 0015](https://github.com/MrWizard94-Compile/Composable-Modularized-Software-Platform/blob/main/docs/adr/0015-deterministic-steps.md), and [ADR 0016](https://github.com/MrWizard94-Compile/Composable-Modularized-Software-Platform/blob/main/docs/adr/0016-simulation-integrity.md), plus [current CMSP status](https://github.com/MrWizard94-Compile/Composable-Modularized-Software-Platform/blob/main/docs/STATUS.md) and the [package architecture synthesis](https://github.com/MrWizard94-Compile/Composable-Modularized-Software-Platform/blob/main/docs/studies/synthesis/002-cgp-package-architecture-review-and-implementation-boundary.md).
 
 ### 5.1 Explicit versioned contracts — borrow
 
-CGP describes identity, versions, requirements, and connection contracts instead of relying on hidden imports or naming conventions.
+CMSP describes identity, versions, requirements, and connection contracts instead of relying on hidden imports or naming conventions.
 
 **SEF adaptation:** operations and workflows have stable IDs, versions, closed input/output schemas, and declared dependencies.
 
-Do not copy CGP's module manifest format or TypeScript package runtime.
+Do not copy CMSP's module manifest format or TypeScript package runtime.
 
 ### 5.2 Deterministic dependency resolution — borrow
 
-CGP validates dependencies, detects cycles, refuses ambiguous providers, and uses stable topological ordering.
+CMSP validates dependencies, detects cycles, refuses ambiguous providers, and uses stable topological ordering.
 
 **SEF adaptation:** compile the entire workflow DAG before execution. Reject missing steps, duplicate IDs, ambiguous bindings, incompatible types, and cycles. Return the resolved plan and ordering rationale as structured metadata.
 
-Do not copy every CGP slot kind or its full module dependency system. SEF needs only typed operation inputs/outputs and workflow dependencies.
+Do not copy every CMSP slot kind or its full module dependency system. SEF needs only typed operation inputs/outputs and workflow dependencies.
 
 ### 5.3 Composition through declared interfaces — borrow
 
-CGP modules communicate through owned slots and contracts rather than being handed another module's implementation.
+CMSP modules communicate through owned slots and contracts rather than being handed another module's implementation.
 
 **SEF adaptation:** workflow steps consume declared outputs through typed mappings. They do not import or call one another's private implementation.
 
 ### 5.4 Explicit lifecycle and cleanup — borrow
 
-CGP defines preparation, validation, registration, initialization, run, shutdown, rollback, and reverse cleanup behavior.
+CMSP defines preparation, validation, registration, initialization, run, shutdown, rollback, and reverse cleanup behavior.
 
 **SEF adaptation:** define run/step states, admission, start, completion, cancellation, dependency failure, and finalization. If cleanup is incomplete, report it. A cleanup failure must not prevent independent cleanup actions from being attempted.
 
@@ -457,35 +457,35 @@ A read-only operation failure does not require rollback of external changes. A f
 
 ### 5.5 Honest execution boundaries — borrow
 
-CGP ADR 0010 makes clear that in-process JavaScript is trusted and is not a sandbox. It refuses policies requiring limits that the selected backend cannot enforce. ADR 0012 distinguishes composition budgets from backend/host ceilings.
+CMSP ADR 0010 makes clear that in-process JavaScript is trusted and is not a sandbox. It refuses policies requiring limits that the selected backend cannot enforce. ADR 0012 distinguishes composition budgets from backend/host ceilings.
 
 **SEF adaptation:** distinguish trusted in-process Python, constrained subprocess work, and any future isolated execution. Mark each limit as enforced or cooperative. Refuse policy when the selected backend cannot meet a required limit.
 
 ### 5.6 Layered resource accounting — borrow
 
-CGP uses composition budgets and host ceilings, with reservations held during in-flight work and released exactly once.
+CMSP uses composition budgets and host ceilings, with reservations held during in-flight work and released exactly once.
 
 **SEF adaptation:** track operation limits, workflow budgets, and execution-host-instance ceilings independently. An execution-host instance is the single `ExecutionHost` admission controller shared by all adapters in one SEF process. Its ceilings cover all runs and operations admitted through that instance. They are not machine-wide Windows limits and do not aggregate across separately launched SEF processes. Cross-process machine-wide coordination is outside this roadmap and would require a separate, justified host service and tests.
 
 Account for in-flight reservations so concurrent starts cannot over-admit that instance. A reservation remains held until the associated operation and owned process/worker cleanup is observed terminal. Cleanup and cancellation release each reservation exactly once, including when failure and shutdown race. A stuck in-process operation cannot release its slot early merely because its caller stopped waiting.
 
-The roadmap borrows the invariant, not an assumption that CGP's exact code is portable to Python.
+The roadmap borrows the invariant, not an assumption that CMSP's exact code is portable to Python.
 
 ### 5.7 Caller-driven work — borrow
 
-CGP's simulation runner advances only when explicitly called; it does not hide an autonomous loop in Foundations.
+CMSP's simulation runner advances only when explicitly called; it does not hide an autonomous loop in Foundations.
 
 **SEF adaptation:** workflows begin only through an approved caller request. No hidden polling, periodic execution, agent loop, or background scheduler is added to the core.
 
 ### 5.8 Explicitly do not borrow now
 
-Do not import or recreate CGP's Node/TypeScript runtime, package release toolchain, local package store, catalog, lockfiles, retention pins, leases, garbage collection, WASM guest runtime, browser console, or game-oriented slot semantics.
+Do not import or recreate CMSP's Node/TypeScript runtime, package release toolchain, local package store, catalog, lockfiles, retention pins, leases, garbage collection, WASM guest runtime, browser console, or game-oriented slot semantics.
 
-A future need for external operations may justify its own package/provenance design. It does not justify coupling SEF to CGP.
+A future need for external operations may justify its own package/provenance design. It does not justify coupling SEF to CMSP.
 
 ### 5.9 Architecture correspondence
 
-| CGP concept | SEF counterpart | Transfer decision |
+| CMSP concept | SEF counterpart | Transfer decision |
 |---|---|---|
 | Foundations host | Execution core | Borrow responsibility separation |
 | Module | Operation | Borrow explicit identity and contract |
@@ -544,7 +544,7 @@ Establish the verified starting point, distinguish production capability from hi
 - Canonical Constitution revision identified.
 - Existing W1 implementation and contract reviewed.
 - Historical stages and provider qualification gates reviewed.
-- CGP architecture inspected against accepted ADRs.
+- CMSP architecture inspected against accepted ADRs.
 - Current implementation gaps and target stages documented.
 - Stage 1.14/1.15 README index discrepancy identified and corrected in the Revision 1.0 publication.
 
@@ -894,9 +894,9 @@ If a backend abstraction is introduced, its contract states which resources it c
 
 A backend unable to enforce a required policy must reject the request.
 
-### CGP influence
+### CMSP influence
 
-Use CGP ADR 0010 and ADR 0012 as references for backend honesty, routing, aggregate budgets, and host ceilings. Do not port its WASM runtime or assume WASM automatically solves SEF isolation requirements.
+Use CMSP ADR 0010 and ADR 0012 as references for backend honesty, routing, aggregate budgets, and host ceilings. Do not port its WASM runtime or assume WASM automatically solves SEF isolation requirements.
 
 A time-bounded research decision should compare viable Windows-local isolation mechanisms only when a real operation needs them. The chosen mechanism must be tested rather than assumed secure from its description.
 
@@ -1065,7 +1065,7 @@ External operations need supply-chain and trust controls absent from the initial
 
 Before implementation, specify author identity/provenance, immutable artifact identity, version/compatibility contract, signature or trusted-source policy where required, installation/update authorization, revocation/removal, dependency closure, runtime isolation, resource accounting, and audit/recovery.
 
-CGP package studies can inform separation of metadata, immutable bytes, exact project pins, and retention roots. They must not be transplanted as a prebuilt SEF package manager.
+CMSP package studies can inform separation of metadata, immutable bytes, exact project pins, and retention roots. They must not be transplanted as a prebuilt SEF package manager.
 
 ### 8.4 Provider-specific adapters and native routes
 
