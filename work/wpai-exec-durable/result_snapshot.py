@@ -25,6 +25,19 @@ def read_pinned(journal: Journal, identity: ExecutionIdentity, pin: ResultPin) -
     Preserve the journal's current inspect authority, including its generation
     and integrity checks. Return no partial data and never retry unresolved work.
     """
+    return _verified(journal, identity, pin, current=False)
+
+
+def read_current(journal: Journal, identity: ExecutionIdentity, pin: ResultPin) -> bytes:
+    """Only non-retired results are eligible at the instant of inspection.
+
+    A successor requires prior retirement. Check the state from the very same
+    snapshot as the bytes. This grants no lease over subsequent transitions.
+    """
+    return _verified(journal, identity, pin, current=True)
+
+
+def _verified(journal, identity, pin, *, current):
     if type(pin) is not ResultPin or type(identity) is not ExecutionIdentity:
         refuse("invalid_pin", "Expected exact identity and result pin")
     if digest(identity.canonical()) != pin.identity_sha256:
@@ -32,6 +45,8 @@ def read_pinned(journal: Journal, identity: ExecutionIdentity, pin: ResultPin) -
     record = journal.inspect(identity)
     if record.disposition != "VERIFIED_RESULT" or record.result is None:
         refuse("result_unavailable", "No verified result")
+    if current and record.state not in ("COMMITTED", "ACKNOWLEDGED"):
+        refuse("stale_result", "Live result required")
     payload = record.result
     if (record.identity_sha256 != pin.identity_sha256 or len(payload) != pin.size
             or record.result_sha256 != pin.result_sha256 or digest(payload) != pin.result_sha256):

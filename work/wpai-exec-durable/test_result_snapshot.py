@@ -39,3 +39,24 @@ class ResultSnapshotTests(unittest.TestCase):
                 ResultPin("a"*64, "b"*64, size)
         with self.assertRaises(JournalRefusal):
             ResultPin("X"*64, "b"*64, 3)
+
+    def test_retirement_blocks_current_but_preserves_history(self):
+        from result_snapshot import read_current
+        with tempfile.TemporaryDirectory() as directory:
+            j = Journal(Path(directory), authority, create=True)
+            pin = ResultPin(digest(IDENTITY.canonical()), digest(RESULT), len(RESULT))
+            j.admit(IDENTITY, expected_generation=0)
+            j.start(IDENTITY)
+            j.commit_result(IDENTITY, RESULT)
+            self.assertEqual(read_current(j, IDENTITY, pin), RESULT)
+            j.acknowledge(IDENTITY, pin.result_sha256)
+            self.assertEqual(read_current(j, IDENTITY, pin), RESULT)
+            j.retire(IDENTITY)
+            for generation in (1, 2):
+                if generation == 2:
+                    j.admit(replace(IDENTITY, generation=2), expected_generation=1)
+                cold = Journal(Path(directory), authority)
+                with self.assertRaises(JournalRefusal) as exc:
+                    read_current(cold, IDENTITY, pin)
+                self.assertEqual(exc.exception.code, "stale_result")
+                self.assertEqual(read_pinned(cold, IDENTITY, pin), RESULT)
