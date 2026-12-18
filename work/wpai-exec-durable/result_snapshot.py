@@ -1,0 +1,39 @@
+"""Read an exact result against an independent host pin, without acknowledging it."""
+from dataclasses import dataclass
+import re
+
+from journal import ExecutionIdentity, Journal, MAX_RESULT, digest, refuse
+
+
+@dataclass(frozen=True)
+class ResultPin:
+    identity_sha256: str
+    result_sha256: str
+    size: int
+
+    def __post_init__(self):
+        for value in (self.identity_sha256, self.result_sha256):
+            if type(value) is not str or not re.fullmatch("[0-9a-f]{64}", value):
+                refuse("invalid_pin", "Expected a lowercase SHA-256 digest")
+        if type(self.size) is not int or not 0 <= self.size <= MAX_RESULT:
+            refuse("invalid_pin", "Result length outside journal limits")
+
+
+def read_pinned(journal: Journal, identity: ExecutionIdentity, pin: ResultPin) -> bytes:
+    """The caller must obtain the pin separately from the store being inspected.
+
+    Preserve the journal's current inspect authority, including its generation
+    and integrity checks. Return no partial data and never retry unresolved work.
+    """
+    if type(pin) is not ResultPin or type(identity) is not ExecutionIdentity:
+        refuse("invalid_pin", "Expected exact identity and result pin")
+    if digest(identity.canonical()) != pin.identity_sha256:
+        refuse("pin_mismatch", "Different execution")
+    record = journal.inspect(identity)
+    if record.disposition != "VERIFIED_RESULT" or record.result is None:
+        refuse("result_unavailable", "No verified result")
+    payload = record.result
+    if (record.identity_sha256 != pin.identity_sha256 or len(payload) != pin.size
+            or record.result_sha256 != pin.result_sha256 or digest(payload) != pin.result_sha256):
+        refuse("pin_mismatch", "Different result")
+    return payload
