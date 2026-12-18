@@ -60,3 +60,22 @@ class ResultSnapshotTests(unittest.TestCase):
                     read_current(cold, IDENTITY, pin)
                 self.assertEqual(exc.exception.code, "stale_result")
                 self.assertEqual(read_pinned(cold, IDENTITY, pin), RESULT)
+
+    def test_input_bound_read(self):
+        from result_snapshot import read_for_input
+        with tempfile.TemporaryDirectory() as directory:
+            j = Journal(Path(directory), authority, create=True)
+            pin = ResultPin(digest(IDENTITY.canonical()), digest(RESULT), len(RESULT))
+            j.admit(IDENTITY, expected_generation=0)
+            j.start(IDENTITY)
+            j.commit_result(IDENTITY, RESULT)
+            self.assertEqual(read_for_input(j, IDENTITY, pin, b"input"), RESULT)
+            for bad in (b"inp", b"input ", b"ipnut", bytearray(b"input")):
+                with self.assertRaises(JournalRefusal) as exc:
+                    read_for_input(j, IDENTITY, pin, bad)
+                self.assertEqual(exc.exception.code, "invalid_input" if type(bad) is bytearray else "input_mismatch")
+            j.acknowledge(IDENTITY, pin.result_sha256)
+            j.retire(IDENTITY)
+            with self.assertRaises(JournalRefusal) as exc:
+                read_for_input(j, IDENTITY, pin, b"input")
+            self.assertEqual(exc.exception.code, "stale_result")

@@ -52,3 +52,17 @@ def _verified(journal, identity, pin, *, current):
             or record.result_sha256 != pin.result_sha256 or digest(payload) != pin.result_sha256):
         refuse("pin_mismatch", "Different result")
     return payload
+
+
+def read_for_input(journal: Journal, identity: ExecutionIdentity, pin: ResultPin,
+                   observed: bytes) -> bytes:
+    """Require the exact input bytes at consumption, even for equivalent outputs.
+
+    The host pins input_sha256 before transport. Recomputing the identity from
+    untrusted delivery would defeat this check. No decoding or normalization.
+    """
+    if type(identity) is not ExecutionIdentity or type(observed) is not bytes:
+        refuse("invalid_input", "Expected an execution identity and immutable bytes")
+    if digest(observed) != identity.input_sha256:
+        refuse("input_mismatch", "Delivery differs from admitted input")
+    return read_current(journal, identity, pin)
